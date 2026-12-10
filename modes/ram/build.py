@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import math
 import re
+import tomllib
 from collections import defaultdict
 from copy import deepcopy
 
@@ -48,6 +49,8 @@ from AoE2ScenarioParser.datasets.units import UnitInfo
 from AoE2ScenarioParser.objects.managers.unit_manager import create_id_generator
 
 from aoe2modes.context import BuildContext
+from aoe2modes.lib.cba_specialists import configure_specialists
+from aoe2modes.lib.civilization_balance import balanced_spawn_rules, render_civilization_balance
 from aoe2modes.lib.decompile import (
     CONDITION_PARAMS,
     EFFECT_PARAMS,
@@ -62,7 +65,6 @@ from .birth_orders import configure_birth_orders, render_birth_orders
 from .center_audio import configure_center_audio
 from .center_control import configure_center_control
 from .center_map import configure_center_hill
-from .civilization_balance import balanced_spawn_rules, render_civilization_balance
 from .hero_progression import configure_extra_hero_tiers
 from .leader_runtime import configure_civilization_leaders
 from .mixed_content import configure_mixed_content
@@ -621,9 +623,9 @@ REAR_CLIFF_PERIMETERS = (
 )
 
 PUBLIC_INSTRUCTIONS = (
-    "CBA HERO 4v4: RA\r\r"
+    "{title}\r\r"
     "HOW TO PLAY\r"
-    "Units spawn automatically and march into the arena. Defeat enemy units to unlock "
+    "{opening} Defeat enemy units to unlock "
     "stronger heroes. Protect your four Castles and destroy every enemy Castle to win.\r\r"
     "TEAMS\r"
     "Blue, Red, Green, and Yellow face Teal, Purple, Gray, and Orange. Close any unused "
@@ -736,6 +738,7 @@ SOURCE_HERO_RANGE_AREAS = tuple(
     for x1, x2 in SOURCE_RANGE_LEVEL_SPANS
 )
 SOURCE_ARMY_CONTROLLER_POSITION = (6.5, 61.5)
+SOURCE_ARMY_HOLD_POSITION = (2.5, 61.5)
 SOURCE_HERO_CONTROLLER_POSITION = (6.5, 65.5)
 SOURCE_RANGE_SIGNS = (
     ((2.5, 60.5), "HOLD - new armies stay home"),
@@ -2079,6 +2082,24 @@ def _render_color_spawn_xs(ctx: BuildContext, population_xs: str = "") -> str:
             )
         )
 
+    with (ctx.mode_dir / "mode.toml").open("rb") as handle:
+        settings = tomllib.load(handle)
+    cap_castle_births = settings["civilization_balance"]["enabled"]
+    needs_army_admission = cap_castle_births or settings["center"]["enabled"]
+    if needs_army_admission:
+        population_xs += (ctx.repo.shared_xs / "lib/cba-army-admission.xs").read_text(encoding="utf-8")
+    admission = (
+        "cbaArmyHasRoom(worldPlayer, unitId)" if cap_castle_births
+        else "cbaHasPopulationRoom(worldPlayer, unitId, 1)"
+    )
+    wave_admission = admission if cap_castle_births else (
+        "(xsPlayerAttribute(worldPlayer, cAttributeMilitaryPopulation) - 1) < populationCap"
+    )
+    briefing = (
+        (ctx.repo.root / "xs/lib/cba-army-briefing.xs").read_text(encoding="utf-8").rstrip() + "\n"
+        if settings["army_staging"]["enabled"] else ""
+    )
+
     coordinate_branches = []
     for index, (scenario_player, points) in enumerate(
         SPAWN_WORLD_POSITIONS.items()
@@ -2095,7 +2116,7 @@ def _render_color_spawn_xs(ctx: BuildContext, population_xs: str = "") -> str:
             bound_refs.add(ref)
             coordinate_branches.extend((
                 f"        if (xsDoesUnitExist({ref}) && xsGetUnitHitpoints({ref}) > 0 && "
-                f"xsGetUnitOwner({ref}) == worldPlayer && cbaHasPopulationRoom(worldPlayer, unitId, 1)) {{",
+                f"xsGetUnitOwner({ref}) == worldPlayer && {admission}) {{",
                 f"            unitRef = xsCreateUnit(unitId, worldPlayer, "
                 f"vector({x}, {y}, -1), false, false, false);",
                 f"            cbaOrderArmyBirth(scenarioPlayer, {slot}, unitRef);",
@@ -2192,7 +2213,7 @@ void cbaSpawnColor(int scenarioPlayer = 0) {{
     // Every live color owns exactly one military-class Penguin controller.  Exclude
     // that non-combat object from the legacy army cap without depending on a
     // post-load unit-data mutation, which is unreliable after object naming.
-    if ((xsPlayerAttribute(worldPlayer, cAttributeMilitaryPopulation) - 1) < populationCap) {{
+    if ({wave_admission}) {{
         cbaCreateWave(scenarioPlayer, worldPlayer, unitId);
         xsArraySetInt(gCbaNextSpawnByColor, scenarioPlayer, now + interval);
     }}
@@ -2251,7 +2272,7 @@ void cbaAnnounceLocalBuilderGoal() {{
         return;
     }}
     int threshold = xsArrayGetInt(gCbaBuilderThresholdByCiv, civilization);
-    string civilizationName = xsArrayGetString(gCbaNameByCiv, civilization);
+{briefing}    string civilizationName = xsArrayGetString(gCbaNameByCiv, civilization);
     if (threshold > 0) {{
         xsChatData(
             "[CBA] " + civilizationName + ": first builder pair after " + threshold +
@@ -2388,6 +2409,7 @@ def _replace_legacy_army_spawns(
     ctx: BuildContext,
     active_variables,
     world_variables,
+    hold_at_start: bool,
 ) -> tuple[dict[PlayerId, int], dict[PlayerId, int]]:
     """Spawn and route each color's waves through two six-level controls."""
     move_pending_variables = {
@@ -2412,8 +2434,7 @@ def _replace_legacy_army_spawns(
         for player in PLAYERS
     }
 
-    # The color-owner resolver runs before the first XS wave. Set both controls
-    # to their physical L3 starts there, avoiding a one-pass default-L0 race.
+    # Initialize both range variables before the first wave at their physical starts.
     for scenario_player in PLAYERS:
         for world_player in _possible_world_players():
             detector = _unique_trigger(
@@ -2421,7 +2442,7 @@ def _replace_legacy_army_spawns(
                 f"Color Owner Detect S{int(scenario_player)} W{int(world_player)}",
             )
             detector.new_effect.change_variable(
-                quantity=DEFAULT_RANGE_LEVEL,
+                quantity=0 if hold_at_start else DEFAULT_RANGE_LEVEL,
                 operation=Operation.SET,
                 variable=army_range_variables[scenario_player],
             )
@@ -2726,6 +2747,7 @@ def _configure_range_sliders(
     ctx: BuildContext,
     army_range_variables,
     hero_range_variables,
+    hold_at_start: bool,
 ) -> None:
     """Build one Castle-army Sheep lane and one Hero Penguin lane per color."""
     unit_by_reference = {
@@ -2772,7 +2794,7 @@ def _configure_range_sliders(
         mover.unit_const = UnitInfo.SHEEP.ID
         mover.x, mover.y = v2_position_for_player(
             player,
-            *SOURCE_ARMY_CONTROLLER_POSITION,
+            *(SOURCE_ARMY_HOLD_POSITION if hold_at_start else SOURCE_ARMY_CONTROLLER_POSITION),
         )
         sheep_by_player[player] = mover
 
@@ -5022,9 +5044,16 @@ def _finish_rear_perimeters(ctx: BuildContext) -> None:
             )
 
 
-def _rewrite_public_messages(ctx: BuildContext) -> None:
+def _rewrite_public_messages(ctx: BuildContext, *, hold_at_start: bool = False) -> None:
     messages = ctx.message_manager
-    messages.instructions = PUBLIC_INSTRUCTIONS
+    messages.instructions = PUBLIC_INSTRUCTIONS.format(
+        title=ctx.spec.name if hold_at_start else "CBA HERO 4v4: RA",
+        opening=(
+            "Your Castles gather new troops at home. Assemble several waves, then move out together. "
+            "Move your Sheep along its road to send later waves farther."
+            if hold_at_start else "Units spawn automatically and march into the arena."
+        ),
+    )
     messages.history = (
         f"{ctx.spec.name} v{ctx.spec.version}.\r"
         "Automatic armies earn stronger heroes through combat. Guard four Castles, support "
@@ -5558,6 +5587,8 @@ def _configure_sparse_vote_kick(
 
 
 def build(ctx: BuildContext) -> None:
+    with (ctx.mode_dir / "mode.toml").open("rb") as handle:
+        hold_at_start = tomllib.load(handle)["army_staging"]["enabled"]
     # The pinned checker predates the engine rename; keep validation enabled.
     ctx.xm.xs_check.additional_args.extend([
         "--extra-prelude-path", str(ctx.mode_dir / "xs-check-185872.xs"),
@@ -5599,12 +5630,13 @@ def build(ctx: BuildContext) -> None:
         ctx,
         active_variables,
         world_variables,
+        hold_at_start,
     )
     _add_sparse_feudal_upgrades(ctx, active_variables, world_variables)
     _add_rear_enclosures(ctx)
     _open_rear_technology_paths(ctx)
     _finish_rear_perimeters(ctx)
-    _rewrite_public_messages(ctx)
+    _rewrite_public_messages(ctx, hold_at_start=hold_at_start)
     _add_sparse_lobby_scoreboard(ctx, active_variables, world_variables)
     _force_bombard_tower_unlock(ctx)
     _add_live_white_king_kill_counters(ctx)
@@ -5618,6 +5650,7 @@ def build(ctx: BuildContext) -> None:
         ctx,
         army_range_variables,
         hero_range_variables,
+        hold_at_start,
     )
     _configure_sparse_center_rewards(ctx, active_variables, world_variables)
     _configure_sparse_wall_breaches(ctx, active_variables, world_variables)
@@ -5706,4 +5739,5 @@ def build(ctx: BuildContext) -> None:
     configure_team_signals(ctx)
     configure_civilization_leaders(ctx)
     configure_leader_selection(ctx)
+    configure_specialists(ctx)
     _assert_variable_ids_are_contiguous(ctx)

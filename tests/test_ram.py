@@ -73,6 +73,9 @@ def test_ram_preserves_frozen_normal_ra_gameplay_when_center_is_disabled(repo, t
 
 
 def test_ram_passes_strict_audit(ram):
+    from army_staging import assert_staged_opening
+
+    assert_staged_opening(ram[2])
     report = audit_scenario(ram[2])
     assert not report.errors and not report.warnings, report.summary()
 
@@ -134,7 +137,8 @@ def test_ram_starting_civilization_leaders_get_a_separate_instance_selection_gro
     # The leader that receives the growing HP/attack bonus remains the same unit.
     growth, = [t for t in scenario.trigger_manager.triggers if t.name == "ge kan"]
     assert growth.enabled and growth.looping
-    timer, = growth.conditions
+    timer, cutoff = growth.conditions
+    assert cutoff.condition_type == ConditionId.SCRIPT_CALL and cutoff.xs_function == "cbaLeaderCanGrow"
     assert timer.condition_type == ConditionId.TIMER and timer.timer == 8
     health = [effect for effect in growth.effects if effect.effect_type == EffectId.CHANGE_OBJECT_HP]
     assert len(health) == 8 and all(effect.quantity == 5 for effect in health)
@@ -147,6 +151,7 @@ def test_ram_starting_civilization_leaders_get_a_separate_instance_selection_gro
                and effect.operation == Operation.ADD for effect in attacks)
     assert not any(effect.effect_type == EffectId.SCRIPT_CALL for effect in growth.effects)
     source = next(t for t in scenario.trigger_manager.triggers if t.name == "XS SCRIPT").effects[0].message
+    assert "return(xsGetGameTime() <= 480)" in source
     assert 'if (civilization == 1) return("Robin Hood");' in source
     assert 'if (civilization == 35) return("Lithuanian Grand Duke");' in source
     assert "if (xsGetUnitOwner(reference) != owner) return;" in source
@@ -171,9 +176,9 @@ def test_ram_civilization_balance_is_embedded_in_the_delivered_xs(ram):
                 f"{row['hit_points_bonus']}, worldPlayer);"
             )
             assert source.count(expected) == 1
-    assert "xsArraySetInt(gCbaCapByCiv, 35, 72);" in source
+    assert "xsArraySetInt(gCbaCapByCiv, 35, 75);" in source
     assert "xsArraySetInt(gCbaIntervalByCiv, 35, 9);" in source
-    assert "xsArraySetInt(gCbaCapByCiv, 14, 48);" in source
+    assert "xsArraySetInt(gCbaCapByCiv, 14, 52);" in source
     assert "xsArraySetInt(gCbaIntervalByCiv, 14, 12);" in source
     assert "xsArraySetInt(gCbaCapByCiv, 9, 56);" in source
     assert "xsArraySetInt(gCbaIntervalByCiv, 9, 14);" in source
@@ -299,6 +304,17 @@ def test_ram_center_serialized_wiring(ram):
     assert all("T1 <rammeter>% / T2 <ramteam2share>%" in t.short_description for t in rows)
     assert all("+<ramteam1rate>/+<ramteam2rate>" in t.short_description for t in rows)
     assert all("<ramcenterleft>s" in t.short_description for t in rows)
+    switches = [next(t for t in triggers if t.name == f"RAM Center HUD sync {state}") for state in range(4)]
+    for state, switch in enumerate(switches):
+        assert not switch.looping and bool(switch.enabled) == (state != 0)
+        condition, = switch.conditions
+        assert (condition.variable, condition.quantity) == (177, state)
+        activated = {e.trigger_id for e in switch.effects if e.effect_type == EffectId.ACTIVATE_TRIGGER}
+        assert activated == {rows[state].trigger_id, *(s.trigger_id for s in switches if s != switch)}
+        hidden = {e.trigger_id for e in switch.effects if e.effect_type == EffectId.DEACTIVATE_TRIGGER}
+        assert hidden == {r.trigger_id for r in rows if r != rows[state]}
+    castle_wave = source.split("void cbaCreateWave(", 1)[1].split("void cbaSpawnColor(", 1)[0]
+    assert castle_wave.count("cbaArmyHasRoom(worldPlayer, unitId)") == 32
     assert "ramTier" not in center and "gRamFullSeconds" not in center
     # Native DE has rejected arithmetic in compound conditions even when
     # xs-check accepted it. Use the emitted signed constant for both bounds.
@@ -329,6 +345,8 @@ def test_ram_center_emitted_runtime(ram, tmp_path):
         r"for \((\w+) = ([^;]+); (<|<=) ((?:[^()]|\([^()]*\))+)\)",
         r"for (int \1 = \2; \1 \3 \4; ++\1)", center,
     )
+    admission = re.search(r"bool cbaArmyHasRoom\([^}]+\}", source).group(0)
+    center = admission + "\n" + center
     # Execute the guards too, including both bounds of each Hero band.
     center += "\n" + "\n".join(re.findall(r"bool ramHeroCredit\d+\(\) \{[^\n]+", source))
     center += source.split("// RAM_CENTER_NOTICES_BEGIN", 1)[1].split(
@@ -384,7 +402,12 @@ def test_ram_backup_voice_activation_and_bundled_clips(ram):
             request = claim.effects[-1]
             assert request.effect_type == EffectId.CHANGE_VARIABLE
             assert request.variable == 207 + color - 1 and request.quantity == 1
-            assert sum(e.effect_type == EffectId.CREATE_OBJECT for e in claim.effects) == 6
+            assert not any(e.effect_type == EffectId.CREATE_OBJECT for e in claim.effects)
+            gate, = [c for c in claim.conditions if c.condition_type == ConditionId.SCRIPT_CALL]
+            assert gate.xs_function == f"cbaHasBackupP{color}"
+        prep, = [t for t in triggers if t.name == f"Assemble Scorpion Backup P{color}"]
+        assert prep.looping and prep.effects[0].message == f"cbaPrepareBackupP{color}"
+        assert any(c.condition_type == ConditionId.BRING_OBJECT_TO_AREA for c in prep.conditions)
         playback, = [t for t in triggers if t.name == f"RAM Scorpion voice — P{color}"]
         assert playback.enabled and not playback.looping
         request, idle = playback.conditions
@@ -594,9 +617,12 @@ def test_ram_signals_use_synchronized_selection_and_private_native_recipients(ra
 
 
 def test_ram_signal_emitted_xs_and_native_graph(ram, tmp_path):
-    compiler = shutil.which("g++")
-    if compiler is None:
-        pytest.skip("RAM signal execution harness requires g++")
+    if compiler_path := shutil.which("g++"):
+        compiler = [compiler_path]
+    elif zig := shutil.which("zig"):
+        compiler = [zig, "c++", "-Wno-nullability-completeness", "-UNDEBUG"]
+    else:
+        pytest.skip("RAM signal execution harness requires g++ or Zig")
     scenario = ram[2]
     source = next(t for t in scenario.trigger_manager.triggers if t.name == "XS SCRIPT").effects[0].message
     signals = source.split("// RAM_SIGNALS_BEGIN", 1)[1].split("// RAM_SIGNALS_END", 1)[0]
@@ -670,9 +696,9 @@ def test_ram_signal_emitted_xs_and_native_graph(ram, tmp_path):
     (tmp_path / "ram-voice-durations.h").write_text("\n".join(
         f"durations[{json.dumps(Path(name).stem)}]={clip['seconds']};" for name, clip in manifest.items()
     ))
-    executable = tmp_path / "ram-signals"
+    executable = tmp_path / ("ram-signals.exe" if os.name == "nt" else "ram-signals")
     result = subprocess.run(
-        [compiler, "-std=c++17", "-O0", "-I", str(tmp_path),
+        [*compiler, "-std=c++17", "-O0", "-I", str(tmp_path),
          str(Path(__file__).with_name("ram_signals_runtime.cpp")), "-o", str(executable)],
         capture_output=True, text=True, timeout=180,
     )

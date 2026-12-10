@@ -60,11 +60,16 @@ def _patch_xs_validate_encoding() -> None:
             file = xs_path if isinstance(xs_path, Path) else Path(xs_path)
             if not file.is_file():
                 raise ValueError(f"File '{xs_path}' does not exist")
-        else:
-            _, path = tempfile.mkstemp(suffix=".xs")
-            file = Path(path)
-            file.write_text(xs, encoding="utf-8")
-        return self.xs_check.validate(str(file.absolute()))
+            return self.xs_check.validate(str(file.absolute()))
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".xs", delete=False) as temp:
+            temp.write(xs)
+            file = Path(temp.name)
+        # xs-check prints the file path on failure. Keep that diagnostic source
+        # available, and remove successful inputs once the checker releases them.
+        valid = self.xs_check.validate(str(file))
+        if valid:
+            file.unlink()
+        return valid
 
     validate._utf8_patched = True  # type: ignore[attr-defined]
     XsManager.validate = validate

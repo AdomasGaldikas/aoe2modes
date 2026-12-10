@@ -58,6 +58,8 @@ void ramMoveCenterRam() {
     float x = cRamCenterRamMidX - fraction * cRamCenterRamHalfTravel;
     // Exact-reference native repositioning avoids pathfinding and collision.
     // Never recreate the meter: its original scenario reference survives saves.
+    vector current = xsGetUnitPosition(cRamCenterRam);
+    if (xsVectorGetX(current) == x && xsVectorGetY(current) == cRamCenterRamY) return;
     vector destination = xsVectorSet(x, cRamCenterRamY, -1.0);
     if (xsSetUnitPosition(cRamCenterRam, destination, false) == false) return;
 }
@@ -142,7 +144,7 @@ bool ramBirth(int color = 0) {
     if (civ < 1 || civ >= xsArrayGetSize(gCbaUnitByCiv)) return(false);
     int unit = xsArrayGetInt(gCbaUnitByCiv, civ);
     if (unit < 0) return(false);
-    if (cbaHasPopulationRoom(owner, unit, 1) == false) return(false);
+    if (cbaArmyHasRoom(owner, unit) == false) return(false);
     int reference = -1;
     ${BIRTHS}
     return(false);
@@ -212,7 +214,6 @@ void ramCenterTick() {
     if (gRamOwner != previous) {
         for (color = 1; <= 8) {
             xsArraySetInt(gRamWaveClock, color, 0);
-            xsArraySetInt(gRamPending, color, 0);
         }
     }
     // Each uncontested second contributes its share of a full-window award.
@@ -243,9 +244,13 @@ void ramCenterTick() {
     if (solo == 1 && gRamBalance == cRamControlScale) holding = true;
     if (solo == 2 && gRamBalance == cRamControlMinimum) holding = true;
     for (color = 1; <= 8) {
-        if (holding == false || ramTeam(color) != solo) continue;
-        if (xsArrayGetInt(gRamPresence, color) == 0) continue;
         int pending = xsArrayGetInt(gRamPending, color);
+        // Credit requires full control and personal presence. An earned packet
+        // still delivers to the Castle after the player retreats or loses center.
+        if (pending == 0) {
+            if (holding == false || ramTeam(color) != solo) continue;
+            if (xsArrayGetInt(gRamPresence, color) == 0) continue;
+        }
         int wave = xsArrayGetInt(gRamWaveClock, color);
         if (pending == 0) wave = wave + 1;
         if (wave >= ${REINFORCEMENT_SECONDS}) {
@@ -281,7 +286,10 @@ void ramCenterTick() {
         else if (solo == 1 && gRamBalance == cRamControlScale) speechState = 1;
         else if (solo == 2 && gRamBalance == cRamControlMinimum) speechState = 2;
         else if (first == 0 && second == 0 && gRamBalance == 0) speechState = 4;
-        if (speechState == 0) xsSetTriggerVariable(${CENTER_STATUS_VOICE}, 0);
+        if (speechState == 0) {
+            xsSetTriggerVariable(${CENTER_STATUS_VOICE}, 0);
+            gRamVoiceState = 0;
+        }
         else if (speechState != gRamVoiceState) {
             xsSetTriggerVariable(${CENTER_STATUS_VOICE}, speechState);
             gRamVoiceState = speechState;

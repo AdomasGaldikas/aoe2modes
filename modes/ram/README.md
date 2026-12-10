@@ -1,4 +1,31 @@
-# CBA Hero 4v4: RAM v0.12.0
+# CBA Hero 4v4 RAM v0.13.0 playtest
+
+Select the v0.13.0 RAM Data Mod and matching scenario in a fresh game. Each
+living Castle produces one soldier per wave. The Sheep starts on HOLD so you
+can assemble an army, choose a flank and coordinate a push. Move the Sheep
+along its road to change where future waves gather. The Penguin starts with
+hero production enabled.
+
+The hill still pays progression kills to the whole team. Players holding the
+hill earn a personal reserve of four soldiers. If population or the army limit
+blocks delivery, the earned soldiers wait until space opens at a surviving
+Castle. The local opening message shows your civilization's interval and army
+limit. See the [Castle roster](../../docs/cba-armies.md) and
+[heroes and supporting units](../../docs/cba-specialists.md) for the balance changes.
+
+## RAM v0.12.2 playtest
+
+Spanish can field up to 52 Conquistadors (was 48). Lithuanians can field up to
+75 Elite Leitis (was 72). Castle wave intervals and unit stats stay the same.
+
+## RAM v0.12.1 Gurjaras adjustment
+
+Gurjaras now cap at 36 Elite Chakram Throwers with a 13-second Castle wave
+interval. v0.12.0 used a 44-unit cap and 12 seconds. Chakrams retain their
+native pass-through attack. Test this change in grouped center fights,
+where multiple lines of Chakrams can hit the same formation.
+
+## RAM v0.12.0 center payouts
 
 Every uncontested game second earns center credit in proportion to your team's
 control lead. Every 180 game seconds, each active teammate receives the team's

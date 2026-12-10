@@ -5,32 +5,37 @@
   "publisher": "Wiorius",
   "visibility": "Unlisted",
   "game": "Age of Empires II: Definitive Edition",
-  "title": "CBA Hero 4v4 RAM v0.9.0",
-  "payload_version": "0.9.0",
-  "archive": "RAM-v0.9.0-mixed-content.zip",
-  "archive_sha256": "1023d7b67542622a8c2cd5514ef0c6585e37b45e47b91a4cffe60cc7ce9fc014",
+  "title": "CBA Hero 4v4 RAM v0.13.0",
+  "payload_version": "0.13.0",
+  "service_version": "2.2",
+  "published_on": "2026-12-10",
+  "archive": "RAM-v0.13.0-mixed-content.zip",
+  "archive_bytes": 115106465,
+  "archive_sha256": "65db76ad74188855df2ee7c72636ef7d1d81e90110d1b1aceaeb7ae8dfc66fda",
+  "scenario_sha256": "15a991709e4421c470373451b786d3042ffa2f4aa4f819e842b681333c8f0303",
   "tags": [
     "Data Mod",
     "Scenarios",
     "Sounds",
     "Speech"
   ],
-  "discussion_enabled": false,
+  "description": "Gather your Castle waves at home, then push for the central hill with your allies. Each surviving Castle produces one soldier per wave. Your Sheep starts on HOLD. Move it along its road to change where future waves gather.\n\nHolding the hill earns progression kills for your team. Players who hold it can also earn a personal reserve of four soldiers. If your army is full, the reinforcements wait for room at a surviving Castle. Civilization leaders, selection voices and private team signals are included.\n\nTo host a fresh match, select the RAM v0.13.0 Data Mod and the matching CBA Hero 4v4 RAM v0.13.0 custom scenario.",
   "second_client_download_verified": false,
-  "description": "RAM is a 4v4 arena battle where teamwork and control of the center shape the fight. Hold your ground, build momentum, and call for backup when your team needs it.\n\nIncludes center bonuses, reinforcements, custom voice announcements, and private team signals.\n\nTo play, select RAM as the Data Mod when creating the lobby, then choose the RAM custom scenario.",
-  "previous_release": {
-    "title": "CBA Hero 4v4 RAM v0.8.0",
-    "payload_version": "0.8.0",
-    "archive": "RAM-v0.8.0-mixed-content.zip",
-    "archive_sha256": "277dca68e651fec8dfdda0db686a4f4c548b663b9978e6440378452d81ff3bd5",
-    "service_version": "1.5"
-  },
-  "service_version": "1.7",
-  "published_on": "2026-10-24",
-  "scenario_sha256": "af84b19c47342ba092d6aa3eb96cb5681fd72da3804a24652434e9cfe1e23d5c",
-  "archive_bytes": 73410442,
+  "live_center_gameplay_verified": false,
   "live_selection_verified": false,
   "second_client_team_audio_verified": false,
+  "native_leader_gameplay_verified": false,
+  "strict_audit": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "previous_release": {
+    "title": "CBA Hero 4v4 RAM v0.12.1",
+    "payload_version": "0.12.1",
+    "archive": "RAM-v0.12.1-mixed-content.zip",
+    "archive_sha256": "c67ef197c68c4a2cc1a9e2e26ccbf896fb284f2c2104243065222fab48be0f3d",
+    "scenario_sha256": "b3dc7d1145b5ac091e33eb76edf591d59f9b3907a52566652cf695d66dd9864e"
+  },
   "release_history": [
     {
       "title": "CBA Hero 4v4 RAM v0.3.0",
@@ -68,27 +73,22 @@
       "archive": "RAM-v0.8.0-mixed-content.zip",
       "archive_sha256": "277dca68e651fec8dfdda0db686a4f4c548b663b9978e6440378452d81ff3bd5",
       "service_version": "1.5"
+    },
+    {
+      "title": "CBA Hero 4v4 RAM v0.9.0",
+      "payload_version": "0.9.0",
+      "archive": "RAM-v0.9.0-mixed-content.zip",
+      "archive_sha256": "1023d7b67542622a8c2cd5514ef0c6585e37b45e47b91a4cffe60cc7ce9fc014",
+      "scenario_sha256": "af84b19c47342ba092d6aa3eb96cb5681fd72da3804a24652434e9cfe1e23d5c",
+      "service_version": "1.7",
+      "published_on": "2026-10-24"
+    },
+    {
+      "title": "CBA Hero 4v4 RAM v0.12.1",
+      "payload_version": "0.12.1",
+      "archive": "RAM-v0.12.1-mixed-content.zip",
+      "archive_sha256": "c67ef197c68c4a2cc1a9e2e26ccbf896fb284f2c2104243065222fab48be0f3d",
+      "scenario_sha256": "b3dc7d1145b5ac091e33eb76edf591d59f9b3907a52566652cf695d66dd9864e"
     }
-  ],
-  "live_center_gameplay_verified": false,
-  "audio_style": "Energetic event announcer and civilization-language male military selection replies",
-  "speech_clips": 254,
-  "audio_uses_new_event_names": true,
-  "selection_groups": {
-    "villagers_and_work_forms": 1,
-    "spawned_genghis_armies": 2,
-    "starting_civilization_leaders": 3
-  },
-  "automated_ram_tests_passed": 74,
-  "announcer_speech_clips": 62,
-  "selection_speech_clips": 192,
-  "civilization_leader_count": 62,
-  "leader_reserved_unit_id": 2750,
-  "leader_population_cost": 1,
-  "native_leader_gameplay_verified": false,
-  "strict_audit": {
-    "errors": 0,
-    "warnings": 0
-  },
-  "preview_image_retained": true
+  ]
 }

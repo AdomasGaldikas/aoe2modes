@@ -63,7 +63,7 @@ int main() {
     now=899; lose(1); cbaSpeedTick(); assert(calls==0);
     now=900; cbaSpeedTick(); assert(calls==0); // No retroactive early loss.
     now=905; lose(5); cbaSpeedTick();
-    assert(!boosted(3) && boosted(8) && vars[154]==300 && vars[153]==0); checkFactors(owners[8],2,3);
+    assert(!boosted(3) && boosted(8) && vars[154]==300 && vars[153]==0); checkFactors(owners[8],2,1.8);
     int first=calls; for(now=906;now<1205;++now) cbaSpeedTick(); assert(calls==first);
     now=1205; cbaSpeedTick(); assert(!boosted(8) && vars[154]==0); checkFactors(owners[8],1,1);
     assert(chats.size()==2 && chats.back()=="[RA Speed] Team 2 rush ended.");
@@ -72,11 +72,11 @@ int main() {
     clear(); now=900; lose(1); lose(2); cbaSpeedTick();
     assert(boosted(3) && boosted(4) && !boosted(5));
     assert(chats.size()==1 && chats[0].find("Team 1 rush started:")!=string::npos);
-    checkFactors(owners[3],2,3); checkFactors(owners[4],2,3);
+    checkFactors(owners[3],2,1.8); checkFactors(owners[4],2,1.8);
     first=calls; now=1199; lose(3); cbaSpeedTick(); assert(calls==first+first/2);
     assert(xsArrayGetInt(gRaSpeedUntil,1)==1499 && boosted(4) && !boosted(3));
     assert(chats.size()==2 && chats[1].find("Team 1 rush refreshed:")!=string::npos);
-    checkFactors(owners[4],2,3); // Refresh never re-multiplies the survivor.
+    checkFactors(owners[4],2,1.8); // Refresh never re-multiplies the survivor.
     now=1200; cbaSpeedTick(); assert(boosted(4));
     now=1499; cbaSpeedTick(); assert(!boosted(4)); checkFactors(owners[4],1,1);
 
@@ -98,6 +98,12 @@ int main() {
         double expected=(attr==5 ? 0.9 : attr==10 ? 2.4 : 0.6)*1.1;
         assert(std::abs(entry.second-expected)<1e-4);
     }
+
+    clear(); now=900; lose(1); cbaSpeedTick();
+    now=910; lose(2); for(int c=5;c<=8;++c) lose(c);
+    cbaSpeedTick(); assert(!boosted(3) && !boosted(4));
+    assert(vars[153]==0 && vars[154]==0 && chats.size()==1);
+    checkFactors(owners[3],1,1); // No new Rush on the decisive loss.
 
     clear(); now=900; lose(1); lose(2); lose(3); lose(4); cbaSpeedTick();
     assert(calls==0 && chats.empty()); // No survivor, no boost.

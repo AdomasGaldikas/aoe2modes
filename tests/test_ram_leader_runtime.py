@@ -2,6 +2,7 @@
 
 import importlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -54,9 +55,12 @@ def _emitted_runtime():
 
 
 def test_emitted_leader_xs_sparse_identity_and_persistent_names(tmp_path):
-    compiler = shutil.which("g++")
-    if compiler is None:
-        pytest.skip("g++ is needed to execute emitted XS against independent engine state")
+    if compiler_path := shutil.which("g++"):
+        compiler = [compiler_path]
+    elif zig := shutil.which("zig"):
+        compiler = [zig, "c++", "-Wno-nullability-completeness", "-UNDEBUG"]
+    else:
+        pytest.skip("Leader XS execution harness requires g++ or Zig")
     source = _emitted_runtime()
     source = re.sub(r"rule ramCivilizationLeaderNames\s+active\s+minInterval 1",
                     "void ramCivilizationLeaderNames()", source)
@@ -133,8 +137,8 @@ CATALOGUE_CHECKS
 '''.replace("CATALOGUE_CHECKS", catalogue_checks)
     cpp = tmp_path / "leaders.cpp"
     cpp.write_text(prelude + source + main)
-    executable = tmp_path / "leaders"
-    subprocess.run([compiler, "-std=c++17", "-O0", str(cpp), "-o", str(executable)],
+    executable = tmp_path / ("leaders.exe" if os.name == "nt" else "leaders")
+    subprocess.run([*compiler, "-std=c++17", "-O0", str(cpp), "-o", str(executable)],
                    check=True, capture_output=True, text=True)
     subprocess.run([str(executable)], check=True, capture_output=True, text=True)
 

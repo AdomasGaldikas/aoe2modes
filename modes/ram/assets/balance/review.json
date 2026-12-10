@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "version": "0.11.0",
-  "status": "Whole-roster role-based test candidate; native fun and balance require playtesting.",
+  "version": "0.13.0",
+  "status": "Castle-army muster and team-combat candidate. Native human matches decide acceptance.",
   "civilization_count": 62,
-  "changed_from_v0_10_0": 57,
+  "changed_from_v0_10_0": 59,
   "rules": [
     {
       "civilization": 1,
@@ -12,7 +12,7 @@
       "army_cap": 76,
       "spawn_seconds": 9,
       "hit_points_bonus": 4,
-      "reason": "Fragile longbows get slightly sturdier individual bodies; retain their reach advantage and melee vulnerability without increasing wave frequency.",
+      "reason": "Screen Longbows with melee and use their reach to force the enemy to leave cover.",
       "unit_id": 530,
       "unit_name": "ULGBW",
       "previous": {
@@ -30,7 +30,7 @@
       "army_cap": 72,
       "spawn_seconds": 9,
       "hit_points_bonus": 0,
-      "reason": "Long-range melee damage bypasses archer-style pierce protection; reduce overlapping support mass without changing axe attacks.",
+      "reason": "Throw axes over allied infantry into armoured targets. Fast units can catch an exposed second line.",
       "unit_id": 531,
       "unit_name": "UTAXE",
       "previous": {
@@ -48,7 +48,7 @@
       "army_cap": 84,
       "spawn_seconds": 9,
       "hit_points_bonus": 4,
-      "reason": "Keep the high-pierce-armour archer counter, with steadier smaller waves and a small survival increase rather than more feed bodies.",
+      "reason": "Send Huskarls through an archer flank while a teammate handles the opposing heavy melee.",
       "unit_id": 761,
       "unit_name": "BHUSKX",
       "previous": {
@@ -66,7 +66,7 @@
       "army_cap": 68,
       "spawn_seconds": 9,
       "hit_points_bonus": 8,
-      "reason": "Retain slow elite armour and melee strength; slightly sturdier individuals with less stacked mass and replacement.",
+      "reason": "Retain the nine-second Teutonic Knight wave. It leads the frontal muster screen while its low mobility leaves room for an opposing ranged flank.",
       "unit_id": 554,
       "unit_name": "UTKNI",
       "previous": {
@@ -84,7 +84,7 @@
       "army_cap": 72,
       "spawn_seconds": 9,
       "hit_points_bonus": 4,
-      "reason": "Preserve fast attack and anti-hero specialization; trade some maximum mass for modest durability.",
+      "reason": "Hold Samurai as a second line against enemy unique units. Their bonus also works against ordinary unique Castle troops.",
       "unit_id": 560,
       "unit_name": "USMUR",
       "previous": {
@@ -99,10 +99,10 @@
       "civilization": 6,
       "name": "Chinese",
       "role": "volley_archer",
-      "army_cap": 68,
+      "army_cap": 64,
       "spawn_seconds": 9,
       "hit_points_bonus": 0,
-      "reason": "Five projectiles plus startup technologies give strong screened damage; trim saturation while retaining the volley identity.",
+      "reason": "Trim the Chu Ko Nu ceiling. A dense volley behind a screen makes every additional shooter useful.",
       "unit_id": 559,
       "unit_name": "UCHUK",
       "previous": {
@@ -120,7 +120,7 @@
       "army_cap": 52,
       "spawn_seconds": 11,
       "hit_points_bonus": 0,
-      "reason": "Preserve anti-infantry and counter resistance; reduce continuous heavy-cavalry stacking.",
+      "reason": "Time a Cataphract flank against enemy infantry and ask an ally to clear ranged anti-cavalry first.",
       "unit_id": 553,
       "unit_name": "UCATA",
       "previous": {
@@ -138,7 +138,7 @@
       "army_cap": 36,
       "spawn_seconds": 14,
       "hit_points_bonus": 0,
-      "reason": "Large-health splash frontliners remain valuable screens; limit simultaneous mass while retaining spear/camel counters.",
+      "reason": "Gather elephants behind the gate and engage with ranged support. A lost elephant army takes several slow waves to replace.",
       "unit_id": 239,
       "unit_name": "MPCAV",
       "previous": {
@@ -156,7 +156,7 @@
       "army_cap": 56,
       "spawn_seconds": 14,
       "hit_points_bonus": 0,
-      "reason": "Retain the mounted anti-cavalry skirmisher role; reduce the oppressive ranged-melee mass reported in the match.",
+      "reason": "Mamelukes punish cavalry from behind a frontline. Their slow replacement gives an opposing ranged army time to regroup.",
       "unit_id": 556,
       "unit_name": "UDERV",
       "previous": {
@@ -174,7 +174,7 @@
       "army_cap": 56,
       "spawn_seconds": 10,
       "hit_points_bonus": 4,
-      "reason": "Fragile long-range gun crews get modest staying power and field presence, offset by a slightly slower wave.",
+      "reason": "Stage Janissaries behind an ally and focus an exposed target. A reserve helps when fast troops reach the guns.",
       "unit_id": 46,
       "unit_name": "JANNI",
       "previous": {
@@ -192,7 +192,7 @@
       "army_cap": 80,
       "spawn_seconds": 8,
       "hit_points_bonus": 8,
-      "reason": "Support frontline sustain and earlier replacements with fewer simultaneous bodies; preserve native regeneration.",
+      "reason": "Cycle injured Berserks home to regenerate and let the second rank take the next fight.",
       "unit_id": 694,
       "unit_name": "UVBRK",
       "previous": {
@@ -210,7 +210,7 @@
       "army_cap": 60,
       "spawn_seconds": 9,
       "hit_points_bonus": 0,
-      "reason": "Provide mobile ranged support and anti-siege coverage through a small cap increase; retain native fragility and range.",
+      "reason": "Use Mangudai mobility to pick off siege while allied infantry holds the main approach.",
       "unit_id": 561,
       "unit_name": "UMOSU",
       "previous": {
@@ -228,7 +228,7 @@
       "army_cap": 76,
       "spawn_seconds": 8,
       "hit_points_bonus": 6,
-      "reason": "Fast melee raiders get better survival and replacement cadence rather than a larger disposable army.",
+      "reason": "Use Woad Raiders to reach an exposed flank. Their fast replacement supports repeated small raids alongside the main push.",
       "unit_id": 534,
       "unit_name": "UWBRS",
       "previous": {
@@ -243,10 +243,10 @@
       "civilization": 14,
       "name": "Spanish",
       "role": "mobile_gunpowder",
-      "army_cap": 48,
+      "army_cap": 52,
       "spawn_seconds": 12,
       "hit_points_bonus": 0,
-      "reason": "Preserve gunpowder burst and mobility while reducing the oppressive mounted gun mass observed in the match.",
+      "reason": "Mass Conquistadors for a coordinated volley. Preserve the recent RAM field-limit adjustment for that opening push.",
       "unit_id": 771,
       "unit_name": "CONQI",
       "previous": {
@@ -264,7 +264,7 @@
       "army_cap": 80,
       "spawn_seconds": 9,
       "hit_points_bonus": 0,
-      "reason": "High attack and anti-infantry bonuses keep their counter role; reduce redundant mass and continuous replacement.",
+      "reason": "Keep Jaguars near allied archers when an enemy infantry mass is ready to commit.",
       "unit_id": 726,
       "unit_name": "JAGUARX",
       "previous": {
@@ -282,7 +282,7 @@
       "army_cap": 72,
       "spawn_seconds": 9,
       "hit_points_bonus": 0,
-      "reason": "Durable fast foot archers retain mobility; limit replacement pressure while slightly increasing field flexibility.",
+      "reason": "Kite with Plumed Archers along a clear retreat path. Let allies pin targets that can outrun a foot archer.",
       "unit_id": 765,
       "unit_name": "UPLUM",
       "previous": {
@@ -298,9 +298,9 @@
       "name": "Huns",
       "role": "raiding_cavalry",
       "army_cap": 72,
-      "spawn_seconds": 12,
+      "spawn_seconds": 11,
       "hit_points_bonus": 0,
-      "reason": "Fewer fielded Tarkans with more regular replacements keep raids and building pressure active without a large tank mass.",
+      "reason": "Shorten Tarkan replacement. Breaking buildings has value only when a teammate can keep defenders occupied.",
       "unit_id": 757,
       "unit_name": "UTARK",
       "previous": {
@@ -318,7 +318,7 @@
       "army_cap": 52,
       "spawn_seconds": 13,
       "hit_points_bonus": 0,
-      "reason": "Very high-health ranged wagons should be fewer support bodies; preserve their armour, range and anti-siege vulnerability.",
+      "reason": "War Wagons absorb arrows and shoot from behind a line. A fresh mass takes time to assemble after a cavalry dive.",
       "unit_id": 829,
       "unit_name": "UWAGO",
       "previous": {
@@ -336,7 +336,7 @@
       "army_cap": 76,
       "spawn_seconds": 9,
       "hit_points_bonus": 4,
-      "reason": "Strengthen an existing ranged counter to mounted teams through modest survival and field presence.",
+      "reason": "Position Genoese Crossbowmen behind allied melee so a cavalry charge exposes itself to their bonus.",
       "unit_id": 868,
       "unit_name": "GENOE_E",
       "previous": {
@@ -354,7 +354,7 @@
       "army_cap": 68,
       "spawn_seconds": 11,
       "hit_points_bonus": 4,
-      "reason": "Make the pass-through anti-archer frontline moderately more available, with small durability and replacement improvements.",
+      "reason": "Stage Ghulams at a side gate and attack through packed archers. Heavy melee can screen that flank.",
       "unit_id": 1749,
       "unit_name": "EGHULAM",
       "previous": {
@@ -372,7 +372,7 @@
       "army_cap": 80,
       "spawn_seconds": 9,
       "hit_points_bonus": 6,
-      "reason": "Keep spear reach and cavalry punishment; sturdier counter bodies with a slightly slower stream.",
+      "reason": "Use Kamayuk reach in a second rank against cavalry. Allied ranged units answer infantry that stalls the advance.",
       "unit_id": 881,
       "unit_name": "EKAMA",
       "previous": {
@@ -390,7 +390,7 @@
       "army_cap": 76,
       "spawn_seconds": 11,
       "hit_points_bonus": 4,
-      "reason": "More reliable light-cavalry replacements and modest survival help teams reach enemy siege and backlines.",
+      "reason": "Gather Magyar Huszars outside the main melee and raid isolated siege when a teammate engages.",
       "unit_id": 871,
       "unit_name": "UMAGYX",
       "previous": {
@@ -408,7 +408,7 @@
       "army_cap": 52,
       "spawn_seconds": 11,
       "hit_points_bonus": 0,
-      "reason": "High melee armour remains their strength; reduce stacked heavy-frontline mass without removing ranged counters.",
+      "reason": "Boyars anchor melee fights and need ranged support against specialist cavalry counters.",
       "unit_id": 878,
       "unit_name": "EBOYA",
       "previous": {
@@ -426,7 +426,7 @@
       "army_cap": 36,
       "spawn_seconds": 13,
       "hit_points_bonus": 0,
-      "reason": "Organ Gun projectiles and spread are retained; slightly higher field capacity is offset by slower replacements.",
+      "reason": "Organ Guns cover narrow approaches behind a screen. Keeping several batteries together makes a flank especially valuable.",
       "unit_id": 1001,
       "unit_name": "ORGAN",
       "previous": {
@@ -444,7 +444,7 @@
       "army_cap": 80,
       "spawn_seconds": 8,
       "hit_points_bonus": 8,
-      "reason": "Fragile high-damage infantry receive sturdier bodies instead of a larger feed-prone cap.",
+      "reason": "Reserve Shotels for a coordinated surround. Their replacement and extra health limit losses when entering melee.",
       "unit_id": 1018,
       "unit_name": "ESHOTEL",
       "previous": {
@@ -459,10 +459,10 @@
       "civilization": 26,
       "name": "Malians",
       "role": "mobile_throwing_support",
-      "army_cap": 72,
-      "spawn_seconds": 11,
+      "army_cap": 68,
+      "spawn_seconds": 10,
       "hit_points_bonus": 4,
-      "reason": "Long-range melee-damage support remains mobile; slightly tougher bodies with lower saturation and replacement.",
+      "reason": "Give Gbetos faster rebuilding in exchange for a smaller full army. Ranged melee damage rewards safe shots behind allies.",
       "unit_id": 1015,
       "unit_name": "EGBETO",
       "previous": {
@@ -480,7 +480,7 @@
       "army_cap": 64,
       "spawn_seconds": 10,
       "hit_points_bonus": 4,
-      "reason": "Maintain a useful mounted-archer counter in mixed teams with a modest durability improvement.",
+      "reason": "Use Camel Archers to contest opposing mounted archers while a teammate secures the ground beneath them.",
       "unit_id": 1009,
       "unit_name": "ECAMAR",
       "previous": {
@@ -495,10 +495,10 @@
       "civilization": 28,
       "name": "Khmer",
       "role": "pass_through_elephant_siege",
-      "army_cap": 28,
+      "army_cap": 26,
       "spawn_seconds": 15,
       "hit_points_bonus": 0,
-      "reason": "Pass-through shots can damage several screened units; limit stacked elephant batteries while preserving their native mechanics.",
+      "reason": "Reduce the full Ballista Elephant battery. A line of shots through a packed gate multiplies its value behind an allied wall of units.",
       "unit_id": 1122,
       "unit_name": "EELEBALI",
       "previous": {
@@ -516,7 +516,7 @@
       "army_cap": 76,
       "spawn_seconds": 6,
       "hit_points_bonus": 8,
-      "reason": "Retain rapid low-population swarms, but trade maximum mass for sturdier individuals to reduce death feeding.",
+      "reason": "Spread Karambits into gaps or surround an isolated target. Feeding them singly accelerates enemy hero progression.",
       "unit_id": 1125,
       "unit_name": "EKARAM",
       "previous": {
@@ -534,7 +534,7 @@
       "army_cap": 56,
       "spawn_seconds": 11,
       "hit_points_bonus": 4,
-      "reason": "Scattered darts retain packed-army threat; tougher individuals replace part of the old mass and firing saturation.",
+      "reason": "Arambai punish clustered targets. Keep room to retreat when an opponent spreads out or closes from two sides.",
       "unit_id": 1128,
       "unit_name": "EARAMBAI",
       "previous": {
@@ -552,7 +552,7 @@
       "army_cap": 80,
       "spawn_seconds": 10,
       "hit_points_bonus": 6,
-      "reason": "Improve individual staying power against ranged pressure while trimming maximum body count.",
+      "reason": "Rattan Archers can take an arrow exchange for their allies. Ask for melee cover when cavalry approaches.",
       "unit_id": 1131,
       "unit_name": "ERATAN",
       "previous": {
@@ -570,7 +570,7 @@
       "army_cap": 44,
       "spawn_seconds": 12,
       "hit_points_bonus": 0,
-      "reason": "A small cap increase supports the combined mounted/dismounted role; preserve the extra body without additional HP.",
+      "reason": "Keep a second rank behind Konniks to exploit the dismounted survivors after the cavalry charge.",
       "unit_id": 1227,
       "unit_name": "EKONNIK",
       "previous": {
@@ -588,7 +588,7 @@
       "army_cap": 64,
       "spawn_seconds": 11,
       "hit_points_bonus": 0,
-      "reason": "Native gold generation has little value in this free-resource mode; improve field presence and replacement modestly.",
+      "reason": "Use Keshiks to draw a response on a flank while the main army gathers. Their economic ability has little value in this mode.",
       "unit_id": 1230,
       "unit_name": "EKESHIK",
       "previous": {
@@ -605,8 +605,8 @@
       "role": "volley_mobile_archer",
       "army_cap": 64,
       "spawn_seconds": 12,
-      "hit_points_bonus": 4,
-      "reason": "Fragile multi-arrow cavalry gain modest durability and field capacity; preserve existing wave frequency and native volleys.",
+      "hit_points_bonus": 8,
+      "reason": "Give fragile Kipchaks four more HP and retain their field threshold. Behind a moving screen they can exploit volleys and survive a costly retreat.",
       "unit_id": 1233,
       "unit_name": "EKIPCHAK",
       "previous": {
@@ -621,10 +621,10 @@
       "civilization": 35,
       "name": "Lithuanians",
       "role": "armour_ignoring_cavalry",
-      "army_cap": 72,
+      "army_cap": 75,
       "spawn_seconds": 9,
       "hit_points_bonus": 18,
-      "reason": "Retain the mounted durability correction from the live report; preserve armour bypass and cavalry counters.",
+      "reason": "Send Leitis against heavy armour while an allied ranged line handles anti-cavalry troops. Retain the recent RAM field-limit increase.",
       "unit_id": 1236,
       "unit_name": "ELEITIS",
       "previous": {
@@ -642,7 +642,7 @@
       "army_cap": 56,
       "spawn_seconds": 9,
       "hit_points_bonus": 0,
-      "reason": "Opening charge remains dangerous; reduce overlapping charge bodies and replacement pressure.",
+      "reason": "Coordinate the first Coustillier charge, then withdraw for a recharge while allied infantry holds.",
       "unit_id": 1657,
       "unit_name": "ECOUSTILLIER",
       "previous": {
@@ -660,7 +660,7 @@
       "army_cap": 84,
       "spawn_seconds": 9,
       "hit_points_bonus": 4,
-      "reason": "Preserve native bonus-damage resistance; use modest individual durability with less accumulated mass.",
+      "reason": "Use Serjeants to absorb a counterattack while a ranged teammate establishes position.",
       "unit_id": 1659,
       "unit_name": "ESERJEANT",
       "previous": {
@@ -675,10 +675,10 @@
       "civilization": 38,
       "name": "Poles",
       "role": "armour_stripping_infantry",
-      "army_cap": 60,
+      "army_cap": 56,
       "spawn_seconds": 9,
       "hit_points_bonus": 0,
-      "reason": "Armour stripping amplifies allied damage; retain the utility and cap but slow continuous stacking.",
+      "reason": "Trim the Obuch ceiling. Stripping armour creates openings for every allied attacker on the same target.",
       "unit_id": 1703,
       "unit_name": "EOBUCH",
       "previous": {
@@ -696,7 +696,7 @@
       "army_cap": 32,
       "spawn_seconds": 16,
       "hit_points_bonus": 0,
-      "reason": "High-health multi-projectile screens remain useful; keep the reduced battery size and replacement pace.",
+      "reason": "Use Hussite Wagons to shelter allied ranged troops, keeping enough space for them to fire and move.",
       "unit_id": 1706,
       "unit_name": "EHUSSITEWAGON",
       "previous": {
@@ -714,7 +714,7 @@
       "army_cap": 56,
       "spawn_seconds": 9,
       "hit_points_bonus": 4,
-      "reason": "Retain native charge and recovery with a small survival improvement, offset by lower mass and replacement.",
+      "reason": "Reserve Urumi Swordsmen for contact with a grouped melee line, where charged attacks can pay for their approach.",
       "unit_id": 1737,
       "unit_name": "EURUMI",
       "previous": {
@@ -732,7 +732,7 @@
       "army_cap": 44,
       "spawn_seconds": 9,
       "hit_points_bonus": 0,
-      "reason": "Weapon switching provides flexibility; slightly more field presence is offset by slower replacements.",
+      "reason": "Keep Ratha mobile and choose their weapon for the opposing formation. Teammates can cover a switch or withdrawal.",
       "unit_id": 1761,
       "unit_name": "ERATHA2",
       "previous": {
@@ -747,10 +747,10 @@
       "civilization": 42,
       "name": "Gurjaras",
       "role": "pass_through_throwing_support",
-      "army_cap": 44,
-      "spawn_seconds": 12,
+      "army_cap": 36,
+      "spawn_seconds": 13,
       "hit_points_bonus": 0,
-      "reason": "Line attacks retain team-fight value; a small capacity increase is offset by a slower stream.",
+      "reason": "Keep the reduced RAM Chakram threshold. Line damage through a packed formation scales with the number of targets.",
       "unit_id": 1743,
       "unit_name": "ECHAKRAM",
       "previous": {
@@ -768,7 +768,7 @@
       "army_cap": 56,
       "spawn_seconds": 10,
       "hit_points_bonus": 0,
-      "reason": "Strong cavalry with allied-infantry support value should have less overlapping mass; preserve the native aura.",
+      "reason": "Bring Centurions alongside an infantry teammate to capture the value of the support aura.",
       "unit_id": 1792,
       "unit_name": "ECENTURION",
       "previous": {
@@ -783,10 +783,10 @@
       "civilization": 44,
       "name": "Armenians",
       "role": "armour_ignoring_archer",
-      "army_cap": 76,
+      "army_cap": 72,
       "spawn_seconds": 8,
       "hit_points_bonus": 0,
-      "reason": "Keep native armour-ignoring archers useful before later attack upgrades; reduce maximum mass slightly without slowing replacements or buffing raw attack.",
+      "reason": "Reduce Composite Bowman mass. Armour bypass already gives them reliable damage into heavy frontline units.",
       "unit_id": 1802,
       "unit_name": "ECOMPBOW",
       "previous": {
@@ -804,7 +804,7 @@
       "army_cap": 72,
       "spawn_seconds": 9,
       "hit_points_bonus": 0,
-      "reason": "Nearby-unit attack stacking remains intact; reduce formation mass and replacement without a blanket damage rewrite.",
+      "reason": "Assemble Monaspa together and flank as a group. Splitting the formation trades local strength for map coverage.",
       "unit_id": 1805,
       "unit_name": "EMONASPA",
       "previous": {
@@ -822,7 +822,7 @@
       "army_cap": 72,
       "spawn_seconds": 10,
       "hit_points_bonus": 4,
-      "reason": "Retain ranged/melee flexibility with modest individual staying power and field presence.",
+      "reason": "Change Immortal weapons as the fight closes. Both Elite forms should receive the same durability adjustment.",
       "unit_id": 2175,
       "unit_name": "Elite Immortal Ranged",
       "previous": {
@@ -840,7 +840,7 @@
       "army_cap": 76,
       "spawn_seconds": 10,
       "hit_points_bonus": 8,
-      "reason": "Sturdier aura-support infantry can accompany allies; slightly smaller field mass offsets durability while wave frequency stays unchanged.",
+      "reason": "Keep Strategoi in reach of allied troops and protect them during a contested push.",
       "unit_id": 2105,
       "unit_name": "Elite Strategos",
       "previous": {
@@ -858,7 +858,7 @@
       "army_cap": 72,
       "spawn_seconds": 9,
       "hit_points_bonus": 0,
-      "reason": "Native splash and pierce protection provide strong screened frontline value; limit stacked mass and replacement.",
+      "reason": "Use Hippeis against crowded melee and to absorb arrow fire. Ranged opponents can pull them out of position.",
       "unit_id": 2108,
       "unit_name": "Elite Hippeus",
       "previous": {
@@ -876,7 +876,7 @@
       "army_cap": 64,
       "spawn_seconds": 9,
       "hit_points_bonus": 4,
-      "reason": "Support an existing cavalry response with moderate survival and more reliable replacements; preserve native defensive mechanics.",
+      "reason": "Deploy White Feather Guards on the approach cavalry needs to cross. Allied archers benefit from their ability to delay targets.",
       "unit_id": 1961,
       "unit_name": "EWHTFTHRG",
       "previous": {
@@ -891,10 +891,10 @@
       "civilization": 50,
       "name": "Wu",
       "role": "long_range_fire_archer",
-      "army_cap": 60,
+      "army_cap": 56,
       "spawn_seconds": 11,
       "hit_points_bonus": 0,
-      "reason": "Extreme reach and native fire effects need screened limits; preserve the weapon and slow replacement slightly.",
+      "reason": "Trim Fire Archer mass behind established screens. Reach and sustained fire reward holding a position with teammates.",
       "unit_id": 1970,
       "unit_name": "EFIREARCHER",
       "previous": {
@@ -912,7 +912,7 @@
       "army_cap": 56,
       "spawn_seconds": 11,
       "hit_points_bonus": 0,
-      "reason": "High pierce armour and archer bonus retain backline pressure; reduce simultaneous raiding mass and replacement.",
+      "reason": "Use Tiger Cavalry to pressure archers and preserve surviving veterans between engagements.",
       "unit_id": 1951,
       "unit_name": "ETIGERCAV",
       "previous": {
@@ -930,7 +930,7 @@
       "army_cap": 72,
       "spawn_seconds": 11,
       "hit_points_bonus": 0,
-      "reason": "Native durable armour can block melee attacks; preserve the defensive mechanic while trimming stacked mass and replacement.",
+      "reason": "Commit Iron Pagodas to hold a melee frontage. An allied ranged force can punish enemies that decline the fight.",
       "unit_id": 1910,
       "unit_name": "EIRONPAG",
       "previous": {
@@ -948,7 +948,7 @@
       "army_cap": 76,
       "spawn_seconds": 10,
       "hit_points_bonus": 6,
-      "reason": "Improve frontline survival while reducing field cap; retain lasting-damage utility and existing wave frequency without adding attack.",
+      "reason": "Engage with Liao Dao and let teammates finish wounded targets as lasting damage accumulates.",
       "unit_id": 1922,
       "unit_name": "ELIAODAO",
       "previous": {
@@ -966,7 +966,7 @@
       "army_cap": 64,
       "spawn_seconds": 11,
       "hit_points_bonus": 0,
-      "reason": "High-pierce-armour cavalry with hero pressure remains specialized; reduce mass and constant replacement.",
+      "reason": "Use Companion Cavalry to chase exposed unique troops and leaders vulnerable to their attack bonus.",
       "unit_id": 2383,
       "unit_name": "Elite Companion Cavalry",
       "previous": {
@@ -984,7 +984,7 @@
       "army_cap": 84,
       "spawn_seconds": 9,
       "hit_points_bonus": 6,
-      "reason": "Sturdier anti-cavalry bodies retain useful counters, with smaller and slightly slower waves to limit death feeding.",
+      "reason": "Rhomphaia Warriors punish cavalry that commits. Let an allied mobile force decide when to pursue.",
       "unit_id": 2387,
       "unit_name": "Elite Rhomphaia Warrior",
       "previous": {
@@ -1002,7 +1002,7 @@
       "army_cap": 72,
       "spawn_seconds": 10,
       "hit_points_bonus": 4,
-      "reason": "Preserve native weapon mechanics; modest individual survival replaces some continuous firing saturation.",
+      "reason": "Hold Pattiyodha Longbowmen behind a frontline with space to reposition. The field limit leaves a useful reserve.",
       "unit_id": 2389,
       "unit_name": "Elite Pattiyodha Longbowman",
       "previous": {
@@ -1020,7 +1020,7 @@
       "army_cap": 72,
       "spawn_seconds": 9,
       "hit_points_bonus": 0,
-      "reason": "Native attack speed grows during sustained combat, alongside broad counters and a durable body; limit maximum mass and replacement.",
+      "reason": "Keep Temple Guards in sustained melee so their attack speed develops. Rotate a fresh group in after a retreat.",
       "unit_id": 2587,
       "unit_name": "Elite Temple Guard",
       "previous": {
@@ -1035,10 +1035,10 @@
       "civilization": 58,
       "name": "Mapuche",
       "role": "snaring_mobile_archer",
-      "army_cap": 72,
+      "army_cap": 68,
       "spawn_seconds": 10,
       "hit_points_bonus": 0,
-      "reason": "Native slow and high mobility give strong team focus-fire value; reduce maximum snare saturation without buffing raw damage.",
+      "reason": "Trim Bolas Rider mass. One snared target enables focus fire from an entire allied formation.",
       "unit_id": 2571,
       "unit_name": "EBOLASR",
       "previous": {
@@ -1056,7 +1056,7 @@
       "army_cap": 72,
       "spawn_seconds": 9,
       "hit_points_bonus": 0,
-      "reason": "Large native splash keeps team-fight value; reduce accumulated bodies and replacement pressure.",
+      "reason": "Ibirapema Warriors benefit from an ally pinning targets for their area damage. Spread formations give opponents counterplay.",
       "unit_id": 2584,
       "unit_name": "EIBIRAP",
       "previous": {
@@ -1074,7 +1074,7 @@
       "army_cap": 76,
       "spawn_seconds": 9,
       "hit_points_bonus": 0,
-      "reason": "Retain the native opening javelin and pierce resistance; modestly limit dense frontline stacking.",
+      "reason": "Coordinate the Hearth Troops' opening javelins with an allied volley, then close as a group.",
       "unit_id": 2706,
       "unit_name": "Elite Hearth Troop",
       "previous": {
@@ -1092,7 +1092,7 @@
       "army_cap": 64,
       "spawn_seconds": 10,
       "hit_points_bonus": 0,
-      "reason": "Fast ranged-melee attacks bypass pierce protection; reduce sustained mass while keeping their distinct counter role.",
+      "reason": "Use Jarls to threaten armoured targets with ranged melee attacks and a safe retreat lane.",
       "unit_id": 2709,
       "unit_name": "Elite Jarl",
       "previous": {
@@ -1110,7 +1110,7 @@
       "army_cap": 76,
       "spawn_seconds": 9,
       "hit_points_bonus": 0,
-      "reason": "Retain anti-cavalry and building-raiding torch utility, with slightly lower field stacking and replacement.",
+      "reason": "Coordinate a Jomsviking raid on buildings while another army pins the defenders at the gate.",
       "unit_id": 2712,
       "unit_name": "Elite Jomsviking",
       "previous": {

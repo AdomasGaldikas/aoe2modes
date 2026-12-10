@@ -1,8 +1,8 @@
 [mode]
 id = "ra_speed"
 name = "CBA Hero 4v4: RA Speed"
-version = "0.1.5"
-description = "Normal RA map and rules with a bounded teammate-loss Speed Rush: 2x movement and 3x fire rate for five minutes after the fifteen-minute warm-up."
+version = "0.2.0"
+description = "Gather Castle armies at home and coordinate team attacks. After minute 15, losing a teammate gives survivors double movement and 1.8x attack rate for five game minutes."
 authors = []
 tags = ["cba", "hero", "arena", "4v4", "speed"]
 
@@ -42,4 +42,410 @@ scripts = []
 delay_seconds = 900
 duration_seconds = 300
 movement_multiplier = 2.0
-fire_rate_multiplier = 3.0
+fire_rate_multiplier = 1.8
+
+# All Castle-wave definitions use native unit and counter identities.
+[civilization_balance]
+enabled = true
+
+[[civilization_balance.adjustments]]
+civilization = 1
+army_cap = 72
+spawn_seconds = 9
+hit_points_bonus = 4
+reason = "A smaller Longbow line limits the initial high-speed volley from outside the fight."
+
+[[civilization_balance.adjustments]]
+civilization = 2
+army_cap = 72
+spawn_seconds = 9
+reason = "Throw axes over allied infantry into armoured targets. Fast units can catch an exposed second line."
+
+[[civilization_balance.adjustments]]
+civilization = 3
+army_cap = 84
+spawn_seconds = 9
+hit_points_bonus = 4
+reason = "Send Huskarls through an archer flank while a teammate handles the opposing heavy melee."
+
+[[civilization_balance.adjustments]]
+civilization = 4
+army_cap = 68
+spawn_seconds = 9
+hit_points_bonus = 8
+reason = "Retain the nine-second Teutonic Knight wave. It leads the frontal muster screen while its low mobility leaves room for an opposing ranged flank."
+
+[[civilization_balance.adjustments]]
+civilization = 5
+army_cap = 72
+spawn_seconds = 9
+hit_points_bonus = 4
+reason = "Hold Samurai as a second line against enemy unique units. Their bonus also works against ordinary unique Castle troops."
+
+[[civilization_balance.adjustments]]
+civilization = 6
+army_cap = 60
+spawn_seconds = 9
+reason = "Limit the mass of extra projectiles during a boosted volley."
+
+[[civilization_balance.adjustments]]
+civilization = 7
+army_cap = 52
+spawn_seconds = 11
+reason = "Time a Cataphract flank against enemy infantry and ask an ally to clear ranged anti-cavalry first."
+
+[[civilization_balance.adjustments]]
+civilization = 8
+army_cap = 36
+spawn_seconds = 14
+reason = "Gather elephants behind the gate and engage with ranged support. A lost elephant army takes several slow waves to replace."
+
+[[civilization_balance.adjustments]]
+civilization = 9
+army_cap = 52
+spawn_seconds = 14
+reason = "Cap the mobile anti-cavalry screen during a Rush chase."
+
+[[civilization_balance.adjustments]]
+civilization = 10
+army_cap = 56
+spawn_seconds = 10
+hit_points_bonus = 4
+reason = "Stage Janissaries behind an ally and focus an exposed target. A reserve helps when fast troops reach the guns."
+
+[[civilization_balance.adjustments]]
+civilization = 11
+army_cap = 80
+spawn_seconds = 8
+hit_points_bonus = 8
+reason = "Cycle injured Berserks home to regenerate and let the second rank take the next fight."
+
+[[civilization_balance.adjustments]]
+civilization = 12
+army_cap = 56
+spawn_seconds = 9
+reason = "Limit how many Mangudai can kite and focus siege during a Rush."
+
+[[civilization_balance.adjustments]]
+civilization = 13
+army_cap = 76
+spawn_seconds = 8
+hit_points_bonus = 6
+reason = "Use Woad Raiders to reach an exposed flank. Their fast replacement supports repeated small raids alongside the main push."
+
+[[civilization_balance.adjustments]]
+civilization = 14
+army_cap = 48
+spawn_seconds = 12
+reason = "Keep the previous 48 threshold in Speed because boosted gun volleys can concentrate quickly."
+
+[[civilization_balance.adjustments]]
+civilization = 15
+army_cap = 80
+spawn_seconds = 9
+reason = "Keep Jaguars near allied archers when an enemy infantry mass is ready to commit."
+
+[[civilization_balance.adjustments]]
+civilization = 16
+army_cap = 72
+spawn_seconds = 9
+reason = "Kite with Plumed Archers along a clear retreat path. Let allies pin targets that can outrun a foot archer."
+
+[[civilization_balance.adjustments]]
+civilization = 17
+army_cap = 68
+spawn_seconds = 11
+reason = "Stagger the size of the Tarkan building dive during Rush."
+
+[[civilization_balance.adjustments]]
+civilization = 18
+army_cap = 52
+spawn_seconds = 13
+reason = "War Wagons absorb arrows and shoot from behind a line. A fresh mass takes time to assemble after a cavalry dive."
+
+[[civilization_balance.adjustments]]
+civilization = 19
+army_cap = 76
+spawn_seconds = 8
+hit_points_bonus = 4
+reason = "One second faster per wave helps prepare a mounted-Rush counter before the next push."
+
+[[civilization_balance.adjustments]]
+civilization = 20
+army_cap = 68
+spawn_seconds = 11
+hit_points_bonus = 4
+reason = "Stage Ghulams at a side gate and attack through packed archers. Heavy melee can screen that flank."
+
+[[civilization_balance.adjustments]]
+civilization = 21
+army_cap = 80
+spawn_seconds = 8
+hit_points_bonus = 6
+reason = "One second faster per wave gives the team an anti-cavalry reserve when a Rush hits."
+
+[[civilization_balance.adjustments]]
+civilization = 22
+army_cap = 76
+spawn_seconds = 11
+hit_points_bonus = 4
+reason = "Gather Magyar Huszars outside the main melee and raid isolated siege when a teammate engages."
+
+[[civilization_balance.adjustments]]
+civilization = 23
+army_cap = 52
+spawn_seconds = 11
+reason = "Boyars anchor melee fights and need ranged support against specialist cavalry counters."
+
+[[civilization_balance.adjustments]]
+civilization = 24
+army_cap = 32
+spawn_seconds = 13
+reason = "Reduce stacked gun volleys arriving together under Rush."
+
+[[civilization_balance.adjustments]]
+civilization = 25
+army_cap = 80
+spawn_seconds = 8
+hit_points_bonus = 8
+reason = "Reserve Shotels for a coordinated surround. Their replacement and extra health limit losses when entering melee."
+
+[[civilization_balance.adjustments]]
+civilization = 26
+army_cap = 64
+spawn_seconds = 10
+hit_points_bonus = 4
+reason = "Limit the size of the mobile throwing line that can concentrate under Rush."
+
+[[civilization_balance.adjustments]]
+civilization = 27
+army_cap = 60
+spawn_seconds = 10
+hit_points_bonus = 4
+reason = "Keep the mounted archer counter available but limit mass kiting under Rush."
+
+[[civilization_balance.adjustments]]
+civilization = 28
+army_cap = 24
+spawn_seconds = 15
+reason = "At four working Castles, six intact waves already form a complete Speed battery."
+
+[[civilization_balance.adjustments]]
+civilization = 29
+army_cap = 76
+spawn_seconds = 6
+hit_points_bonus = 8
+reason = "Spread Karambits into gaps or surround an isolated target. Feeding them singly accelerates enemy hero progression."
+
+[[civilization_balance.adjustments]]
+civilization = 30
+army_cap = 52
+spawn_seconds = 11
+hit_points_bonus = 4
+reason = "A smaller dart mass gives dispersed defenders more room to survive the opening Rush."
+
+[[civilization_balance.adjustments]]
+civilization = 31
+army_cap = 80
+spawn_seconds = 10
+hit_points_bonus = 6
+reason = "Rattan Archers can take an arrow exchange for their allies. Ask for melee cover when cavalry approaches."
+
+[[civilization_balance.adjustments]]
+civilization = 32
+army_cap = 44
+spawn_seconds = 12
+reason = "Keep a second rank behind Konniks to exploit the dismounted survivors after the cavalry charge."
+
+[[civilization_balance.adjustments]]
+civilization = 33
+army_cap = 64
+spawn_seconds = 11
+reason = "Use Keshiks to draw a response on a flank while the main army gathers. Their economic ability has little value in this mode."
+
+[[civilization_balance.adjustments]]
+civilization = 34
+army_cap = 64
+spawn_seconds = 12
+hit_points_bonus = 8
+reason = "Give fragile Kipchaks four more HP and retain their field threshold. Behind a moving screen they can exploit volleys and survive a costly retreat."
+
+[[civilization_balance.adjustments]]
+civilization = 35
+army_cap = 75
+spawn_seconds = 9
+hit_points_bonus = 18
+reason = "Send Leitis against heavy armour while an allied ranged line handles anti-cavalry troops. Retain the recent RAM field-limit increase."
+
+[[civilization_balance.adjustments]]
+civilization = 36
+army_cap = 52
+spawn_seconds = 9
+reason = "Limit simultaneous charge bodies while preserving repeated charge-and-retreat play."
+
+[[civilization_balance.adjustments]]
+civilization = 37
+army_cap = 84
+spawn_seconds = 9
+hit_points_bonus = 4
+reason = "Use Serjeants to absorb a counterattack while a ranged teammate establishes position."
+
+[[civilization_balance.adjustments]]
+civilization = 38
+army_cap = 56
+spawn_seconds = 9
+reason = "Trim the Obuch ceiling. Stripping armour creates openings for every allied attacker on the same target."
+
+[[civilization_balance.adjustments]]
+civilization = 39
+army_cap = 32
+spawn_seconds = 16
+reason = "Use Hussite Wagons to shelter allied ranged troops, keeping enough space for them to fire and move."
+
+[[civilization_balance.adjustments]]
+civilization = 40
+army_cap = 56
+spawn_seconds = 9
+hit_points_bonus = 4
+reason = "Reserve Urumi Swordsmen for contact with a grouped melee line, where charged attacks can pay for their approach."
+
+[[civilization_balance.adjustments]]
+civilization = 41
+army_cap = 44
+spawn_seconds = 9
+reason = "Keep Ratha mobile and choose their weapon for the opposing formation. Teammates can cover a switch or withdrawal."
+
+[[civilization_balance.adjustments]]
+civilization = 42
+army_cap = 32
+spawn_seconds = 13
+reason = "Eight four-Castle waves are enough for a full Speed threshold before other military."
+
+[[civilization_balance.adjustments]]
+civilization = 43
+army_cap = 56
+spawn_seconds = 10
+reason = "Bring Centurions alongside an infantry teammate to capture the value of the support aura."
+
+[[civilization_balance.adjustments]]
+civilization = 44
+army_cap = 68
+spawn_seconds = 8
+reason = "Trim armour-bypassing volleys when boosted archers can reposition and focus fire."
+
+[[civilization_balance.adjustments]]
+civilization = 45
+army_cap = 72
+spawn_seconds = 9
+reason = "Assemble Monaspa together and flank as a group. Splitting the formation trades local strength for map coverage."
+
+[[civilization_balance.adjustments]]
+civilization = 46
+army_cap = 72
+spawn_seconds = 10
+hit_points_bonus = 4
+reason = "Change Immortal weapons as the fight closes. Both Elite forms should receive the same durability adjustment."
+
+[[civilization_balance.adjustments]]
+civilization = 47
+army_cap = 76
+spawn_seconds = 10
+hit_points_bonus = 8
+reason = "Keep Strategoi in reach of allied troops and protect them during a contested push."
+
+[[civilization_balance.adjustments]]
+civilization = 48
+army_cap = 68
+spawn_seconds = 9
+reason = "Keep the melee area threat while limiting how many boosted bodies can enter contact together."
+
+[[civilization_balance.adjustments]]
+civilization = 49
+army_cap = 64
+spawn_seconds = 9
+hit_points_bonus = 4
+reason = "Deploy White Feather Guards on the approach cavalry needs to cross. Allied archers benefit from their ability to delay targets."
+
+[[civilization_balance.adjustments]]
+civilization = 50
+army_cap = 52
+spawn_seconds = 11
+reason = "Restrict the accumulated long-range volley before a Rush extends its reach through movement."
+
+[[civilization_balance.adjustments]]
+civilization = 51
+army_cap = 56
+spawn_seconds = 11
+reason = "Use Tiger Cavalry to pressure archers and preserve surviving veterans between engagements."
+
+[[civilization_balance.adjustments]]
+civilization = 52
+army_cap = 72
+spawn_seconds = 11
+reason = "Commit Iron Pagodas to hold a melee frontage. An allied ranged force can punish enemies that decline the fight."
+
+[[civilization_balance.adjustments]]
+civilization = 53
+army_cap = 76
+spawn_seconds = 10
+hit_points_bonus = 6
+reason = "Engage with Liao Dao and let teammates finish wounded targets as lasting damage accumulates."
+
+[[civilization_balance.adjustments]]
+civilization = 54
+army_cap = 64
+spawn_seconds = 11
+reason = "Use Companion Cavalry to chase exposed unique troops and leaders vulnerable to their attack bonus."
+
+[[civilization_balance.adjustments]]
+civilization = 55
+army_cap = 84
+spawn_seconds = 9
+hit_points_bonus = 6
+reason = "Rhomphaia Warriors punish cavalry that commits. Let an allied mobile force decide when to pursue."
+
+[[civilization_balance.adjustments]]
+civilization = 56
+army_cap = 72
+spawn_seconds = 10
+hit_points_bonus = 4
+reason = "Hold Pattiyodha Longbowmen behind a frontline with space to reposition. The field limit leaves a useful reserve."
+
+[[civilization_balance.adjustments]]
+civilization = 57
+army_cap = 72
+spawn_seconds = 9
+reason = "Keep Temple Guards in sustained melee so their attack speed develops. Rotate a fresh group in after a retreat."
+
+[[civilization_balance.adjustments]]
+civilization = 58
+army_cap = 64
+spawn_seconds = 10
+reason = "Limit simultaneous snares in the accelerated chase while keeping the support ability intact."
+
+[[civilization_balance.adjustments]]
+civilization = 59
+army_cap = 72
+spawn_seconds = 9
+reason = "Ibirapema Warriors benefit from an ally pinning targets for their area damage. Spread formations give opponents counterplay."
+
+[[civilization_balance.adjustments]]
+civilization = 60
+army_cap = 76
+spawn_seconds = 9
+reason = "Coordinate the Hearth Troops' opening javelins with an allied volley, then close as a group."
+
+[[civilization_balance.adjustments]]
+civilization = 61
+army_cap = 64
+spawn_seconds = 10
+reason = "Use Jarls to threaten armoured targets with ranged melee attacks and a safe retreat lane."
+
+[[civilization_balance.adjustments]]
+civilization = 62
+army_cap = 76
+spawn_seconds = 9
+reason = "Coordinate a Jomsviking raid on buildings while another army pins the defenders at the gate."
+
+[specialist_balance]
+enabled = true

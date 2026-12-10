@@ -612,9 +612,9 @@ REAR_CLIFF_PERIMETERS = (
 )
 
 PUBLIC_INSTRUCTIONS = (
-    "CBA HERO 4v4: RA\r\r"
+    "{title}\r\r"
     "HOW TO PLAY\r"
-    "Units spawn automatically and march into the arena. Defeat enemy units to unlock "
+    "{opening} Defeat enemy units to unlock "
     "stronger heroes. Protect your four Castles and destroy every enemy Castle to win.\r\r"
     "TEAMS\r"
     "Blue, Red, Green, and Yellow face Teal, Purple, Gray, and Orange. Close any unused "
@@ -658,7 +658,7 @@ PUBLIC_INSTRUCTIONS = (
     "200 Robin Hood | 400 Theodoric | 600 Charles Martel\r"
     "800 Harald Hardrada | 1000 Genghis | 1500 faster Genghis\r"
     "2000 Super Genghis | 2501 rapid Super Genghis | 3001 SGK250\r"
-    "3500 faster SGK250 | 5000 dual SGK250. No adrenaline fire-rate multiplier."
+    "3500 faster SGK250 | 5000 dual SGK250.{speed_note}"
 )
 
 WHITE_KING_KILL_COUNTERS = {
@@ -727,6 +727,7 @@ SOURCE_HERO_RANGE_AREAS = tuple(
     for x1, x2 in SOURCE_RANGE_LEVEL_SPANS
 )
 SOURCE_ARMY_CONTROLLER_POSITION = (6.5, 61.5)
+SOURCE_ARMY_HOLD_POSITION = (2.5, 61.5)
 SOURCE_HERO_CONTROLLER_POSITION = (6.5, 65.5)
 SOURCE_RANGE_SIGNS = (
     ((2.5, 60.5), "HOLD - new armies stay home"),
@@ -2039,7 +2040,9 @@ def _configure_custom_team_victory(
         )
 
 
-def _render_color_spawn_xs(ctx: BuildContext, population_xs: str = "") -> str:
+def _render_color_spawn_xs(
+    ctx: BuildContext, population_xs: str = "", *, army_roster=None, army_hp_xs=""
+) -> str:
     # The XS arrays are indexed by civilization id, so they must be sized from the
     # tables that fill them. These used to be a hardcoded 60 in five places: adding a
     # civilization to CIV_SPAWN_RULES would have written past the end of a size-60
@@ -2053,7 +2056,8 @@ def _render_color_spawn_xs(ctx: BuildContext, population_xs: str = "") -> str:
         )
 
     assignments = []
-    for civilization, (unit_id, population_cap, interval) in CIV_SPAWN_RULES.items():
+    spawn_rules = CIV_SPAWN_RULES if army_roster is None else army_roster
+    for civilization, (unit_id, population_cap, interval) in spawn_rules.items():
         assignments.extend(
             (
                 f"    xsArraySetInt(gCbaUnitByCiv, {civilization}, {unit_id});",
@@ -2068,6 +2072,22 @@ def _render_color_spawn_xs(ctx: BuildContext, population_xs: str = "") -> str:
                 f"    xsArraySetInt(gCbaBuilderThresholdByCiv, {civilization}, {threshold});",
             )
         )
+
+    cap_castle_births = army_roster is not None
+    needs_army_admission = cap_castle_births
+    if needs_army_admission:
+        population_xs += (ctx.repo.shared_xs / "lib/cba-army-admission.xs").read_text(encoding="utf-8")
+    admission = (
+        "cbaArmyHasRoom(worldPlayer, unitId)" if cap_castle_births
+        else "cbaHasPopulationRoom(worldPlayer, unitId, 1)"
+    )
+    wave_admission = admission if cap_castle_births else (
+        "(xsPlayerAttribute(worldPlayer, cAttributeMilitaryPopulation) - 1) < populationCap"
+    )
+    briefing = (
+        (ctx.repo.root / "xs/lib/cba-army-briefing.xs").read_text(encoding="utf-8").rstrip() + "\n"
+        if ctx.spec.id == "ra_speed" else ""
+    )
 
     coordinate_branches = []
     for index, (scenario_player, points) in enumerate(
@@ -2085,7 +2105,7 @@ def _render_color_spawn_xs(ctx: BuildContext, population_xs: str = "") -> str:
             bound_refs.add(ref)
             coordinate_branches.extend((
                 f"        if (xsDoesUnitExist({ref}) && xsGetUnitHitpoints({ref}) > 0 && "
-                f"xsGetUnitOwner({ref}) == worldPlayer && cbaHasPopulationRoom(worldPlayer, unitId, 1)) {{",
+                f"xsGetUnitOwner({ref}) == worldPlayer && {admission}) {{",
                 f"            unitRef = xsCreateUnit(unitId, worldPlayer, "
                 f"vector({x}, {y}, -1), false, false, false);",
                 f"            cbaOrderArmyBirth(scenarioPlayer, {slot}, unitRef);",
@@ -2181,7 +2201,7 @@ void cbaSpawnColor(int scenarioPlayer = 0) {{
     // Every live color owns exactly one military-class Penguin controller.  Exclude
     // that non-combat object from the legacy army cap without depending on a
     // post-load unit-data mutation, which is unreliable after object naming.
-    if ((xsPlayerAttribute(worldPlayer, cAttributeMilitaryPopulation) - 1) < populationCap) {{
+    if ({wave_admission}) {{
         cbaCreateWave(scenarioPlayer, worldPlayer, unitId);
         xsArraySetInt(gCbaNextSpawnByColor, scenarioPlayer, now + interval);
     }}
@@ -2240,7 +2260,7 @@ void cbaAnnounceLocalBuilderGoal() {{
         return;
     }}
     int threshold = xsArrayGetInt(gCbaBuilderThresholdByCiv, civilization);
-    string civilizationName = xsArrayGetString(gCbaNameByCiv, civilization);
+{briefing}    string civilizationName = xsArrayGetString(gCbaNameByCiv, civilization);
     if (threshold > 0) {{
         xsChatData(
             "[CBA] " + civilizationName + ": first builder pair after " + threshold +
@@ -2318,7 +2338,7 @@ void main() {{
             xsEffectAmount(cModifyTech, technology, cAttrSetStoneCost, 0, worldPlayer);
             xsEffectAmount(cModifyTech, technology, cAttrSetGoldCost, 0, worldPlayer);
         }}
-        int objectCount = xsGetPlayerNumberOfObjects(worldPlayer);
+{army_hp_xs}        int objectCount = xsGetPlayerNumberOfObjects(worldPlayer);
         for (objectId = 0; < objectCount) {{
             xsEffectAmount(cSetAttribute, objectId, cFoodCost, 0, worldPlayer);
             xsEffectAmount(cSetAttribute, objectId, cWoodCost, 0, worldPlayer);
@@ -2401,8 +2421,7 @@ def _replace_legacy_army_spawns(
         for player in PLAYERS
     }
 
-    # The color-owner resolver runs before the first XS wave. Set both controls
-    # to their physical L3 starts there, avoiding a one-pass default-L0 race.
+    # Initialize both range variables before the first wave at their physical starts.
     for scenario_player in PLAYERS:
         for world_player in _possible_world_players():
             detector = _unique_trigger(
@@ -2410,7 +2429,7 @@ def _replace_legacy_army_spawns(
                 f"Color Owner Detect S{int(scenario_player)} W{int(world_player)}",
             )
             detector.new_effect.change_variable(
-                quantity=DEFAULT_RANGE_LEVEL,
+                quantity=0 if ctx.spec.id == "ra_speed" else DEFAULT_RANGE_LEVEL,
                 operation=Operation.SET,
                 variable=army_range_variables[scenario_player],
             )
@@ -2761,7 +2780,7 @@ def _configure_range_sliders(
         mover.unit_const = UnitInfo.SHEEP.ID
         mover.x, mover.y = v2_position_for_player(
             player,
-            *SOURCE_ARMY_CONTROLLER_POSITION,
+            *(SOURCE_ARMY_HOLD_POSITION if ctx.spec.id == "ra_speed" else SOURCE_ARMY_CONTROLLER_POSITION),
         )
         sheep_by_player[player] = mover
 
@@ -5011,9 +5030,17 @@ def _finish_rear_perimeters(ctx: BuildContext) -> None:
             )
 
 
-def _rewrite_public_messages(ctx: BuildContext) -> None:
+def _rewrite_public_messages(ctx: BuildContext, *, hold_at_start: bool = False) -> None:
     messages = ctx.message_manager
-    messages.instructions = PUBLIC_INSTRUCTIONS
+    messages.instructions = PUBLIC_INSTRUCTIONS.format(
+        title=ctx.spec.name if hold_at_start else "CBA HERO 4v4: RA",
+        speed_note="" if ctx.spec.id == "ra_speed" else " No adrenaline fire-rate multiplier.",
+        opening=(
+            "Your Castles gather new troops at home. Assemble several waves, then move out together. "
+            "Move your Sheep along its road to send later waves farther."
+            if hold_at_start else "Units spawn automatically and march into the arena."
+        ),
+    )
     messages.history = (
         f"{ctx.spec.name} v{ctx.spec.version}.\r"
         "Automatic armies earn stronger heroes through combat. Guard four Castles, support "
@@ -5546,7 +5573,7 @@ def _configure_sparse_vote_kick(
     nonlooping_rename[0].name = "Range And Vote Marker Labels"
 
 
-def build(ctx: BuildContext) -> None:
+def build(ctx: BuildContext, *, army_roster=None, army_hp_xs="") -> None:
     # The pinned checker predates the engine rename; keep validation enabled.
     ctx.xm.xs_check.additional_args.extend([
         "--extra-prelude-path", str(ctx.mode_dir / "xs-check-185872.xs"),
@@ -5593,7 +5620,7 @@ def build(ctx: BuildContext) -> None:
     _add_rear_enclosures(ctx)
     _open_rear_technology_paths(ctx)
     _finish_rear_perimeters(ctx)
-    _rewrite_public_messages(ctx)
+    _rewrite_public_messages(ctx, hold_at_start=ctx.spec.id == "ra_speed")
     _add_sparse_lobby_scoreboard(ctx, active_variables, world_variables)
     _force_bombard_tower_unlock(ctx)
     _add_live_white_king_kill_counters(ctx)
@@ -5677,7 +5704,10 @@ def build(ctx: BuildContext) -> None:
         label="sparse-lobby runtime conditions",
     )
     _assert_variable_ids_are_contiguous(ctx)
-    ctx.add_xs(_render_color_spawn_xs(ctx, population_xs), label="color-aware army spawning")
+    ctx.add_xs(
+        _render_color_spawn_xs(ctx, population_xs, army_roster=army_roster, army_hp_xs=army_hp_xs),
+        label="color-aware army spawning",
+    )
     ctx.add_xs(birth_wrappers, label="exact-reference Hero and builder births")
 
     ctx.log(

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "native_dataset_sha256": "4aa2f0a719e88e5f1502517eddb27c669aeb40c2fe9d8c4f3eec7751c01e7baa",
+  "native_dataset_sha256": "d0aefd92428e2215d6f4d9b1d544901e6f171e19183f9e0b88218de5153a337f",
   "native_dataset_version": "VER 8.9",
-  "source": "Measured installed empires2_x2_p1.dat, native automatic bonuses and explicit source startup grants. Native population storage, combat-ability byte and body sizes cross-checked for v0.11.0.",
+  "source": "Installed stock DE DAT; measured unit definitions, reachable civilization-specific Feudal bonuses and explicit Chinese, Korean and Teuton startup tech grants.",
   "units": {
     "1": {
       "civilization": 1,
@@ -119,7 +119,7 @@
       "reload": 2.0,
       "attack": {
         "29": 3,
-        "21": 4,
+        "21": 4.0,
         "4": 12,
         "15": 10,
         "8": 0,
@@ -185,7 +185,7 @@
       "cap": 76,
       "seconds": 8,
       "hp": 110,
-      "speed": 0.800000011920929,
+      "speed": 0.8800000321865085,
       "range": 0.0,
       "reload": 2.0,
       "attack": {
@@ -218,7 +218,9 @@
       "ignore_armour": false,
       "tech_tree": 262,
       "team_bonus": 404,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        215
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
       "military_cap_basis": "unverified",
@@ -300,7 +302,7 @@
         "21": 0,
         "4": 0,
         "8": 0,
-        "3": 11,
+        "3": 11.0,
         "17": 0
       },
       "armour": {
@@ -954,7 +956,7 @@
       "reload": 2.5,
       "attack": {
         "21": 2,
-        "3": 9,
+        "3": 10.0,
         "27": 0,
         "39": -3,
         "15": 0,
@@ -984,7 +986,9 @@
       "ignore_armour": false,
       "tech_tree": 504,
       "team_bonus": 505,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        47
+      ],
       "unsupported_combat_effects": [
         {
           "technology": 390,
@@ -1024,8 +1028,8 @@
         "30": 6
       },
       "armour": {
-        "4": 2,
-        "3": 1,
+        "4": 2.0,
+        "3": 1.0,
         "15": 0,
         "19": 0,
         "31": 0
@@ -1894,16 +1898,7 @@
       "applied_technology_ids": [
         711
       ],
-      "unsupported_combat_effects": [
-        {
-          "technology": 309,
-          "type": 102,
-          "a": 1233,
-          "b": -1,
-          "c": 0,
-          "d": 1233.0
-        }
-      ],
+      "unsupported_combat_effects": [],
       "population_per_body": 1.0,
       "military_cap_basis": "unverified",
       "combat_ability": 16,
@@ -1957,16 +1952,7 @@
       "tech_tree": 712,
       "team_bonus": 713,
       "applied_technology_ids": [],
-      "unsupported_combat_effects": [
-        {
-          "technology": 309,
-          "type": 102,
-          "a": 1236,
-          "b": -1,
-          "c": 0,
-          "d": 1236.0
-        }
-      ],
+      "unsupported_combat_effects": [],
       "population_per_body": 1.0,
       "military_cap_basis": "unverified",
       "combat_ability": 1,
@@ -3329,8 +3315,7 @@
         "8": 0,
         "3": 1,
         "19": 0,
-        "31": 0,
-        "36": 0
+        "31": 0
       },
       "accuracy": 1.0,
       "projectile": 2720,

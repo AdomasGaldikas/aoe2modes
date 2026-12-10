@@ -1,16 +1,13 @@
 """All-civilization decisions and owner-aware native stat edits remain explicit."""
 
 import ast
-import importlib.util
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
-MODULE = Path(__file__).resolve().parents[1] / "modes/ram/civilization_balance.py"
-spec = importlib.util.spec_from_file_location("ram_balance_config", MODULE)
-b = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(b)
+from aoe2modes.lib import civilization_balance as b
+
 BASE = {9: (556, 68, 12), 14: (771, 60, 10), 35: (1236, 60, 10)}
 
 
@@ -101,8 +98,9 @@ def test_release_reports_are_applied_without_changing_native_unit_identity():
     rules = b.balanced_spawn_rules(ctx, baseline)
     assert set(rules) == set(baseline)
     assert rules[9] == (556, 56, 14)
-    assert rules[14] == (771, 48, 12)
-    assert rules[35] == (1236, 72, 9)
+    assert rules[14] == (771, 52, 12)
+    assert rules[35] == (1236, 75, 9)
+    assert rules[42] == (1743, 36, 13)
     assert rules[43] == (1792, 56, 10)
     assert rules[61] == (2709, 64, 10)
     assert all(rules[civ][0] == baseline[civ][0] for civ in baseline)
@@ -111,7 +109,9 @@ def test_release_reports_are_applied_without_changing_native_unit_identity():
     import tomllib
 
     rows = tomllib.loads((ctx.mode_dir / "mode.toml").read_text())["civilization_balance"]["adjustments"]
-    assert source.count("xsEffectAmount") == sum(row.get("hit_points_bonus", 0) > 0 for row in rows)
+    assert source.count("xsEffectAmount") == sum(row.get("hit_points_bonus", 0) > 0 for row in rows) + 2
+    assert "cAddAttribute, 2102, 0, 4, worldPlayer" in source  # Immortal melee
+    assert "cAddAttribute, 557, 0, 4, worldPlayer" in source  # Elite Janissary
 
 
 
@@ -142,3 +142,14 @@ def test_whole_roster_report_matches_shipped_targets_and_preserves_pace():
     assert inputs["units"]["44"]["ignore_armour"] is True
     assert inputs["units"]["35"]["ignore_armour"] is True
     assert inputs["units"]["29"]["population_per_body"] == 0.5
+
+def test_feudal_screen_applies_scenario_grants_to_starting_armies():
+    import json
+
+    root = Path(__file__).resolve().parents[1]
+    units = json.loads((root / "modes/ram/assets/balance/screen-inputs.json").read_text())["units"]
+    assert 215 in units["4"]["applied_technology_ids"]
+    assert units["4"]["speed"] == pytest.approx(0.88)
+    assert 47 in units["18"]["applied_technology_ids"]
+    assert units["18"]["attack"]["3"] == 10
+    assert {47, 437}.issubset(units["6"]["applied_technology_ids"])

@@ -1,8 +1,16 @@
-"""Explicit all-civilization pacing review, preserving native units and counters."""
+"""Validate and render per-mode Castle armies using each owner’s actual civilization."""
 
 import tomllib
 
 from AoE2ScenarioParser.datasets.trigger_lists import ObjectAttribute
+from AoE2ScenarioParser.datasets.units import UnitInfo
+
+_ALTERNATE_FORMS = {
+    UnitInfo.IMMORTAL_RANGED.ID: UnitInfo.IMMORTAL_MELEE.ID,
+    UnitInfo.ELITE_IMMORTAL_RANGED.ID: UnitInfo.ELITE_IMMORTAL_MELEE.ID,
+    UnitInfo.ELITE_RATHA_RANGED.ID: UnitInfo.ELITE_RATHA_MELEE.ID,
+    UnitInfo.JANISSARY.ID: UnitInfo.ELITE_JANISSARY.ID,
+}
 
 
 def _adjustments(ctx, baseline):
@@ -57,12 +65,12 @@ def render_civilization_balance(ctx, baseline):
         if bonus:
             unit = baseline[row["civilization"]][0]
             # main() executes once, before births, using the actual XS owner/civ.
-            lines.extend(
-                [
-                    f"        if (xsGetPlayerCivilization(worldPlayer) == {row['civilization']}) {{",
-                    f"            xsEffectAmount(cAddAttribute, {unit}, "
-                    f"{int(ObjectAttribute.HIT_POINTS)}, {bonus}, worldPlayer);",
-                    "        }",
-                ]
-            )
+            # A weapon switch or Elite Janissary research changes the engine object ID.
+            # Retain the same flat bonus on those forms, including future births.
+            lines.append(f"        if (xsGetPlayerCivilization(worldPlayer) == {row['civilization']}) {{")
+            forms = (unit, _ALTERNATE_FORMS[unit]) if unit in _ALTERNATE_FORMS else (unit,)
+            for form in forms:
+                lines.append(f"            xsEffectAmount(cAddAttribute, {form}, "
+                             f"{int(ObjectAttribute.HIT_POINTS)}, {bonus}, worldPlayer);")
+            lines.append("        }")
     return "\n".join(lines) + ("\n" if lines else "")

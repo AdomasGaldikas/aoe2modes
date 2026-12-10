@@ -1,0 +1,23 @@
+# Shared by RAM and Speed Rush. Times are game seconds.
+leader_growth_end = 480
+
+[hero_boosts.K2000]
+attack_bonus = 15
+hp_bonus = 180
+
+[hero_boosts.K2501]
+interval = 4
+attack_bonus = 25
+hp_bonus = 210
+
+[hero_boosts.K3001]
+interval = 4
+attack_bonus = 50
+hp_bonus = 250
+range = 8
+
+# The three later streams retain the Elite Khan's combat profile.
+[elite_intervals]
+K3500 = 3
+K5000A = 4
+K5000B = 6

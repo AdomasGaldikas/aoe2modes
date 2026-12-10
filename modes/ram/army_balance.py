@@ -237,6 +237,8 @@ def simulate_teams(
     frontage=24,
     cap_basis="bodies",
     contact_mode="frontal",
+    muster_seconds=None,
+    castles=4,
 ):
     """Simultaneous cohort attrition, explicit frontage and kill-feed accounting.
 
@@ -252,6 +254,18 @@ def simulate_teams(
     teams = [list(left), list(right)]
     limits = [[unit_limit(u, cap_basis) for u in team] for team in teams]
     populations = [[limit if full_start else 0.0 for limit in side] for side in limits]
+    if muster_seconds is not None:
+        if full_start or type(muster_seconds) is not int or muster_seconds < 1:
+            raise ValueError("A staged attack needs a positive muster time and an empty starting field")
+        if type(castles) is not int or not 1 <= castles <= 4:
+            raise ValueError("Use one to four surviving Castles for a staged attack")
+        # Only the group assembled at the gate takes part. Later waves stay at home.
+        populations = [
+            [min(math.floor(limit), castles * (muster_seconds // unit["seconds"]))
+             for limit, unit in zip(side, team, strict=True)]
+            for side, team in zip(limits, teams, strict=True)
+        ]
+    starting_units = [list(side) for side in populations]
     budgets = [
         sum(limit * u["hp"] for limit, u in zip(side, team, strict=True))
         for side, team in zip(limits, teams, strict=True)
@@ -312,7 +326,9 @@ def simulate_teams(
                 kills[1 - side] += died
                 destroyed_hp[1 - side] += died * unit["hp"]
                 survivors = max(0.0, populations[side][i] - died)
-                born = min(max(0.0, limits[side][i] - survivors), 4 / unit["seconds"] * step)
+                born = 0.0 if muster_seconds is not None else min(
+                    max(0.0, limits[side][i] - survivors), 4 / unit["seconds"] * step
+                )
                 births[side] += born
                 populations[side][i] = survivors + born
     remaining = [
@@ -336,6 +352,7 @@ def simulate_teams(
         "hp_trade_ratio": (destroyed_hp[0] + 1) / (destroyed_hp[1] + 1),
         "kill_trade_ratio": (kills[0] + 1) / (kills[1] + 1),
         "births": births,
+        "starting_units": starting_units,
         "remaining_units": populations,
         "body_limits": limits,
         "seconds": seconds,
@@ -355,6 +372,8 @@ def mixed_team_screen(
     contact_mode="frontal",
     full_start=False,
     seconds=90,
+    muster_seconds=None,
+    castles=4,
 ):
     """Equal-exposure paired rounds with separate 1v1, 2v2 and 4v4 reports.
 
@@ -397,6 +416,8 @@ def mixed_team_screen(
                         cap_basis=cap_basis,
                         contact_mode=contact_mode,
                         full_start=full_start,
+                        muster_seconds=muster_seconds,
+                        castles=castles,
                     )
                     value = outcome["normalized_hp_advantage"]
                     feed = outcome["killfeed_advantage"]

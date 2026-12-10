@@ -5,6 +5,7 @@ import re
 import tomllib
 
 from AoE2ScenarioParser.datasets.players import PlayerId
+from AoE2ScenarioParser.datasets.trigger_lists import Comparison
 from AoE2ScenarioParser.datasets.units import UnitInfo
 
 
@@ -32,6 +33,13 @@ def render_runtime(unit_ids, settings, *, occupied_base, eliminated_base, countd
         for attribute, factor in (("cMovementSpeed", "movement"),
                                   ("cAttackReloadTime", "reload"), ("cAttackDelay", "reload")):
             effects.append(f"    xsEffectAmount(cMulAttribute, {unit_id}, {attribute}, {factor}, owner);")
+    # An earned packed trebuchet can travel with the regrouping army. Keep its
+    # native siege rate to preserve the defending army's window to respond.
+    packed_trebuchet = UnitInfo.TREBUCHET_PACKED.ID
+    if packed_trebuchet not in unit_ids:
+        effects.append(
+            f"    xsEffectAmount(cMulAttribute, {packed_trebuchet}, cMovementSpeed, movement, owner);"
+        )
     return f"""// RA Speed Rush: state transitions only, never a per-tick stat multiplier.
 int gRaSpeedSeenLoss = -1;
 int gRaSpeedUntil = -1;
@@ -80,6 +88,7 @@ void cbaSpeedSetOwner(int owner = 0, bool enabled = false) {{
 void cbaSpeedTick() {{
     if (gRaSpeedSeenLoss < 0) return;
     int now = xsGetGameTime();
+    bool bothTeamsAlive = cbaSpeedTeamHasSurvivor(1) && cbaSpeedTeamHasSurvivor(2);
     // Observe losses throughout warm-up so early departures never pay out later.
     // Closed slots never entered persistent occupancy and cannot start a rush.
     for (color = 1; <= 8) {{
@@ -88,7 +97,7 @@ void cbaSpeedTick() {{
             xsArrayGetInt(gRaSpeedSeenLoss, color) == 0) {{
             xsArraySetInt(gRaSpeedSeenLoss, color, 1);
             int team = cbaSpeedTeam(color);
-            if (now >= {settings['delay_seconds']} && cbaSpeedTeamHasSurvivor(team)) {{
+            if (now >= {settings['delay_seconds']} && bothTeamsAlive) {{
                 // Extend the deadline only: another loss does not reapply the bonus.
                 int deadline = now + {settings['duration_seconds']};
                 int previousDeadline = xsArrayGetInt(gRaSpeedUntil, team);
@@ -103,7 +112,7 @@ void cbaSpeedTick() {{
     }}
     for (team = 1; <= 2) {{
         int teamDeadline = xsArrayGetInt(gRaSpeedUntil, team);
-        if (cbaSpeedTeamHasSurvivor(team) == false) {{
+        if (bothTeamsAlive == false) {{
             teamDeadline = 0;
         }} else if (teamDeadline > 0 && now >= teamDeadline) {{
             xsChatData(cbaSpeedTeamName(team) + " rush ended.");
@@ -143,20 +152,32 @@ def configure_speed_rush(ctx, unit_ids, shared):
         raise RuntimeError("Speed expects RA's single maintained XS runtime")
     for _label, chunk in ctx.xs_chunks:
         unit_ids.update(int(value) for value in re.findall(r"cbaCreateHeroBirth\(\d+, (\d+),", chunk))
-    unit_ids.update((UnitInfo.SCORPION.ID, UnitInfo.HEAVY_SCORPION.ID,
-                     UnitInfo.VILLAGER_MALE.ID, UnitInfo.VILLAGER_FEMALE.ID))
+    unit_ids.update((UnitInfo.SCORPION.ID, UnitInfo.HEAVY_SCORPION.ID))
+    unit_ids.update(unit.ID for unit in UnitInfo.vils())
     if UnitInfo.WAR_PENGUIN.ID in unit_ids or UnitInfo.SHEEP.ID in unit_ids or UnitInfo.KING.ID in unit_ids:
         raise RuntimeError("Speed roster must not include controllers")
     countdown_base = len(ctx.tm.variables)
     for team in (1, 2):
         ctx.tm.add_variable(f"speed_t{team}seconds", variable_id=countdown_base + team - 1)
         row = ctx.tm.add_trigger(
-            f"Speed Rush HUD Team {team}", enabled=1, display_on_screen=1,
+            f"Speed Rush HUD Team {team}", enabled=0, display_on_screen=1,
             description_order=9 - team, header=0, mute_objectives=1,
             description_stid=0, short_description_stid=0,
-            short_description=f"t{team} speed rush: <speed_t{team}seconds>s left",
+            short_description=f"Team {team} Rush  ·  <speed_t{team}seconds>s left",
         )
         row.new_condition.player_defeated(source_player=PlayerId.GAIA)
+        show = ctx.tm.add_trigger(f"Show Speed Rush HUD Team {team}")
+        hide = ctx.tm.add_trigger(f"Hide Speed Rush HUD Team {team}", enabled=0)
+        for gate, other, active in ((show, hide, True), (hide, show, False)):
+            gate.new_condition.variable_value(
+                variable=countdown_base + team - 1, quantity=int(active),
+                comparison=Comparison.LARGER_OR_EQUAL if active else Comparison.EQUAL,
+            )
+            if active:
+                gate.new_effect.activate_trigger(trigger_id=row.trigger_id)
+            else:
+                gate.new_effect.deactivate_trigger(trigger_id=row.trigger_id)
+            gate.new_effect.activate_trigger(trigger_id=other.trigger_id)
     shared._assert_variable_ids_are_contiguous(ctx)
     runtime = render_runtime(unit_ids, settings, occupied_base=shared.COLOR_OCCUPIED_VARIABLE_BASE,
                              eliminated_base=shared.COLOR_ELIMINATED_VARIABLE_BASE,
@@ -175,7 +196,8 @@ def configure_speed_rush(ctx, unit_ids, shared):
         f"{settings['fire_rate_multiplier']:g}x attack rate "
         f"for {settings['duration_seconds']} seconds. Another loss refreshes the "
         "time without stacking. Closed slots and earlier departures give no rush. "
-        "Castle armies, Heroes, Scorpions and builders receive the boost; controllers "
-        "and buildings do not. All other normal RA rules remain in effect."
+        "Castle armies, Heroes, Scorpions and villagers in every work role receive the boost. "
+        "Packed reward Trebuchets move faster. Their deployed siege rate stays at its usual pace. "
+        "The countdown appears while a team has an active Rush."
     )
     ctx.log(f"Speed Rush roster: {len(unit_ids)} unit types; normal RA geometry/rules preserved")

@@ -181,15 +181,20 @@ def configure_center_control(ctx, *, spawn_positions):
         )
         row.new_condition.player_defeated(source_player=0)
         rows.append(row)
-    for state, row in enumerate(rows):
-        sync = ctx.tm.add_trigger(f"RAM Center HUD sync {state}", looping=1)
-        sync.new_condition.timer(timer=1)
-        sync.new_condition.variable_value(variable=STATE, quantity=state, comparison=Comparison.EQUAL)
-        for other in rows:
-            if other == row:
-                sync.new_effect.activate_trigger(trigger_id=other.trigger_id)
+    switches = [
+        ctx.tm.add_trigger(f"RAM Center HUD sync {state}", enabled=int(state != 0))
+        for state in range(len(rows))
+    ]
+    # Keep the current row active while only its live variables change. Switch
+    # once per actual state transition to avoid restarting the same objective.
+    for state, switch in enumerate(switches):
+        switch.new_condition.variable_value(variable=STATE, quantity=state, comparison=Comparison.EQUAL)
+        for other, row in enumerate(rows):
+            if other == state:
+                switch.new_effect.activate_trigger(trigger_id=row.trigger_id)
             else:
-                sync.new_effect.deactivate_trigger(trigger_id=other.trigger_id)
+                switch.new_effect.deactivate_trigger(trigger_id=row.trigger_id)
+                switch.new_effect.activate_trigger(trigger_id=switches[other].trigger_id)
 
     births = []
     for color, points in spawn_positions.items():
@@ -243,7 +248,8 @@ def configure_center_control(ctx, *, spawn_positions):
         f"The HUD shows both shares, earned whole kills, and time to the next payout. "
         f"Present players still receive {settings['reinforcement_units']} civ army units at surviving "
         f"Castles per {settings['reinforcement_seconds']} full, uncontested held seconds, "
-        "subject to population/space. "
+        "up to their civilization army limit and lobby population. A blocked reward waits at home. "
+        "Each player can hold one earned wave until the remaining soldiers arrive. "
         "Center rewards increase k and all kill-based Hero progression; each payout shows "
         "its exact kill amount in the recipient's chat. No separate points column. "
         "Two fixed team flags replace the old center flags; there are no center fire effects. "

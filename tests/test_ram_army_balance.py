@@ -215,3 +215,11 @@ def test_equal_hp_trades_can_feed_unequal_native_hero_progress():
     assert outcome["hp_trade_ratio"] == pytest.approx(1, abs=0.08)
     assert outcome["kill_trade_ratio"] < 0.65
     assert outcome["enemy_hero_kills_fed"] == outcome["kills"][::-1]
+
+
+def test_muster_uses_whole_castle_waves_and_keeps_replacements_at_home():
+    attackers = [unit(seconds=9), unit(seconds=13, cap=5)]
+    defenders = [unit(seconds=12)]
+    result = a.simulate_teams(attackers, defenders, seconds=20, muster_seconds=60, castles=2)
+    assert result["starting_units"] == [[12, 5], [10]]
+    assert result["births"] == [0, 0]

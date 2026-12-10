@@ -1,4 +1,19 @@
-# CBA Hero 4v4: RA Speed v0.1.5 playtest
+# CBA Hero 4v4 RA Speed v0.2.0 playtest
+
+Subscribe to the [unlisted RA Speed release on Age Mods](https://www.ageofempires.com/mods/details/605143/).
+
+Choose the Speed v0.2.0 custom scenario with the Definitive Set. Castle armies
+begin on HOLD and the hero slider begins on its usual active setting. The Sheep
+adjusts where later waves gather. Your opening message shows the wave interval
+and military threshold for your civilization.
+
+After 15 game minutes, losing a teammate can give the remaining players five
+game minutes of 2× movement and 1.8× attack rate to rebuild and counterattack.
+Active Rush countdowns appear in
+Objectives. The map uses its own [62-civilization Castle balance](../../docs/cba-armies.md)
+and a revised [hero and support roster](../../docs/cba-specialists.md).
+
+## RA Speed v0.1.5 playtest
 
 The match announces when each team's Speed Rush starts, refreshes or ends.
 The Objectives countdown gives the remaining game seconds. The existing

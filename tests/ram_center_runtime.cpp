@@ -13,7 +13,7 @@ std::map<int,Object> objects;
 std::vector<std::vector<int>> arrays;
 std::map<int,int> variables;
 std::map<int,float> kills;
-std::map<int,float> room;
+std::map<int,float> room, military;
 struct Notice { int recipient,amount; float killsAfterAward; };
 std::vector<Notice> notices;
 int localPlayer=0;
@@ -26,9 +26,9 @@ int owners[9]={0,7,3,6,1,8,2,5,4};
 int selectors[9]={0,6,8,4,7,1,5,3,2};
 int nativeToWorld(int n){for(int c=1;c<=8;c++)if(selectors[c]==n)return owners[c];return 0;}
 bool connected[9]={false,true,true,true,true,true,true,true,true};
-int seconds=0,nextRef=200000,gCbaUnitByCiv=-1;
+int seconds=0,nextRef=200000,gCbaUnitByCiv=-1,gCbaCapByCiv=-1;
 bool obstructed=false;
-const int cHeroStatus=40,cAttributeKills=20,cSetUnitAttribute=10;
+const int cHeroStatus=40,cAttributeMilitaryPopulation=40,cAttributeKills=20,cSetUnitAttribute=10;
 int xsArrayCreateInt(int n,int v,const char*){arrays.emplace_back(n,v);return arrays.size()-1;}
 int xsArrayGetInt(int a,int n){return arrays.at(a).at(n);}
 void xsArraySetInt(int a,int n,int v){arrays.at(a).at(n)=v;}
@@ -76,7 +76,7 @@ int xsCeilToInt(float f){return std::ceil(f);}
 float xsAbs(float f){return std::abs(f);}
 float xsMin(float a,float b){return std::min(a,b);}
 float xsMax(float a,float b){return std::max(a,b);}
-float xsPlayerAttribute(int o,int a){assert(a==cAttributeKills);return kills[o];}
+float xsPlayerAttribute(int o,int a){if(a==cAttributeMilitaryPopulation)return military[o];assert(a==cAttributeKills);return kills[o];}
 int xsGetPlayerUnitIds(int o,int type,int a){
     arrays.at(a).clear();
     for(auto [r,u]:objects)if(u.owner==o&&(type<0||u.type==type))arrays.at(a).push_back(r);
@@ -89,7 +89,7 @@ bool cbaHasPopulationRoom(int o,int,int count){assert(count==1);return room[o]>=
 int xsCreateUnit(int t,int o,Vec p,bool,bool,bool collision){
     if(collision&&obstructed)return -1;
     int r=nextRef++;objects[r]=Object{o,t,930,70,100,p};
-    if(o>0){assert(collision&&room[o]>=1);room[o]-=1;births.push_back(r);}
+    if(o>0){assert(collision&&room[o]>=1);room[o]-=1;military[o]+=1;births.push_back(r);}
     return r;
 }
 void cbaOrderArmyBirth(int c,int slot,int r){assert(objects.at(r).owner==owners[c]);assert(slot>=0&&slot<4);orders.push_back(r);}
@@ -103,10 +103,11 @@ void reset(){
     gRamPresence=-1;gRamSurvey=-1;gRamLast=-1;gRamBalance=0;gRamOwner=0;gRamPayoutClock=0;
     gRamTeamOneBank=0;gRamTeamTwoBank=0;gRamVoiceState=4;
     gCbaUnitByCiv=xsArrayCreateInt(9,4,"army");
+    gCbaCapByCiv=xsArrayCreateInt(9,72,"civilization cap");
     variables[56]=1;
     for(int c=1;c<=8;c++){
         variables[137+c-1]=1000+owners[c];variables[32+c-1]=1;variables[40+c-1]=selectors[c];
-        connected[owners[c]]=true;room[owners[c]]=200;kills[owners[c]]=0;
+        connected[owners[c]]=true;military[owners[c]]=1;room[owners[c]]=200;kills[owners[c]]=0;
     }
     #include "ram-initial.h"
 }
@@ -227,8 +228,14 @@ void boundedDeliveryAndReset(){
     obstructed=false;advance(1);assert(births.size()==4&&xsArrayGetInt(gRamPending,1)==0);
     assert(variables[197]==0); // The rest of a partial packet cannot repeat its voice.
     advance(119);assert(births.size()==4);advance(1);assert(births.size()==8);
-    xsArraySetInt(gRamPending,1,4);combat(5);advance(1);assert(births.size()==8);
-    advance(299);assert(gRamBalance==0&&xsArrayGetInt(gRamPending,1)==0);
+    // Three places left under the civilization threshold, even with free housing.
+    reset();int holder=combat(1);military[owners[1]]=70;advance(179);
+    assert(births.size()==3&&military[owners[1]]==73&&xsArrayGetInt(gRamPending,1)==1);
+    objects[holder].position=Vec(20,20,-1);combat(5);advance(180);
+    assert(gRamOwner==2&&xsArrayGetInt(gRamPending,1)==1);
+    military[owners[1]]-=1;advance(1);
+    assert(births.size()==4&&xsArrayGetInt(gRamPending,1)==0);
+    assert(objects[births.back()].owner==owners[1]);
     // Empty control decays slowly, pays nothing, and never produces armies.
     reset();int r=combat(1);advance(180);objects[r].position=Vec(0,0,-1);
     advance(1);assert(variables[171]==0&&variables[172]==0);
@@ -268,12 +275,12 @@ void physicalControlMeter(){
     combat(1);advance(30);
     at(cRamCenterRamMidX-cRamCenterRamHalfTravel/2);
     advance(30);at(cRamCenterRamMidX-cRamCenterRamHalfTravel);
-    assert(objects.size()==initialObjects+1&&ramMoves.size()==61);
+    assert(objects.size()==initialObjects+1&&ramMoves.size()==60);
     for(int r:ramMoves)assert(r==reference);
     // Contest moves gradually toward the middle on the existing 300s clock.
     combat(5);advance(150);at(cRamCenterRamMidX-cRamCenterRamHalfTravel/2);
     advance(150);at(cRamCenterRamMidX);
-    advance(60);at(cRamCenterRamMidX);
+    size_t moves=ramMoves.size();advance(60);at(cRamCenterRamMidX);assert(ramMoves.size()==moves);
     // Team2 reaches the other existing flag after Team1 leaves.
     for(auto& [r,u]:objects)if(u.owner==owners[1]&&u.kind==906)u.hp=0;
     advance(60);at(cRamCenterRamMidX+cRamCenterRamHalfTravel);
