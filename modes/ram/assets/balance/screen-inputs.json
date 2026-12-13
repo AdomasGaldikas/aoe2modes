@@ -2,7 +2,7 @@
   "schema_version": 1,
   "native_dataset_sha256": "d0aefd92428e2215d6f4d9b1d544901e6f171e19183f9e0b88218de5153a337f",
   "native_dataset_version": "VER 8.9",
-  "source": "Installed stock DE DAT; measured unit definitions, reachable civilization-specific Feudal bonuses and explicit Chinese, Korean and Teuton startup tech grants.",
+  "source": "Stock DE DAT with Feudal bonuses, opening Blacksmith and civilization grants, projectile definitions and team attack effects that target Castle armies. Wu uses the troop burst with estimated extra hits.",
   "units": {
     "1": {
       "civilization": 1,
@@ -13,18 +13,18 @@
       "seconds": 9,
       "hp": 40,
       "speed": 0.9599999785423279,
-      "range": 6.0,
+      "range": 7.0,
       "reload": 2.0,
       "attack": {
         "27": 2,
         "21": 0,
-        "3": 7,
+        "3": 8.0,
         "17": 0
       },
       "armour": {
-        "4": 0,
+        "4": 1.0,
         "15": 0,
-        "3": 1,
+        "3": 2.0,
         "19": 0,
         "31": 0
       },
@@ -43,15 +43,39 @@
       "ignore_armour": false,
       "tech_tree": 254,
       "team_bonus": 399,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        199,
+        211
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 10,
+        "frame_seconds": 0.05000000074505806,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "2": {
@@ -68,15 +92,15 @@
       "attack": {
         "29": 2,
         "21": 2,
-        "4": 8,
+        "4": 9.0,
         "15": 0,
         "8": 0,
         "30": 0
       },
       "armour": {
         "1": 0,
-        "4": 1,
-        "3": 0,
+        "4": 2.0,
+        "3": 1.0,
         "19": 0,
         "31": 0
       },
@@ -95,15 +119,39 @@
       "ignore_armour": false,
       "tech_tree": 258,
       "team_bonus": 403,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 28,
+        "frame_seconds": 0.029111109673976898,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "3": {
@@ -120,15 +168,15 @@
       "attack": {
         "29": 3,
         "21": 4.0,
-        "4": 12,
+        "4": 13.0,
         "15": 10,
         "8": 0,
         "30": 0
       },
       "armour": {
         "1": 0,
-        "4": 0,
-        "3": 8,
+        "4": 1.0,
+        "3": 9.0,
         "19": 0,
         "31": 0
       },
@@ -148,6 +196,8 @@
       "tech_tree": 259,
       "team_bonus": 405,
       "applied_technology_ids": [
+        67,
+        74,
         327
       ],
       "unsupported_combat_effects": [
@@ -169,12 +219,29 @@
         }
       ],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.053333330899477005,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "4": {
@@ -191,15 +258,15 @@
       "attack": {
         "29": 4,
         "21": 4,
-        "4": 17,
+        "4": 18.0,
         "8": 0,
         "30": 0,
         "15": 0
       },
       "armour": {
         "1": 0,
-        "4": 8,
-        "3": 2,
+        "4": 9.0,
+        "3": 3.0,
         "19": 0,
         "31": 0
       },
@@ -219,16 +286,36 @@
       "tech_tree": 262,
       "team_bonus": 404,
       "applied_technology_ids": [
+        67,
+        74,
         215
       ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.03333333507180214,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74,
+        215
       ]
     },
     "5": {
@@ -245,7 +332,7 @@
       "attack": {
         "29": 3,
         "21": 3,
-        "4": 12,
+        "4": 13.0,
         "19": 12,
         "8": 0,
         "30": 0,
@@ -253,8 +340,8 @@
       },
       "armour": {
         "1": 0,
-        "4": 1,
-        "3": 1,
+        "4": 2.0,
+        "3": 2.0,
         "19": 0,
         "31": 0
       },
@@ -274,16 +361,35 @@
       "tech_tree": 255,
       "team_bonus": 406,
       "applied_technology_ids": [
+        67,
+        74,
         341
       ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.03555555269122124,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "6": {
@@ -295,27 +401,27 @@
       "seconds": 8,
       "hp": 50,
       "speed": 0.9599999785423279,
-      "range": 4.0,
-      "reload": 2.3999988603240965,
+      "range": 5.0,
+      "reload": 3.286665530765724,
       "attack": {
         "27": 2,
         "21": 0,
         "4": 0,
         "8": 0,
-        "3": 11.0,
+        "3": 12.0,
         "17": 0
       },
       "armour": {
-        "4": 0,
+        "4": 1.0,
         "15": 0,
-        "3": 0,
+        "3": 1.0,
         "19": 0,
         "31": 0
       },
       "accuracy": 1.0,
-      "projectile": 510,
+      "projectile": 522,
       "projectiles": 5.0,
-      "secondary_projectile": 510,
+      "secondary_projectile": 522,
       "splash": 0.0,
       "splash_damage": 1.0,
       "splash_level": 3,
@@ -329,16 +435,51 @@
       "team_bonus": 402,
       "applied_technology_ids": [
         47,
+        199,
+        211,
         437
       ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0,
+        "attack": {
+          "4": 0,
+          "3": 3
+        }
+      },
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 19,
+        "frame_seconds": 0.011666666716337204,
+        "min_range": 0.0,
+        "projectile_speed": 7.0,
+        "extra_delays": 4,
+        "base_reload": 2.3999988603240965
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74,
+        47,
+        437
       ]
     },
     "7": {
@@ -354,7 +495,7 @@
       "reload": 1.7000000476837158,
       "attack": {
         "1": 18,
-        "4": 12,
+        "4": 13.0,
         "15": 0,
         "11": 0,
         "21": 0,
@@ -364,9 +505,9 @@
         "31": 0
       },
       "armour": {
-        "4": 2,
+        "4": 3.0,
         "8": 16,
-        "3": 1,
+        "3": 2.0,
         "19": 0,
         "31": 0
       },
@@ -385,15 +526,35 @@
       "ignore_armour": false,
       "tech_tree": 256,
       "team_bonus": 400,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        81
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.05166666582226753,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "8": {
@@ -409,7 +570,7 @@
       "reload": 2.0,
       "attack": {
         "11": 30,
-        "4": 15,
+        "4": 16.0,
         "13": 30,
         "15": 0,
         "21": 0,
@@ -420,9 +581,9 @@
       },
       "armour": {
         "5": 0,
-        "4": 1,
+        "4": 2.0,
         "8": 0,
-        "3": 2,
+        "3": 3.0,
         "19": 0,
         "31": 0
       },
@@ -441,15 +602,35 @@
       "ignore_armour": false,
       "tech_tree": 260,
       "team_bonus": 408,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        81
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.02500000037252903,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "9": {
@@ -465,7 +646,7 @@
       "reload": 2.0,
       "attack": {
         "11": 0,
-        "4": 10,
+        "4": 11.0,
         "8": 12,
         "21": 0,
         "38": 0,
@@ -474,9 +655,9 @@
         "31": 0
       },
       "armour": {
-        "4": 1,
+        "4": 2.0,
         "35": 0,
-        "3": 0,
+        "3": 1.0,
         "30": 0,
         "19": 0,
         "31": 0,
@@ -498,16 +679,56 @@
       "tech_tree": 261,
       "team_bonus": 409,
       "applied_technology_ids": [
+        67,
+        81,
         312
       ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [
+        {
+          "attack_class": 21,
+          "amount": 3,
+          "unit_ids": [
+            530,
+            559,
+            765,
+            868,
+            1131,
+            1802,
+            1970,
+            2175,
+            2389
+          ],
+          "missing_class_ids": []
+        }
+      ],
+      "timing": {
+        "frame_delay": 12,
+        "frame_seconds": 0.01666666753590107,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "10": {
@@ -527,9 +748,9 @@
         "17": 2
       },
       "armour": {
-        "4": 1,
+        "4": 2.0,
         "15": 0,
-        "3": 0,
+        "3": 1.0,
         "19": 0,
         "23": 0,
         "31": 0
@@ -550,16 +771,38 @@
       "tech_tree": 263,
       "team_bonus": 410,
       "applied_technology_ids": [
+        211,
         301
       ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 12,
+        "frame_seconds": 0.03333333507180214,
+        "min_range": 0.0,
+        "projectile_speed": 7.5
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "11": {
@@ -576,15 +819,15 @@
       "attack": {
         "29": 3,
         "21": 3,
-        "4": 14,
+        "4": 16.0,
         "8": 0,
         "30": 0,
         "15": 0
       },
       "armour": {
         "1": 0,
-        "4": 2,
-        "3": 1,
+        "4": 4.0,
+        "3": 3.0,
         "19": 0,
         "31": 0
       },
@@ -604,16 +847,42 @@
       "tech_tree": 276,
       "team_bonus": 411,
       "applied_technology_ids": [
+        67,
+        68,
+        74,
+        76,
         416
       ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.0533333346247673,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74,
+        82,
+        76,
+        68,
+        200,
+        212
       ]
     },
     "12": {
@@ -625,12 +894,12 @@
       "seconds": 9,
       "hp": 60,
       "speed": 1.399999976158142,
-      "range": 4.0,
+      "range": 5.0,
       "reload": 1.6799999487400044,
       "attack": {
         "27": 1,
         "21": 0,
-        "3": 8,
+        "3": 9.0,
         "17": 0,
         "20": 5,
         "39": -3,
@@ -639,10 +908,10 @@
       },
       "armour": {
         "28": 0,
-        "4": 1,
+        "4": 2.0,
         "15": 0,
         "8": 0,
-        "3": 0,
+        "3": 1.0,
         "19": 0,
         "31": 0
       },
@@ -662,16 +931,39 @@
       "tech_tree": 277,
       "team_bonus": 407,
       "applied_technology_ids": [
+        199,
+        211,
         394
       ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 23,
+        "frame_seconds": 0.021666668355464935,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "13": {
@@ -688,15 +980,15 @@
       "attack": {
         "29": 3,
         "21": 3,
-        "4": 15,
+        "4": 16.0,
         "8": 0,
         "30": 0,
         "15": 0
       },
       "armour": {
         "1": 0,
-        "4": 0,
-        "3": 1,
+        "4": 1.0,
+        "3": 2.0,
         "19": 0,
         "31": 0
       },
@@ -716,17 +1008,36 @@
       "tech_tree": 275,
       "team_bonus": 401,
       "applied_technology_ids": [
+        67,
+        74,
         393,
         898
       ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.03200000151991844,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "14": {
@@ -747,10 +1058,10 @@
         "39": -3
       },
       "armour": {
-        "4": 2,
+        "4": 3.0,
         "15": 0,
         "8": 0,
-        "3": 1,
+        "3": 2.0,
         "19": 0,
         "23": 0,
         "28": 0,
@@ -771,15 +1082,38 @@
       "ignore_armour": false,
       "tech_tree": 446,
       "team_bonus": 490,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        211
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 13,
+        "frame_seconds": 0.031111110001802444,
+        "min_range": 0.0,
+        "projectile_speed": 7.5
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "15": {
@@ -797,15 +1131,15 @@
         "29": 2,
         "21": 2,
         "1": 6,
-        "4": 19,
+        "4": 20.0,
         "8": 0,
         "30": 0,
         "15": 0
       },
       "armour": {
         "1": 0,
-        "4": 2,
-        "3": 2,
+        "4": 3.0,
+        "3": 3.0,
         "19": 0,
         "31": 0
       },
@@ -824,15 +1158,35 @@
       "ignore_armour": false,
       "tech_tree": 447,
       "team_bonus": 488,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.053333330899477005,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "16": {
@@ -844,19 +1198,19 @@
       "seconds": 8,
       "hp": 65,
       "speed": 1.2000000476837158,
-      "range": 5.0,
+      "range": 6.0,
       "reload": 1.899999976158142,
       "attack": {
         "27": 2,
         "21": 0,
         "1": 2,
-        "3": 5,
+        "3": 6.0,
         "17": 0
       },
       "armour": {
-        "4": 0,
+        "4": 1.0,
         "15": 0,
-        "3": 2,
+        "3": 3.0,
         "19": 0,
         "31": 0
       },
@@ -875,15 +1229,39 @@
       "ignore_armour": false,
       "tech_tree": 449,
       "team_bonus": 489,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        199,
+        211
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 15,
+        "frame_seconds": 0.03333333507180214,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "17": {
@@ -900,7 +1278,7 @@
       "attack": {
         "26": 10,
         "11": 10,
-        "4": 11,
+        "4": 12.0,
         "15": 0,
         "13": 12,
         "22": 10,
@@ -911,9 +1289,9 @@
         "31": 0
       },
       "armour": {
-        "4": 1,
+        "4": 2.0,
         "8": 0,
-        "3": 4,
+        "3": 5.0,
         "19": 0,
         "31": 0
       },
@@ -932,15 +1310,35 @@
       "ignore_armour": false,
       "tech_tree": 448,
       "team_bonus": 484,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        81
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.06333333253860474,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "18": {
@@ -952,27 +1350,27 @@
       "seconds": 12,
       "hp": 200,
       "speed": 1.2000000476837158,
-      "range": 5.0,
+      "range": 6.0,
       "reload": 2.5,
       "attack": {
         "21": 2,
-        "3": 10.0,
+        "3": 11.0,
         "27": 0,
         "39": -3,
         "15": 0,
         "38": 0
       },
       "armour": {
-        "4": 0,
+        "4": 1.0,
         "15": 0,
         "8": 0,
-        "3": 4,
+        "3": 5.0,
         "19": 0,
         "28": -1,
         "31": 0
       },
       "accuracy": 1.0,
-      "projectile": 373,
+      "projectile": 471,
       "projectiles": 1.0,
       "secondary_projectile": -1,
       "splash": 0.0,
@@ -987,7 +1385,9 @@
       "tech_tree": 504,
       "team_bonus": 505,
       "applied_technology_ids": [
-        47
+        47,
+        199,
+        211
       ],
       "unsupported_combat_effects": [
         {
@@ -1000,12 +1400,34 @@
         }
       ],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.44999998807907104,
         0.44999998807907104
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 32,
+        "frame_seconds": 0.031111110001802444,
+        "min_range": 0.0,
+        "projectile_speed": 6.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74,
+        47
       ]
     },
     "19": {
@@ -1017,10 +1439,10 @@
       "seconds": 9,
       "hp": 50,
       "speed": 0.9599999785423279,
-      "range": 4.0,
+      "range": 5.0,
       "reload": 2.0,
       "attack": {
-        "3": 6,
+        "3": 7.0,
         "8": 7,
         "16": 5,
         "5": 7,
@@ -1028,8 +1450,8 @@
         "30": 6
       },
       "armour": {
-        "4": 2.0,
-        "3": 1.0,
+        "4": 3.0,
+        "3": 2.0,
         "15": 0,
         "19": 0,
         "31": 0
@@ -1050,16 +1472,39 @@
       "tech_tree": 10,
       "team_bonus": 11,
       "applied_technology_ids": [
+        199,
+        211,
         901
       ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 15,
+        "frame_seconds": 0.03333333507180214,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "20": {
@@ -1074,7 +1519,7 @@
       "range": 0.0,
       "reload": 2.0,
       "attack": {
-        "4": 11,
+        "4": 12.0,
         "15": 6,
         "21": 2,
         "29": 2,
@@ -1083,8 +1528,8 @@
       },
       "armour": {
         "1": 0,
-        "4": 0,
-        "3": 6,
+        "4": 1.0,
+        "3": 7.0,
         "19": 0,
         "31": 0
       },
@@ -1103,15 +1548,52 @@
       "ignore_armour": false,
       "tech_tree": 1,
       "team_bonus": 2,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [
+        {
+          "attack_class": 21,
+          "amount": 2,
+          "unit_ids": [
+            556
+          ],
+          "missing_class_ids": []
+        },
+        {
+          "attack_class": 21,
+          "amount": 2,
+          "unit_ids": [
+            1009
+          ],
+          "missing_class_ids": []
+        }
+      ],
+      "timing": {
+        "frame_delay": 12,
+        "frame_seconds": 0.03333333507180214,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "21": {
@@ -1126,7 +1608,7 @@
       "range": 1.0,
       "reload": 2.0,
       "attack": {
-        "4": 8,
+        "4": 9.0,
         "8": 12,
         "21": 0,
         "30": 10,
@@ -1135,8 +1617,8 @@
       },
       "armour": {
         "1": 0,
-        "4": 1,
-        "3": 1,
+        "4": 2.0,
+        "3": 2.0,
         "19": 0,
         "31": 0
       },
@@ -1155,7 +1637,10 @@
       "ignore_armour": false,
       "tech_tree": 3,
       "team_bonus": 4,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
       "unsupported_combat_effects": [
         {
           "technology": 152,
@@ -1183,12 +1668,29 @@
         }
       ],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 24,
+        "frame_seconds": 0.01666666753590107,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "22": {
@@ -1203,7 +1705,7 @@
       "range": 0.0,
       "reload": 1.7999999523162842,
       "attack": {
-        "4": 11,
+        "4": 12.0,
         "17": 2,
         "20": 0,
         "11": 0,
@@ -1213,8 +1715,8 @@
         "31": 0
       },
       "armour": {
-        "4": 0,
-        "3": 2,
+        "4": 1.0,
+        "3": 3.0,
         "8": 0,
         "19": 0,
         "31": 0
@@ -1234,15 +1736,35 @@
       "ignore_armour": false,
       "tech_tree": 5,
       "team_bonus": 6,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        81
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.02500000037252903,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "23": {
@@ -1257,7 +1779,7 @@
       "range": 0.0,
       "reload": 1.899999976158142,
       "attack": {
-        "4": 14,
+        "4": 15.0,
         "15": 0,
         "11": 0,
         "21": 0,
@@ -1267,9 +1789,9 @@
         "31": 0
       },
       "armour": {
-        "4": 8,
+        "4": 9.0,
         "8": 0,
-        "3": 3,
+        "3": 4.0,
         "19": 0,
         "31": 0
       },
@@ -1288,15 +1810,35 @@
       "ignore_armour": false,
       "tech_tree": 7,
       "team_bonus": 9,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        81
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.0533333346247673,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "24": {
@@ -1353,12 +1895,33 @@
         }
       ],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 18,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.4000000059604645,
         0.4000000059604645
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 2,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 12,
+        "frame_seconds": 0.05000000074505806,
+        "min_range": 1.0,
+        "projectile_speed": 7.5
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "25": {
@@ -1375,15 +1938,15 @@
       "attack": {
         "29": 2,
         "21": 1,
-        "4": 18,
+        "4": 20.0,
         "8": 0,
         "30": 0,
         "15": 0
       },
       "armour": {
         "1": 0,
-        "4": 0,
-        "3": 1,
+        "4": 2.0,
+        "3": 3.0,
         "19": 0,
         "31": 0,
         "39": -3
@@ -1403,15 +1966,42 @@
       "ignore_armour": false,
       "tech_tree": 48,
       "team_bonus": 49,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        68,
+        74,
+        76
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.05000000074505806,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74,
+        82,
+        76,
+        68,
+        200,
+        212
       ]
     },
     "26": {
@@ -1428,15 +2018,15 @@
       "attack": {
         "29": 1,
         "21": 0,
-        "4": 13,
+        "4": 14.0,
         "15": 0,
         "8": 0,
         "30": 0
       },
       "armour": {
         "1": 0,
-        "4": 0,
-        "3": 0,
+        "4": 1.0,
+        "3": 1.0,
         "19": 0,
         "31": 0
       },
@@ -1455,15 +2045,39 @@
       "ignore_armour": false,
       "tech_tree": 42,
       "team_bonus": 43,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 30,
+        "frame_seconds": 0.03333333507180214,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "27": {
@@ -1475,11 +2089,11 @@
       "seconds": 10,
       "hp": 60,
       "speed": 1.399999976158142,
-      "range": 4.0,
+      "range": 5.0,
       "reload": 2.0,
       "attack": {
         "21": 0,
-        "3": 8,
+        "3": 9.0,
         "17": 0,
         "1": 0,
         "28": 6,
@@ -1490,8 +2104,8 @@
         "38": 0
       },
       "armour": {
-        "4": 1,
-        "3": 1,
+        "4": 2.0,
+        "3": 2.0,
         "19": 0,
         "28": 0,
         "30": 0,
@@ -1514,15 +2128,39 @@
       "ignore_armour": false,
       "tech_tree": 37,
       "team_bonus": 38,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        199,
+        211
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 15,
+        "frame_seconds": 0.0416666679084301,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "28": {
@@ -1549,9 +2187,9 @@
         "31": 0
       },
       "armour": {
-        "4": 0,
+        "4": 1.0,
         "8": 0,
-        "3": 3,
+        "3": 4.0,
         "19": 0,
         "5": 0,
         "20": 0,
@@ -1573,15 +2211,47 @@
       "ignore_armour": false,
       "tech_tree": 646,
       "team_bonus": 647,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        81
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 2,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 1,
+        "vanish_mode": 1
+      },
+      "secondary_profile": {
+        "smart_mode": 0,
+        "hit_mode": 1,
+        "vanish_mode": 1,
+        "attack": {
+          "11": 1,
+          "5": 3,
+          "3": 6
+        }
+      },
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 12,
+        "frame_seconds": 0.03283333405852318,
+        "min_range": 0.0,
+        "projectile_speed": 6.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "29": {
@@ -1598,15 +2268,15 @@
       "attack": {
         "29": 2,
         "21": 1,
-        "4": 8,
+        "4": 10.0,
         "8": 0,
         "30": 0,
         "15": 0
       },
       "armour": {
         "1": 0,
-        "4": 1,
-        "3": 1,
+        "4": 3.0,
+        "3": 3.0,
         "19": 0,
         "31": 0
       },
@@ -1625,15 +2295,42 @@
       "ignore_armour": false,
       "tech_tree": 648,
       "team_bonus": 649,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        68,
+        74,
+        76
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 0.5,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Half-population storage is native; military-cap resource40 weighting is unverified.",
       "collision_size": [
         0.15000000596046448,
         0.15000000596046448
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.05400000512599945,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74,
+        82,
+        76,
+        68,
+        200,
+        212
       ]
     },
     "30": {
@@ -1657,8 +2354,8 @@
         "39": -3
       },
       "armour": {
-        "4": 0,
-        "3": 2,
+        "4": 1.0,
+        "3": 3.0,
         "19": 0,
         "28": 0,
         "15": 0,
@@ -1680,15 +2377,38 @@
       "ignore_armour": false,
       "tech_tree": 650,
       "team_bonus": 651,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        211
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 2,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 15,
+        "frame_seconds": 0.03999999910593033,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "31": {
@@ -1700,19 +2420,19 @@
       "seconds": 10,
       "hp": 48.00000190734863,
       "speed": 1.100000023841858,
-      "range": 5.0,
+      "range": 6.0,
       "reload": 2.0,
       "attack": {
         "27": 2,
         "21": 0,
         "1": 0,
-        "3": 7,
+        "3": 8.0,
         "17": 0
       },
       "armour": {
-        "4": 0,
+        "4": 1.0,
         "15": 0,
-        "3": 6,
+        "3": 7.0,
         "19": 0,
         "31": 0
       },
@@ -1732,16 +2452,39 @@
       "tech_tree": 652,
       "team_bonus": 653,
       "applied_technology_ids": [
+        199,
+        211,
         632
       ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 23,
+        "frame_seconds": 0.030000001192092896,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "32": {
@@ -1756,7 +2499,7 @@
       "range": 0.0,
       "reload": 2.4000000953674316,
       "attack": {
-        "4": 14,
+        "4": 15.0,
         "15": 0,
         "11": 0,
         "21": 0,
@@ -1766,9 +2509,9 @@
         "31": 0
       },
       "armour": {
-        "4": 2,
+        "4": 3.0,
         "8": 0,
-        "3": 2,
+        "3": 3.0,
         "19": 0,
         "31": 0
       },
@@ -1787,15 +2530,35 @@
       "ignore_armour": false,
       "tech_tree": 706,
       "team_bonus": 707,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        81
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Konnik dismount adds a second infantry body; storage flag32 is special.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 13,
+        "frame_seconds": 0.05999999865889549,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "33": {
@@ -1810,7 +2573,7 @@
       "range": 0.0,
       "reload": 1.899999976158142,
       "attack": {
-        "4": 11,
+        "4": 12.0,
         "15": 0,
         "11": 0,
         "21": 0,
@@ -1820,9 +2583,9 @@
         "31": 0
       },
       "armour": {
-        "4": 1,
+        "4": 2.0,
         "8": 0,
-        "3": 3,
+        "3": 4.0,
         "19": 0,
         "31": 0
       },
@@ -1841,15 +2604,35 @@
       "ignore_armour": false,
       "tech_tree": 708,
       "team_bonus": 709,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        81
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.046666666865348816,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "34": {
@@ -1861,22 +2644,22 @@
       "seconds": 12,
       "hp": 45,
       "speed": 1.4699999082088482,
-      "range": 4.0,
+      "range": 5.0,
       "reload": 2.200000047683716,
       "attack": {
         "27": 1,
         "21": 0,
-        "3": 5,
+        "3": 6.0,
         "39": -3,
         "15": 0,
         "38": 0
       },
       "armour": {
         "28": 0,
-        "4": 0,
+        "4": 1.0,
         "15": 0,
         "8": 0,
-        "3": 0,
+        "3": 1.0,
         "19": 0,
         "31": 0
       },
@@ -1896,16 +2679,47 @@
       "tech_tree": 710,
       "team_bonus": 711,
       "applied_technology_ids": [
+        199,
+        211,
         711
       ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 16,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0,
+        "attack": {
+          "4": 0,
+          "3": 3
+        }
+      },
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 21,
+        "frame_seconds": 0.023333333432674408,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "35": {
@@ -1923,16 +2737,16 @@
         "15": 0,
         "11": 0,
         "21": 0,
-        "4": 16,
+        "4": 17.0,
         "38": 0,
         "39": -3,
         "20": 0,
         "31": 0
       },
       "armour": {
-        "4": 2,
+        "4": 3.0,
         "8": 0,
-        "3": 1,
+        "3": 2.0,
         "19": 0,
         "31": 0
       },
@@ -1951,15 +2765,35 @@
       "ignore_armour": true,
       "tech_tree": 712,
       "team_bonus": 713,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        81
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 1,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.023333333432674408,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "36": {
@@ -1977,16 +2811,16 @@
         "15": 0,
         "11": 0,
         "21": 0,
-        "4": 11,
+        "4": 12.0,
         "38": 0,
         "39": -3,
         "20": 0,
         "31": 0
       },
       "armour": {
-        "4": 2,
+        "4": 3.0,
         "8": 0,
-        "3": 2,
+        "3": 3.0,
         "19": 0,
         "31": 0
       },
@@ -2005,15 +2839,35 @@
       "ignore_armour": false,
       "tech_tree": 782,
       "team_bonus": 783,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        81
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.05000000074505806,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "37": {
@@ -2030,15 +2884,15 @@
       "attack": {
         "29": 3,
         "21": 3,
-        "4": 11,
+        "4": 12.0,
         "8": 0,
         "30": 0,
         "15": 0
       },
       "armour": {
         "1": 0,
-        "4": 6,
-        "3": 3,
+        "4": 7.0,
+        "3": 4.0,
         "19": 0,
         "31": 0
       },
@@ -2057,24 +2911,36 @@
       "ignore_armour": false,
       "tech_tree": 784,
       "team_bonus": 785,
-      "applied_technology_ids": [],
-      "unsupported_combat_effects": [
-        {
-          "technology": 771,
-          "type": 0,
-          "a": -1,
-          "b": 6,
-          "c": 24,
-          "d": 0.4000000059604645
-        }
+      "applied_technology_ids": [
+        67,
+        74,
+        771
       ],
+      "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.4000000059604645,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.05000000074505806,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "38": {
@@ -2091,15 +2957,15 @@
       "attack": {
         "29": 3,
         "21": 6,
-        "4": 10,
+        "4": 11.0,
         "8": 0,
         "30": 0,
         "15": 0
       },
       "armour": {
         "1": 0,
-        "4": 2,
-        "3": 2,
+        "4": 3.0,
+        "3": 3.0,
         "19": 0,
         "31": 0
       },
@@ -2118,15 +2984,35 @@
       "ignore_armour": false,
       "tech_tree": 801,
       "team_bonus": 802,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 4,
       "native_mechanics_note": "Armour stripping amplifies allied damage.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.05000000074505806,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "39": {
@@ -2172,12 +3058,42 @@
       "applied_technology_ids": [],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 18,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.44999998807907104,
         0.44999998807907104
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": {
+        "smart_mode": 2,
+        "hit_mode": 0,
+        "vanish_mode": 0,
+        "attack": {
+          "11": 3,
+          "3": 3,
+          "17": 3
+        }
+      },
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 20,
+        "frame_seconds": 0.031111110001802444,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "40": {
@@ -2192,7 +3108,7 @@
       "range": 0.0,
       "reload": 2.0,
       "attack": {
-        "4": 11,
+        "4": 12.0,
         "29": 3,
         "21": 2,
         "8": 0,
@@ -2201,8 +3117,8 @@
       },
       "armour": {
         "1": 0,
-        "4": 1,
-        "3": 0,
+        "4": 2.0,
+        "3": 1.0,
         "19": 0,
         "31": 0
       },
@@ -2221,15 +3137,35 @@
       "ignore_armour": false,
       "tech_tree": 838,
       "team_bonus": 839,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.031111110001802444,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "41": {
@@ -2241,10 +3177,10 @@
       "seconds": 8,
       "hp": 115,
       "speed": 1.2999999523162842,
-      "range": 4.0,
+      "range": 5.0,
       "reload": 2.0,
       "attack": {
-        "3": 6,
+        "3": 7.0,
         "15": 0,
         "11": 0,
         "21": 0,
@@ -2253,9 +3189,9 @@
         "38": 0
       },
       "armour": {
-        "4": 3,
+        "4": 4.0,
         "8": 0,
-        "3": 3,
+        "3": 4.0,
         "15": 0,
         "19": 0,
         "28": 0,
@@ -2276,15 +3212,39 @@
       "ignore_armour": false,
       "tech_tree": 840,
       "team_bonus": 841,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        199,
+        211
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 14,
+        "frame_seconds": 0.044333335012197495,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "42": {
@@ -2301,7 +3261,7 @@
       "attack": {
         "29": 2,
         "21": 2,
-        "4": 4,
+        "4": 5.0,
         "1": 1,
         "8": 0,
         "30": 0,
@@ -2309,8 +3269,8 @@
       },
       "armour": {
         "1": 0,
-        "4": 1,
-        "3": 0,
+        "4": 2.0,
+        "3": 1.0,
         "19": 0,
         "31": 0
       },
@@ -2329,15 +3289,39 @@
       "ignore_armour": false,
       "tech_tree": 842,
       "team_bonus": 843,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 2,
+        "hit_mode": 1,
+        "vanish_mode": 1
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 15,
+        "frame_seconds": 0.0533333346247673,
+        "min_range": 0.0,
+        "projectile_speed": 6.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "43": {
@@ -2352,7 +3336,7 @@
       "range": 0.0,
       "reload": 1.899999976158142,
       "attack": {
-        "4": 15,
+        "4": 16.0,
         "15": 0,
         "11": 0,
         "38": 0,
@@ -2361,9 +3345,9 @@
         "31": 0
       },
       "armour": {
-        "4": 3,
+        "4": 4.0,
         "8": 0,
-        "3": 3,
+        "3": 4.0,
         "19": 0,
         "31": 0
       },
@@ -2382,15 +3366,35 @@
       "ignore_armour": false,
       "tech_tree": 890,
       "team_bonus": 891,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        81
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 32,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.0533333346247673,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "44": {
@@ -2402,18 +3406,18 @@
       "seconds": 8,
       "hp": 50,
       "speed": 0.9599999785423279,
-      "range": 4.0,
+      "range": 5.0,
       "reload": 2.0,
       "attack": {
         "27": 2,
         "21": 0,
-        "3": 4,
+        "3": 5.0,
         "17": 0
       },
       "armour": {
-        "4": 2,
+        "4": 3.0,
         "15": 0,
-        "3": 0,
+        "3": 1.0,
         "19": 0,
         "31": 0
       },
@@ -2432,15 +3436,39 @@
       "ignore_armour": true,
       "tech_tree": 925,
       "team_bonus": 926,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        199,
+        211
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 1,
       "native_mechanics_note": "Combat ability bit1: arrows ignore armour.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 12,
+        "frame_seconds": 0.0416666679084301,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "45": {
@@ -2455,7 +3483,7 @@
       "range": 0.0,
       "reload": 1.7999999523162842,
       "attack": {
-        "4": 14,
+        "4": 15.0,
         "15": 0,
         "11": 0,
         "21": 0,
@@ -2465,9 +3493,9 @@
         "31": 0
       },
       "armour": {
-        "4": 5,
+        "4": 6.0,
         "8": 0,
-        "3": 2,
+        "3": 3.0,
         "19": 0,
         "31": 0
       },
@@ -2486,15 +3514,35 @@
       "ignore_armour": false,
       "tech_tree": 927,
       "team_bonus": 928,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        81
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 96,
       "native_mechanics_note": "Nearby-unit attack stacking.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.0533333346247673,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "46": {
@@ -2506,10 +3554,10 @@
       "seconds": 10,
       "hp": 60,
       "speed": 1.100000023841858,
-      "range": 5.0,
+      "range": 6.0,
       "reload": 1.7999999523162842,
       "attack": {
-        "3": 6,
+        "3": 7.0,
         "8": 0,
         "16": 0,
         "5": 0,
@@ -2518,8 +3566,8 @@
         "1": 0
       },
       "armour": {
-        "4": 1,
-        "3": 3,
+        "4": 2.0,
+        "3": 4.0,
         "15": 0,
         "19": 0,
         "31": 0,
@@ -2540,15 +3588,41 @@
       "ignore_armour": false,
       "tech_tree": 1101,
       "team_bonus": 1102,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        74,
+        199,
+        211
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 15,
+        "frame_seconds": 0.03333333507180214,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74,
+        1115
       ]
     },
     "47": {
@@ -2565,15 +3639,15 @@
       "attack": {
         "29": 0,
         "21": 0,
-        "4": 18,
+        "4": 19.0,
         "8": 0,
         "30": 0,
         "15": 0
       },
       "armour": {
         "1": 0,
-        "4": 1,
-        "3": 1,
+        "4": 2.0,
+        "3": 2.0,
         "19": 0,
         "31": 0
       },
@@ -2592,15 +3666,36 @@
       "ignore_armour": false,
       "tech_tree": 1117,
       "team_bonus": 1118,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 32,
       "native_mechanics_note": "Strategos allied-unit aura.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.0416666679084301,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74,
+        1125
       ]
     },
     "48": {
@@ -2617,15 +3712,15 @@
       "attack": {
         "29": 0,
         "21": 5,
-        "4": 11,
+        "4": 12.0,
         "8": 0,
         "30": 0,
         "15": 0
       },
       "armour": {
         "1": 0,
-        "4": 2,
-        "3": 5,
+        "4": 3.0,
+        "3": 6.0,
         "19": 0,
         "31": 0
       },
@@ -2644,15 +3739,35 @@
       "ignore_armour": false,
       "tech_tree": 1129,
       "team_bonus": 1130,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 96,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.01812865398824215,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "49": {
@@ -2669,7 +3784,7 @@
       "attack": {
         "29": 4,
         "21": 2,
-        "4": 8,
+        "4": 9.0,
         "8": 8,
         "30": 7,
         "5": 8,
@@ -2677,8 +3792,8 @@
       },
       "armour": {
         "1": 0,
-        "4": 0,
-        "3": 3,
+        "4": 1.0,
+        "3": 4.0,
         "19": 0,
         "31": 0
       },
@@ -2697,15 +3812,35 @@
       "ignore_armour": false,
       "tech_tree": 1028,
       "team_bonus": 1029,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 128,
       "native_mechanics_note": "Native White Feather Guard attacks slow targets.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.03333333507180214,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "50": {
@@ -2717,26 +3852,26 @@
       "seconds": 10,
       "hp": 40,
       "speed": 0.9599999785423279,
-      "range": 10.0,
-      "reload": 3.5,
+      "range": 7.0,
+      "reload": 4.166666701436043,
       "attack": {
         "27": 2,
         "21": 4,
-        "3": 6,
+        "3": 7.0,
         "17": 0,
         "20": 1,
         "16": 4
       },
       "armour": {
-        "4": 0,
+        "4": 1.0,
         "15": 0,
-        "3": 0,
+        "3": 1.0,
         "19": 0,
         "31": 0
       },
       "accuracy": 0.85,
       "projectile": 1971,
-      "projectiles": 1.0,
+      "projectiles": 3,
       "secondary_projectile": -1,
       "splash": 0.25,
       "splash_damage": 0.10000000149011612,
@@ -2749,15 +3884,60 @@
       "ignore_armour": false,
       "tech_tree": 1030,
       "team_bonus": 1031,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        199,
+        211
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
-      "native_mechanics_note": "Native long-range fire effects; charge fields are encoded.",
+      "native_mechanics_note": "Three staggered shots against troops. Extra shots modelled at 3 pierce each. The long single shot is for buildings and ships.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 2,
+        "hit_mode": 0,
+        "vanish_mode": 2
+      },
+      "secondary_profile": {
+        "smart_mode": 2,
+        "hit_mode": 0,
+        "vanish_mode": 2,
+        "attack": {
+          "3": 3
+        },
+        "estimated": true
+      },
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 10,
+        "frame_seconds": 0.03333333507180214,
+        "min_range": 0.0,
+        "projectile_speed": 7.0,
+        "extra_delays": 2,
+        "base_reload": 3.5
+      },
+      "building_attack": {
+        "range": 11.0,
+        "projectiles": 1.0,
+        "reload": 3.5,
+        "timing": {
+          "frame_delay": 10,
+          "frame_seconds": 0.05000000074505806,
+          "min_range": 0.0,
+          "projectile_speed": 7.0
+        }
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "51": {
@@ -2772,7 +3952,7 @@
       "range": 0.0,
       "reload": 1.899999976158142,
       "attack": {
-        "4": 13,
+        "4": 14.0,
         "15": 7,
         "11": 0,
         "21": 0,
@@ -2782,9 +3962,9 @@
         "31": 0
       },
       "armour": {
-        "4": 0,
+        "4": 1.0,
         "8": 0,
-        "3": 5,
+        "3": 6.0,
         "19": 0,
         "31": 0
       },
@@ -2803,15 +3983,62 @@
       "ignore_armour": false,
       "tech_tree": 1026,
       "team_bonus": 1027,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        81
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native Tiger Cavalry gains health and attack from kills.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [
+        {
+          "attack_class": 20,
+          "amount": 2,
+          "unit_ids": [
+            239,
+            553,
+            556,
+            757,
+            871,
+            878,
+            1227,
+            1230,
+            1236,
+            1657,
+            1792,
+            1805,
+            1910,
+            1951,
+            2709
+          ],
+          "missing_class_ids": [
+            1122,
+            2383
+          ]
+        }
+      ],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.02666666731238365,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74,
+        1036
       ]
     },
     "52": {
@@ -2826,7 +4053,7 @@
       "range": 0.0,
       "reload": 1.7200001019239437,
       "attack": {
-        "4": 13,
+        "4": 14.0,
         "15": 0,
         "11": 0,
         "21": 0,
@@ -2836,9 +4063,9 @@
         "31": 0
       },
       "armour": {
-        "4": 2,
+        "4": 3.0,
         "8": 0,
-        "3": 3,
+        "3": 4.0,
         "19": 0,
         "31": 0
       },
@@ -2858,16 +4085,35 @@
       "tech_tree": 986,
       "team_bonus": 987,
       "applied_technology_ids": [
+        67,
+        81,
         994
       ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Durable armour blocks melee attacks; not an extra life.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.03777777776122093,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "53": {
@@ -2884,15 +4130,15 @@
       "attack": {
         "29": 3,
         "21": 3,
-        "4": 13,
+        "4": 15.0,
         "8": 0,
         "30": 0,
         "15": 0
       },
       "armour": {
         "1": 0,
-        "4": 3,
-        "3": 1,
+        "4": 4.0,
+        "3": 2.0,
         "19": 0,
         "31": 0
       },
@@ -2911,15 +4157,70 @@
       "ignore_armour": false,
       "tech_tree": 988,
       "team_bonus": 989,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74,
+        998
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 128,
       "native_mechanics_note": "Native lasting damage.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [
+        {
+          "attack_class": 15,
+          "amount": 2,
+          "unit_ids": [
+            531,
+            534,
+            554,
+            560,
+            694,
+            726,
+            761,
+            881,
+            1015,
+            1018,
+            1125,
+            1659,
+            1703,
+            1737,
+            1743,
+            1749,
+            1922,
+            1961,
+            2105,
+            2108,
+            2706,
+            2712
+          ],
+          "missing_class_ids": [
+            2387,
+            2584,
+            2587
+          ]
+        }
+      ],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.042222220450639725,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "54": {
@@ -2934,7 +4235,7 @@
       "range": 0.0,
       "reload": 1.899999976158142,
       "attack": {
-        "4": 13,
+        "4": 14.0,
         "15": 0,
         "11": 0,
         "21": 0,
@@ -2943,9 +4244,9 @@
         "19": 7
       },
       "armour": {
-        "4": 1,
+        "4": 3.0,
         "8": 0,
-        "3": 4,
+        "3": 6.0,
         "31": 0,
         "19": 0
       },
@@ -2964,15 +4265,36 @@
       "ignore_armour": false,
       "tech_tree": 1218,
       "team_bonus": 1219,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        81,
+        1271
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.04500000178813934,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "55": {
@@ -2989,14 +4311,14 @@
       "attack": {
         "29": 2,
         "21": 8,
-        "4": 10,
+        "4": 11.0,
         "8": 22,
         "30": 18
       },
       "armour": {
         "1": 0,
-        "4": 1,
-        "3": 1,
+        "4": 2.0,
+        "3": 2.0,
         "19": 0,
         "31": 0
       },
@@ -3015,15 +4337,35 @@
       "ignore_armour": false,
       "tech_tree": 1246,
       "team_bonus": 1247,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.05000000074505806,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "56": {
@@ -3035,19 +4377,19 @@
       "seconds": 9,
       "hp": 60,
       "speed": 0.8999999761581421,
-      "range": 4.0,
+      "range": 5.0,
       "reload": 2.200000047683716,
       "attack": {
         "27": 2,
         "21": 0,
-        "3": 8,
+        "3": 9.0,
         "17": 0,
         "5": 4
       },
       "armour": {
-        "4": 2,
+        "4": 3.0,
         "15": 0,
-        "3": 0,
+        "3": 1.0,
         "19": 0,
         "31": 0
       },
@@ -3066,15 +4408,39 @@
       "ignore_armour": false,
       "tech_tree": 1256,
       "team_bonus": 1257,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        199,
+        211
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 96,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 19,
+        "frame_seconds": 0.05000000074505806,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "57": {
@@ -3089,7 +4455,7 @@
       "range": 0.0,
       "reload": 2.0,
       "attack": {
-        "4": 14,
+        "4": 15.0,
         "8": 8,
         "30": 6,
         "5": 8,
@@ -3098,8 +4464,8 @@
       },
       "armour": {
         "1": 0,
-        "4": 2,
-        "3": 2,
+        "4": 3.0,
+        "3": 3.0,
         "19": 0,
         "31": 0,
         "29": 0
@@ -3119,15 +4485,35 @@
       "ignore_armour": false,
       "tech_tree": 1360,
       "team_bonus": 1357,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 128,
       "native_mechanics_note": "Native attack speed ramps during continuous combat.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.03333333507180214,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "58": {
@@ -3139,11 +4525,11 @@
       "seconds": 10,
       "hp": 65,
       "speed": 1.5,
-      "range": 5.0,
+      "range": 6.0,
       "reload": 2.0,
       "attack": {
         "11": 0,
-        "3": 6,
+        "3": 7.0,
         "17": 2,
         "1": 0,
         "27": 0,
@@ -3153,8 +4539,8 @@
         "30": 3
       },
       "armour": {
-        "4": 0,
-        "3": 2,
+        "4": 1.0,
+        "3": 3.0,
         "19": 0,
         "28": 0,
         "15": 0,
@@ -3176,15 +4562,39 @@
       "ignore_armour": false,
       "tech_tree": 1361,
       "team_bonus": 1358,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        199,
+        211
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native slow/snare enables allied focus fire.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 19,
+        "frame_seconds": 0.03999999910593033,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "59": {
@@ -3199,7 +4609,7 @@
       "range": 0.0,
       "reload": 2.0,
       "attack": {
-        "4": 11,
+        "4": 12.0,
         "29": 3,
         "21": 2,
         "8": 0,
@@ -3207,8 +4617,8 @@
       },
       "armour": {
         "1": 0,
-        "4": 2,
-        "3": 1,
+        "4": 3.0,
+        "3": 2.0,
         "19": 0,
         "31": 0
       },
@@ -3227,15 +4637,35 @@
       "ignore_armour": false,
       "tech_tree": 1362,
       "team_bonus": 1359,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 0,
+        "frame_seconds": 0.03333333507180214,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "60": {
@@ -3252,15 +4682,15 @@
       "attack": {
         "29": 1,
         "21": 2,
-        "4": 12,
+        "4": 13.0,
         "8": 0,
         "30": 0,
         "15": 0
       },
       "armour": {
         "1": 0,
-        "4": 1,
-        "3": 4,
+        "4": 2.0,
+        "3": 5.0,
         "19": 0,
         "31": 0
       },
@@ -3279,15 +4709,44 @@
       "ignore_armour": false,
       "tech_tree": 1458,
       "team_bonus": 1455,
-      "applied_technology_ids": [],
-      "unsupported_combat_effects": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
+      "unsupported_combat_effects": [
+        {
+          "technology": 199,
+          "type": 4,
+          "a": 2706,
+          "b": -1,
+          "c": 61,
+          "d": 1.0
+        }
+      ],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 16,
       "native_mechanics_note": "Native opening javelin.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 23,
+        "frame_seconds": 0.03888889029622078,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "61": {
@@ -3302,7 +4761,7 @@
       "range": 5.0,
       "reload": 2.0,
       "attack": {
-        "4": 10,
+        "4": 11.0,
         "15": 0,
         "21": 0,
         "38": 0,
@@ -3311,9 +4770,9 @@
         "39": -3
       },
       "armour": {
-        "4": 2,
+        "4": 3.0,
         "8": 0,
-        "3": 1,
+        "3": 2.0,
         "19": 0,
         "31": 0
       },
@@ -3332,15 +4791,39 @@
       "ignore_armour": false,
       "tech_tree": 1459,
       "team_bonus": 1456,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        81
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 0,
       "native_mechanics_note": "Native weapons, counters and abilities retained; simplified screen omits some engine mechanics.",
       "collision_size": [
         0.25,
         0.25
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": {
+        "smart_mode": 0,
+        "hit_mode": 0,
+        "vanish_mode": 0
+      },
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 17,
+        "frame_seconds": 0.04333333298563957,
+        "min_range": 0.0,
+        "projectile_speed": 7.0
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     },
     "62": {
@@ -3355,7 +4838,7 @@
       "range": 0.0,
       "reload": 1.7999999523162842,
       "attack": {
-        "4": 9,
+        "4": 10.0,
         "8": 15,
         "30": 12,
         "5": 15,
@@ -3367,8 +4850,8 @@
       "armour": {
         "19": 0,
         "1": 0,
-        "4": 2,
-        "3": 2,
+        "4": 3.0,
+        "3": 3.0,
         "31": 0
       },
       "accuracy": 1.0,
@@ -3386,15 +4869,35 @@
       "ignore_armour": false,
       "tech_tree": 1460,
       "team_bonus": 1457,
-      "applied_technology_ids": [],
+      "applied_technology_ids": [
+        67,
+        74
+      ],
       "unsupported_combat_effects": [],
       "population_per_body": 1.0,
-      "military_cap_basis": "unverified",
+      "military_cap_basis": "body",
       "combat_ability": 16,
       "native_mechanics_note": "Native torch against buildings/ships; not generic charge damage.",
       "collision_size": [
         0.20000000298023224,
         0.20000000298023224
+      ],
+      "bonus_damage_resistance": 0.0,
+      "projectile_profile": null,
+      "secondary_profile": null,
+      "team_attacks": [],
+      "timing": {
+        "frame_delay": 25,
+        "frame_seconds": 0.03333333507180214,
+        "min_range": 0.0,
+        "projectile_speed": null
+      },
+      "opening_techs": [
+        211,
+        199,
+        67,
+        81,
+        74
       ]
     }
   },

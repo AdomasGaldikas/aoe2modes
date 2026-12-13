@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.13.0",
+  "version": "0.14.1",
   "status": "Castle-army muster and team-combat candidate. Native human matches decide acceptance.",
   "civilization_count": 62,
   "changed_from_v0_10_0": 59,
@@ -65,8 +65,8 @@
       "role": "armoured_infantry",
       "army_cap": 68,
       "spawn_seconds": 9,
-      "hit_points_bonus": 8,
-      "reason": "Retain the nine-second Teutonic Knight wave. It leads the frontal muster screen while its low mobility leaves room for an opposing ranged flank.",
+      "hit_points_bonus": 4,
+      "reason": "Keep nine-second waves and screen an ally with Teutonic Knights. Four bonus HP soften the first volley without extending their strong frontal fight as much.",
       "unit_id": 554,
       "unit_name": "UTKNI",
       "previous": {
@@ -516,7 +516,8 @@
       "army_cap": 76,
       "spawn_seconds": 6,
       "hit_points_bonus": 8,
-      "reason": "Spread Karambits into gaps or surround an isolated target. Feeding them singly accelerates enemy hero progression.",
+      "melee_armour_bonus": 1,
+      "reason": "Use the extra melee armour to reach a flank with a group of Karambits. Hold a reserve to avoid handing over easy hero kills.",
       "unit_id": 1125,
       "unit_name": "EKARAM",
       "previous": {
@@ -1123,11 +1124,11 @@
     }
   ],
   "screen_assumptions": [
-    "Native Castle-wave unit IDs, damage/armour classes, speed, range, projectiles, abilities and counters remain intact.",
-    "Flat HP additions improve fragile-body durability; replacement/cap decisions preserve distinct army roles.",
-    "Per-kill hero progression is unchanged; death feeding is a design consideration rather than a new score ledger.",
+    "Native Castle units retain their abilities and counters. Malay Elite Karambits gain one melee armour.",
+    "Flat HP additions help fragile units. The Teutonic Knight bonus is four HP.",
+    "Each loss still earns a kill toward the opposing player's next hero.",
     "Overall four-Castle maximum birth frequency remains within five percent of v0.10.0.",
-    "Native half-population storage is measured; resource40 military-cap weighting is tested as both body and weighted-cap sensitivity, not asserted.",
+    "In private DE tests each Karambit used one military slot and half a population slot. Weighted military costs are a separate comparison.",
     "Paired deterministic screening is a stress test; it omits full native AI, kiting, terrain, aura/special mechanics and later researched upgrades.",
     "No engine playback, multiplayer delivery or equal-win-rate claim follows from automated checks."
   ]

@@ -1,0 +1,78 @@
+CBA Hero 4v4 for Age of Empires II: Definitive Edition
+RAM v{ram} and RA Speed v{speed}  |  Windows private beta
+
+QUICK START
+
+1. Extract this ZIP. Open {guide} in a browser for hero
+   tiers, Castle wave times, the team planner and support matchups.
+   For a single printable page with every hero unlock, open
+   {sheet}
+   The guide also works on its own, without the game or an internet connection.
+
+2. Launch AoE II: DE once to create your profile, then close the game.
+   Run {setup}
+   Select your numbered game profile, choose one or both modes and click Install.
+   If your profile is missing, use Browse and select the numbered folder in
+   %USERPROFILE%\Games\Age of Empires 2 DE
+
+3. Open Single Player, then Skirmish. Choose the matching data set below
+   and pick Custom Scenario. Select the exact version in the list.
+   Leave Full Tech Tree unchecked and choose the default AI for computers.
+   Both maps include the AI. No separate download is needed.
+
+4. Start a fresh game. Check the population limit in the match. The game
+   can override the lobby setting. Older saves keep their original rules.
+
+RA SPEED RUSH
+   Data set      Definitive Set
+   Scenario      CBA Hero 4v4 RA Speed v{speed}
+   For a private lobby, the host chooses this map and the same data set.
+   Give each player this version before trying multiplayer.
+
+RAM
+   Data Mod      Local RAM v{ram}
+   Scenario      CBA Hero 4v4 RAM v{ram}
+   Use the local match for this beta. The public RAM listing uses older
+   data. Keep the published pair together when playing that version online.
+
+COMPUTER TEAMMATES
+
+   Computers gather waves, protect their homes, attack enemy Castles
+   and keep fighting until their last Castle falls. Leave their inner
+   courtyards clear so their villagers have room to build.
+
+   In RAM, select an Outpost on your signal island. HELP calls allies to
+   your gate. ATTACK names an enemy player. REGROUP asks one teammate
+   to pull back. Match the number to the player's colour. Allow 12 game
+   seconds between calls. Deselect and select again to repeat a call.
+
+FIRST TEAM PUSH
+
+   Each living Castle produces one soldier per wave. Gather several waves
+   at home with the Sheep on HOLD. Pick a lane and move with your allies.
+   Move the Penguin to the first road position to keep heroes near the
+   Castle troops. Leave free slots for new heroes. Snow pauses production.
+
+   In Speed, double-click either villager to select workers together.
+   Personal hero unlocks appear in chat. Select your white King to see
+   your next wave, army space and kills to the next age and hero. Deselect
+   for three seconds before checking again. The separate Backup King
+   calls six temporary Scorpions when you have six free slots.
+
+   Hero tiers shows every unlock. Choose an enemy and enter the free slots
+   for heroes to compare what one minute of new arrivals can do.
+
+   Under Castle armies, enter your current army and hero tier. Add teammates
+   to find a shared departure time. Enter the match clock if you want a line
+   to copy into team chat. For different march speeds, tick Arrive together
+   and enter each army's route in tiles. Enter remaining Rush seconds if
+   active. The planner starts with one commander and no new heroes.
+
+   Compare your groups against the same enemy. Where a ranged army faces
+   melee, compare possible volleys while holding ground or retreating.
+   Open Compare attacks on a Castle and pick a defender. Try Wu with a
+   Saracen teammate and look at the damage gained from the team bonus.
+
+This playtest still needs live multiplayer verification. The installer is
+unsigned. Use a trusted copy. If Setup reports different existing files, it
+preserves them. Keep a backup of your changes before trying another install.

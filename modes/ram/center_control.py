@@ -172,11 +172,11 @@ def configure_center_control(ctx, *, spawn_positions):
     # reasserts these native instance flags during synchronized meter updates.
     meter.new_effect.script_call(message="ramProtectCenterRam")
     rows = []
-    for state, label in enumerate(("Empty", "T1 present", "T2 present", "CONTESTED")):
+    for state, label in enumerate(("Empty", "T1", "T2", "Both")):
         row = ctx.tm.add_trigger(
             f"RAM Center HUD {label}", enabled=int(state == 0), display_on_screen=1,
             short_description="Center T1 <rammeter>% / T2 <ramteam2share>%\n"
-                              f"{label} | +<ramteam1rate>/+<ramteam2rate> earned | <ramcenterleft>s",
+                              f"{label}  +<ramteam1rate>/+<ramteam2rate>  <ramcenterleft>s",
             description_order=21, mute_objectives=1,
         )
         row.new_condition.player_defeated(source_player=0)

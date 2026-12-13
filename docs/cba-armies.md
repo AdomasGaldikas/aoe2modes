@@ -1,13 +1,13 @@
 # Castle armies in RAM and Speed Rush
 
-Each row identifies the unit actually created at a living Castle. The names and base health were checked against the installed English DE dataset. The military threshold, seconds per wave and flat health addition are shown in that order. Four living Castles can assemble 24 soldiers in six wave intervals when population room and placement permit. With two Castles it takes twelve intervals. A military threshold also accounts for other military already on the field.
+Each row identifies the unit actually created at a living Castle. The names and base health were checked against the installed English DE dataset. The columns give the military threshold, seconds per wave and flat health bonus for the private beta. Malay also get +1 melee armour. For computer allies, see [computer players](cba-computer-players.md). Four living Castles can assemble 24 soldiers in six wave intervals when military and lobby limits and placement permit. With two Castles it takes twelve intervals. A military threshold also accounts for other military already on the field.
 
 | Civilization | Castle unit (ID) | RAM threshold / seconds / HP | Speed threshold / seconds / HP | Tactical review |
 |---|---|---:|---:|---|
 | Britons | Elite Longbowman (530) | 76 / 9 / +4 | 72 / 9 / +4 | Screen Longbows with melee and use their reach to force the enemy to leave cover. A smaller Longbow line limits the initial high-speed volley from outside the fight. |
 | Franks | Elite Throwing Axeman (531) | 72 / 9 / +0 | 72 / 9 / +0 | Throw axes over allied infantry into armoured targets. Fast units can catch an exposed second line. |
 | Goths | Elite Huskarl (761) | 84 / 9 / +4 | 84 / 9 / +4 | Send Huskarls through an archer flank while a teammate handles the opposing heavy melee. |
-| Teutons | Elite Teutonic Knight (554) | 68 / 9 / +8 | 68 / 9 / +8 | Retain the nine-second Teutonic Knight wave. It leads the frontal muster screen while its low mobility leaves room for an opposing ranged flank. |
+| Teutons | Elite Teutonic Knight (554) | 68 / 9 / +4 | 68 / 9 / +4 | Keep nine-second waves and screen an ally with Teutonic Knights. Four bonus HP soften the first volley without extending their strong frontal fight as much. |
 | Japanese | Elite Samurai (560) | 72 / 9 / +4 | 72 / 9 / +4 | Hold Samurai as a second line against enemy unique units. Their bonus also works against ordinary unique Castle troops. |
 | Chinese | Elite Chu Ko Nu (559) | 64 / 9 / +0 | 60 / 9 / +0 | Trim the Chu Ko Nu ceiling. A dense volley behind a screen makes every additional shooter useful. Limit the mass of extra projectiles during a boosted volley. |
 | Byzantines | Elite Cataphract (553) | 52 / 11 / +0 | 52 / 11 / +0 | Time a Cataphract flank against enemy infantry and ask an ally to clear ranged anti-cavalry first. |
@@ -32,7 +32,7 @@ Each row identifies the unit actually created at a living Castle. The names and 
 | Malians | Elite Gbeto (1015) | 68 / 10 / +4 | 64 / 10 / +4 | Give Gbetos faster rebuilding in exchange for a smaller full army. Ranged melee damage rewards safe shots behind allies. Limit the size of the mobile throwing line that can concentrate under Rush. |
 | Berbers | Elite Camel Archer (1009) | 64 / 10 / +4 | 60 / 10 / +4 | Use Camel Archers to contest opposing mounted archers while a teammate secures the ground beneath them. Keep the mounted archer counter available but limit mass kiting under Rush. |
 | Khmer | Elite Ballista Elephant (1122) | 26 / 15 / +0 | 24 / 15 / +0 | Reduce the full Ballista Elephant battery. A line of shots through a packed gate multiplies its value behind an allied wall of units. At four working Castles, six intact waves already form a complete Speed battery. |
-| Malay | Elite Karambit Warrior (1125) | 76 / 6 / +8 | 76 / 6 / +8 | Spread Karambits into gaps or surround an isolated target. Feeding them singly accelerates enemy hero progression. |
+| Malay | Elite Karambit Warrior (1125) | 76 / 6 / +8 | 76 / 6 / +8 | Use the extra melee armour to reach a flank with a group of Karambits. Hold a reserve to avoid handing over easy hero kills. |
 | Burmese | Elite Arambai (1128) | 56 / 11 / +4 | 52 / 11 / +4 | Arambai punish clustered targets. Keep room to retreat when an opponent spreads out or closes from two sides. A smaller dart mass gives dispersed defenders more room to survive the opening Rush. |
 | Vietnamese | Elite Rattan Archer (1131) | 80 / 10 / +6 | 80 / 10 / +6 | Rattan Archers can take an arrow exchange for their allies. Ask for melee cover when cavalry approaches. |
 | Bulgarians | Elite Konnik (1227) | 44 / 12 / +0 | 44 / 12 / +0 | Keep a second rank behind Konniks to exploit the dismounted survivors after the cavalry charge. |
@@ -67,7 +67,50 @@ Each row identifies the unit actually created at a living Castle. The names and 
 | Varangians | Elite Jarl (2709) | 64 / 10 / +0 | 64 / 10 / +0 | Use Jarls to threaten armoured targets with ranged melee attacks and a safe retreat lane. |
 | Danes | Elite Jomsviking (2712) | 76 / 9 / +0 | 76 / 9 / +0 | Coordinate a Jomsviking raid on buildings while another army pins the defenders at the gate. |
 
+## Planning a mixed army
+
+The [approach comparison](cba-approaches.md) covers travel and the opening volleys for every ranged and melee pairing. For 24 Teutonic Knights and 24 Karambits travelling 54 tiles, the slower group can leave 17 seconds earlier to arrive at about the same time.
+
+The [100-second gathering table](cba-gathering.csv) covers RAM v0.14.1 and Speed v0.3.1. Each row starts with four Castles, a living commander, zero or six other soldiers and ample free lobby space. The cells count new Castle soldiers. The hero intervals follow the [personal kill ladder](cba-specialists.md). Both timers start fresh. No troops die or get stuck in this test.
+
+Castle births check the current military count before **each soldier**. The Penguin is excluded. Heroes still need free lobby slots and can raise the military count above the Castle threshold. A wave can stop halfway. If the first soldier cannot fit, the wave stays due and retries when there is room. Moving your Penguin onto snow pauses future heroes. Existing units still count.
+
+The following counts show how many of the 62 civilizations can gather at least 24 Castle soldiers in 100 game seconds. Ranges account for arrivals on the same tick and a comparison using half a military point per Karambit. The observed rule uses one military point and half a lobby slot. Use the lower value when planning. The 24-soldier group represents six full waves. Choose the group size that suits your allies.
+
+| New heroes | Speed | Speed with six support | RAM | RAM with six support |
+|---|---:|---:|---:|---:|
+| Paused | 61 | 61 | 62 | 61 |
+| Every 5s | 57 | 56 | 57 | 56 |
+| Every 4s | 57 | 55–56 | 57 | 56 |
+| Every 3s | 54–56 | 48–52 | 56 | 50–52 |
+| Every 4s and every 6s | 52 | 46–47 | 52 | 47 |
+
+- **Persians** can gather 24 War Elephants in 84 seconds with heroes paused and only their commander already on the field. Five-second heroes leave space for 20. Consider sending that mixed group or pausing heroes before the next build-up.
+- **Khmer** in Speed have a 24-point Castle limit. With their commander alive, 23 Ballista Elephants fit when heroes are paused. Three-second heroes leave room for eight or nine. A teammate can supply the frontline while these elephants gather behind it.
+- **Britons** in Speed can gather 44 Longbowmen over 100 seconds without new heroes. Both late hero pads together still leave room for 36 in this example. Ask the teammate screening the archers about their own timing before opening the gate.
+
+Hero supply is valuable in its own right. Fewer Castle units alone cannot show a team has become weaker. The [offline guide](../releases/player-guide/README.md) lets each player enter existing troops, remaining slots and current hero production. It gives a common ready time or suggests smaller groups. Select the white King in either beta to check your wave, military count and kills to your next age and hero. Deselect for three seconds before rechecking.
+
+## Gathering heroes with Castle troops
+
+Leave the **Sheep on HOLD** and put the **Penguin on the first road position** to assemble both groups in front of your Castles. The Penguin starts at position 3, about 13 tiles farther forward. Putting it on snow pauses hero production. Moving either slider changes the destination of future arrivals. Troops already on the field keep their orders.
+
+| Position | Sheep | Penguin | Distinct Castle destinations |
+|---|---|---|---:|
+| Snow | HOLD at home | OFF | 4 |
+| Road 1 | 4 tiles forward | At the HOLD line | 4 |
+| Road 2 | 9 tiles forward | 9 tiles forward | 4 |
+| Road 3 | 13 tiles forward | 13 tiles forward | 3 |
+| Road 4 | 17 tiles forward | 17 tiles forward | 2 |
+| Road 5 | 22 tiles forward | 22 tiles forward | 2 |
+
+Distances measure progress from the HOLD line along the inward map axis. The two streams can stop on different tiles at the same depth. All eight player positions have the same layout. The last two settings direct four Castle streams toward two places. Watch for congestion when sending reinforcements into a large waiting army.
+
+For a timed push, agree on a target, let slow groups leave first and keep a reserve at home. The mean straight-line distance from the four HOLD targets to the map center is about 54 tiles. From the last road position it is about 34 tiles. These are distances to a point, before turns, gates and formation changes. See the [Malay and Teuton example](cba-frontline-trial.md#playing-together-and-facing-each-other).
+
 ## How the gathered armies compared
+
+The private beta uses both [infantry changes](cba-frontline-trial.md) and the measured opening upgrades. The [formation comparison](cba-team-comparison.md#when-formation-changes-the-result) explains the damage and crowding assumptions. The 16 sets cover 204,352 simulated fights.
 
 The seeded test gives each player 60 game seconds to gather whole Castle waves. That force fights for 35 game seconds. Later births stay at home. Four rounds cover all 62 civilizations in every lineup position, with each engagement repeated on the other side. Each cell below represents 496 modeled engagements. Both teams have the same number of working Castles per player.
 
@@ -75,24 +118,108 @@ The first number is the smaller team's average kill trade, calculated as (enemy 
 
 | Three players against four | Four Castles each, kill trade / survivors | Two Castles each, kill trade / survivors |
 |---|---:|---:|
-| Before Rush | −0.242 / −57.5 | −0.257 / −30.3 |
-| Rush, 1.50× attack rate | +0.005 / −36.2 | −0.016 / −18.1 |
-| Rush, 1.65× | +0.065 / −24.6 | +0.048 / −11.7 |
-| Rush, 1.80× | +0.119 / −6.7 | +0.103 / −4.3 |
-| Rush, 2.00× | +0.182 / +17.8 | +0.167 / +8.1 |
-| Previous Rush, 3.00× | +0.413 / +39.8 | +0.396 / +19.7 |
+| Before Rush | −0.244 / −58.7 | −0.260 / −30.2 |
+| Rush, 1.50× attack rate | +0.002 / −36.7 | −0.015 / −18.3 |
+| Rush, 1.65× | +0.065 / −26.1 | +0.048 / −13.7 |
+| Rush, 1.80× | +0.120 / −9.0 | +0.102 / −7.0 |
+| Rush, 2.00× | +0.188 / +18.9 | +0.171 / +8.0 |
+| Previous Rush, 3.00× | +0.422 / +41.5 | +0.408 / +20.2 |
 
 The 1.80× candidate gives the smaller team a favorable kill exchange. The larger team usually still has more soldiers left to contest territory. Movement remains 2× in all boosted cases and the five-minute window gives players time to gather. These engagements assume that the bonus lasts throughout the 35-second fight.
 
-The individual results still have outliers. For four-Castle RAM fights, lineups featuring Cumans and Malay recorded the lowest mean kill trades (−0.442 and −0.409). Teuton and Lithuanian lineups had the highest (+0.397 and +0.346). The candidate adds four more HP to Kipchaks and retains a nine-second Teutonic Knight wave. In live matches, compare mobile players who kite against shielded slow infantry, and check Karambit losses against enemy hero unlocks. The screen represents neither human kiting nor the full benefits of armour stripping, auras and team focus fire. Its unit scores describe their lineups; they do not isolate causation.
+The four-round 60-second RAM sample gave the lowest mean kill trades to Cuman and Malay teams (−0.423 and −0.365). Lithuanian and Teuton teams led (+0.366 and +0.364). Lineups change the result. The [62-army comparison](cba-team-comparison.md) changes just one seat at a time.
 
-Reproduce the per-civilization values and the multiplier comparison from the project root. The program reads the candidate TOMLs and the recorded Feudal combat snapshot in `modes/ram/assets/balance/screen-inputs.json`. The snapshot now uses the installed stock DE DAT (SHA-256 `d0aefd92428e2215d6f4d9b1d544901e6f171e19183f9e0b88218de5153a337f`). Comparing 23 native fields for every reviewed unit against the restored v0.11.2 data found one combat-definition difference, the removal of armour class 36 from the Jarl. All 1,500 native technology effect lists matched, and the only differences among 1,510 technology definitions were display-name IDs for three civilizations. The refreshed screen independently resolves reachable civilization-specific Feudal bonuses. The enabled scenario triggers also grant Squires to Teutons, Chemistry to Koreans, and Chemistry and Thumb Ring to Chinese. Including the first two grants corrects previously omitted Teutonic Knight speed (0.80 to 0.88) and Elite War Wagon pierce attack (9 to 10). The screen omits combat animation, Castle fire, specialist siege, heroes, hill elevation and player orders. Match recordings remain necessary for balance acceptance.
+Reproduce the per-civilization values and the multiplier comparison from the project root. The program reads the candidate TOMLs and the recorded Feudal combat snapshot in `modes/ram/assets/balance/screen-inputs.json`. The snapshot now uses the installed stock DE DAT (SHA-256 `d0aefd92428e2215d6f4d9b1d544901e6f171e19183f9e0b88218de5153a337f`). Comparing 23 native fields for every reviewed unit against the restored v0.11.2 data found one combat-definition difference, the removal of armour class 36 from the Jarl. All 1,500 native technology effect lists matched, and the only differences among 1,510 technology definitions were display-name IDs for three civilizations. The refreshed screen includes reachable Feudal bonuses, the shared opening Blacksmith grants and the second grant for Vikings, Ethiopians and Malay. The enabled scenario triggers also grant Squires to Teutons, Chemistry to Koreans, and Chemistry and Thumb Ring to Chinese. Including the first two grants corrects previously omitted Teutonic Knight speed (0.80 to 0.88) and Elite War Wagon pierce attack (9 to 10). The screen omits combat animation, Castle fire, specialist siege, heroes, hill elevation and player orders. Match recordings remain necessary for balance acceptance.
 
 ```sh
 python modes/ram/muster_review.py --castles 4 --muster 60 --rounds 4 --seed 816 --fire-rates 1.5 1.65 1.8 2 3
 python modes/ram/muster_review.py --castles 2 --muster 60 --rounds 4 --seed 816 --fire-rates 1.5 1.65 1.8 2 3
 ```
 
+## Larger armies in Speed Rush
+
+The [team comparison for all 62 Castle units](cba-team-comparison.md) holds
+allies and opponents fixed while swapping one army. It reports health and
+kill margins separately and lists one live matchup check per civilization.
+
+In one 40-minute Speed v0.2.0 match, 461 of 473 patrol and attack-move orders
+included more than four units. The median was 39 for patrol and 34 for
+attack-move. Repeated orders can use the same troops, and a selection can mix
+unit types. These counts describe command sizes in one game. They cannot tell
+us how long players waited at their Castles or how many separate fights occurred.
+
+In a second Speed match, v0.2.3, the replay clock reached 60:42. Of 1,692
+patrol and attack-move orders with explicit selections, 1,446 used more than
+four units. Counting the same set of units only once per player gave 568 of
+597 groups above four, with a median of 27. Each of the seven players who
+issued these commands had a median group size above four after this adjustment.
+
+| Game time | Patrol and attack-move orders | More than four units | Median group |
+|---|---:|---:|---:|
+| 0 to 15 minutes | 599 | 418 | 24 |
+| 15 to 30 minutes | 511 | 457 | 34 |
+| 30 to 45 minutes | 322 | 320 | 38 |
+| 45 to 60 minutes | 254 | 245 | 42 |
+| Last 42 seconds | 6 | 6 | 47 |
+
+That match had 81 staggered formation orders, 26 line orders and one flank
+order. Both sides had four ranged Castle armies. Of 1,446 patrol and attack-move
+orders with more than four selected units, 187 had a teammate issue a similar
+order within eight tiles and eight game seconds. Shortening the window to four
+seconds gives 98, and extending it to twelve gives 246. Count each order once,
+including orders made before or after its match. These are nearby destinations.
+They do not show how long the formation lasted or whether the armies arrived together.
+
+Using the same civilizations in the current Speed comparison, Spanish, Maya,
+Khmer and Gurjaras faced Turks, Mongols, Burmese and Gurjaras. After 100 seconds
+of gathering, the model gave the former side 128 units against 148. Their team
+kill margin was +9.6 against loose ranks, +28.6 in the mixed case and +50.2
+against packed ranks. These are modeled 35-second engagements. The recorded
+game supplies only the roster for this comparison.
+
+For a team test, gather a smaller first push and then a larger second push.
+Time the departure for the slowest ally. Test whether the defender can
+regroup between pushes and compare [late-game siege and support](cba-specialists.md#late-game-team-test).
+Use both 24 and 40 soldiers when testing open fights. Keep the home rally
+available even when the first four soldiers are ready.
+
+To measure a finished Speed replay locally, install `mgz==1.8.51` in an
+isolated environment and run the following. It prints aggregate counts,
+omits player names and chat, and checks the final clock against the postgame
+record. Roster and allied-order counts require a complete eight-player Speed
+lobby with the recognized DE 68.9 header and team rule. Other recordings can
+still supply command totals. A selection can overlap a previous one even if a single unit changes.
+
+```sh
+python modes/ra_speed/replay_review.py "completed.aoe2record"
+```
+
+With four Castles, 100 seconds of whole waves gives a median of 40 soldiers
+across the 62 civilizations in each mode, up from 24 at 60 seconds. The
+following comparison uses the same lineups at both sizes with a second seed
+and 20 rounds. Each cell covers 2,480 simulated 35-second engagements. A
+positive number means the three-player team had more survivors at the end.
+
+| Three against four | Median survivor difference at 60 seconds of gathering | At 100 seconds |
+|---|---:|---:|
+| Before Rush | −58.9 | −95.4 |
+| Current 1.80× attack rate | −1.6 | +4.0 |
+| 2.00× attack rate | +19.7 | +36.1 |
+
+Keep 1.80× for playtesting. At 100 seconds, the four-round sample gave
+−11.1 survivors at 1.80× and +25.3 at 2.00×. The sign change at 1.80×
+shows how much team composition matters near parity. Across both RAM and
+Speed 4v4, Wu lineups had the lowest average kill trade in the larger
+sample at both sizes. Teuton lineups were near the top. Test
+a retreating ranged line before drawing conclusions from a direct fight.
+
+```sh
+python modes/ram/muster_review.py --castles 4 --muster 100 --rounds 4 --seed 816 --fire-rates 2
+python modes/ram/muster_review.py --castles 4 --muster 60 --rounds 20 --seed 1212 --fire-rates 2
+python modes/ram/muster_review.py --castles 4 --muster 100 --rounds 20 --seed 1212 --fire-rates 2
+```
+
+## Refreshing the inputs
 
 To refresh the snapshot after another DE update, install the project's RAM data tooling and run the following against the game's current `resources/_common/dat/empires2_x2_p1.dat`. Review the diff for changed units, technology bonuses and new civilizations before accepting the inputs.
 

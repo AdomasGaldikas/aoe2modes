@@ -26,6 +26,8 @@ int xsArrayCreateInt(int n, int value, const char*) {
 }
 int xsArrayGetInt(int a, int i) { return arrays.at(a).at(i); }
 void xsArraySetInt(int a, int i, int value) { arrays.at(a).at(i) = value; }
+std::vector<std::pair<int,int>> requests;
+void tacRequest(int sender,int event) { requests.emplace_back(sender,event); }
 #include "ram-signals.h"
 struct Check { int kind,a,b,inverted; };
 struct Effect { int kind,a,b; string text; };
@@ -66,8 +68,9 @@ void makeGraph() {
     for (size_t i=0; i<graph.size(); i++) indices[graph[i].id] = i;
 }
 void reset() {
+    requests.clear();
     variables.clear(); arrays.clear(); selected.clear(); sounds.clear(); chats.clear();
-    graph.clear(); indices.clear(); seconds=0; gRamSignalLast=-1;
+    graph.clear(); indices.clear(); seconds=0; gRamSignalLast=gRamSignalSelection=-1;
     for(int c=1;c<=8;c++) {
         variables[32+c-1]=1; variables[40+c-1]=selectors[c]; variables[121+c-1]=1;
     }
@@ -109,16 +112,19 @@ void everyPostIsPrivate() {
     // of displayed colors. Replaying one input never broadcasts to opponents.
     for(int c=1;c<=8;c++) for(int e=1;e<=24;e++) if(post[c][e]) {
         reset(); select(c,e); advance(25); checkDelivery(e);
+        assert(requests.size()==1 && requests.front()==std::make_pair(c,e));
         assert(variables[188]==0 && variables[215+c-1]==0);
     }
 }
 void pressReleaseAndCooldown() {
     reset(); select(1,1); advance(40); checkDelivery(1); // Held beyond cooldown.
     selected[selectors[1]].clear(); advance(); select(1,1); advance(20);
+    checkDelivery(1); // A single missed poll during one press.
+    selected[selectors[1]].clear(); advance(2); select(1,1); advance(20);
     assert(sounds.size()==8 && chats.size()==8);
     reset(); select(1,1); advance(); select(1,13); advance(25);
     checkDelivery(1); // Switching during cooldown is rejected, not delayed.
-    selected[selectors[1]].clear(); advance(); select(1,13); advance(20);
+    selected[selectors[1]].clear(); advance(2); select(1,13); advance(20);
     assert(sounds.size()==8 && sounds.back().name==expectedName(13));
     reset(); select(1,1); advance(13); select(1,14); advance(20);
     assert(sounds.size()==8 && sounds.back().name==expectedName(14)); // Direct switch.

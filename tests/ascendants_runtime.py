@@ -149,7 +149,7 @@ def compiled_births(xs):
     names = (r"cba(?:WorldPlayerForColor|OrderBirth|OrderArmyBirth|CreateHeroBirth|"
              r"CreateBuilderBirth|DeliverBuilderBirth|CommitBuilderPair(?:[1-8]W[1-8])?|"
              r"BuilderPopulationCost|CreateWave|BirthHero\d+|BirthBuilder\d+|PopulationCost|"
-             r"HasPopulationRoom|PopulationGate\d+)")
+             r"PopulationRoom|HasPopulationRoom|PopulationGate\d+|ArmyHasRoom|SpawnColor)")
     lines = []
     for match in re.finditer(r"(?:void|int|bool|float) (" + names + r")\((.*?)\) \{", xs, re.S):
         name, parameters = match.groups()
@@ -189,10 +189,11 @@ def compiled_births(xs):
                 assert token.startswith((
                     "return", "worldPlayer =", "level =", "unitRef =", "created =",
                     "owner =", "used =", "cost =", "candidate =", "position =", "x =", "y =",
-                    "room =", "delivered =", "pending =",
+                    "room =", "delivered =", "pending =", "occupied =", "limit =", "civ =",
+                    "civilization =", "unitId =", "populationCap =", "interval =", "now =", "nextSpawn =",
                     "xsArraySetInt(", "xsTaskUnits(", "xsSetTriggerVariable(",
                     "cbaOrderBirth(", "cbaOrderArmyBirth(", "cbaCreateHeroBirth(", "cbaCreateBuilderBirth(",
-                    "cbaDeliverBuilderBirth(", "cbaCommitBuilderPair(",
+                    "cbaDeliverBuilderBirth(", "cbaCommitBuilderPair(", "cbaCreateWave(",
                 )), token
             lines.append("    " * indent + token)
         assert indent == 1

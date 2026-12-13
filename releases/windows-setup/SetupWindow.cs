@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
@@ -10,20 +9,18 @@ namespace CbaSetup
 {
     public sealed class SetupWindow : Form
     {
-        private const string RamListing = "https://www.ageofempires.com/mods/details/551448/";
         private readonly ComboBox profiles = new ComboBox();
         private readonly Button browse = new Button();
         private readonly CheckBox ram = new CheckBox();
         private readonly CheckBox speed = new CheckBox();
         private readonly TextBox output = new TextBox();
-        private readonly LinkLabel subscription = new LinkLabel();
         private readonly Button install = new Button();
         private readonly Button close = new Button();
         private bool installing;
 
         public SetupWindow()
         {
-            Text = "CBA for Age of Empires II: Definitive Edition";
+            Text = "CBA private beta for Age of Empires II: Definitive Edition";
             Font = SystemFonts.MessageBoxFont;
             AutoScaleMode = AutoScaleMode.Font;
             StartPosition = FormStartPosition.CenterScreen;
@@ -31,17 +28,17 @@ namespace CbaSetup
             ClientSize = new Size(645, 455);
 
             var layout = new TableLayoutPanel {
-                Dock = DockStyle.Fill, Padding = new Padding(16), ColumnCount = 1, RowCount = 8
+                Dock = DockStyle.Fill, Padding = new Padding(16), ColumnCount = 1, RowCount = 7
             };
             layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             for (int row = 0; row < layout.RowCount; row++)
                 layout.RowStyles.Add(new RowStyle(row == 5 ? SizeType.Percent : SizeType.AutoSize, 100));
             Controls.Add(layout);
 
-            var explanation = Caption("Choose the modes to install for your AoE II: DE profile.");
+            var explanation = Caption("Close AoE II: DE before installing the private beta. Older builds stay installed.");
             layout.Controls.Add(explanation, 0, 0);
-            ram.Text = "CBA Hero 4v4 RAM v0.13.0";
-            speed.Text = "CBA Hero 4v4 RA Speed v0.2.0";
+            ram.Text = "CBA Hero 4v4 RAM v0.14.1 (local Data Mod)";
+            speed.Text = "CBA Hero 4v4 RA Speed v0.3.1";
             var modes = new FlowLayoutPanel {
                 AutoSize = true, Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown,
                 WrapContents = false, Margin = new Padding(0, 4, 0, 8)
@@ -63,7 +60,6 @@ namespace CbaSetup
             profiles.DropDownStyle = ComboBoxStyle.DropDownList;
             profiles.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             profiles.SelectedIndexChanged += delegate {
-                subscription.Visible = false;
                 ShowSelection();
             };
             picker.Controls.Add(profiles, 0, 0);
@@ -79,14 +75,6 @@ namespace CbaSetup
             output.ScrollBars = ScrollBars.Vertical;
             output.Dock = DockStyle.Fill;
             layout.Controls.Add(output, 0, 5);
-            subscription.Text = "Open the published RAM Data Mod on Age Mods";
-            subscription.AutoSize = true;
-            subscription.Visible = false;
-            subscription.LinkClicked += delegate {
-                try { Process.Start(new ProcessStartInfo(RamListing) { UseShellExecute = true }); }
-                catch (Win32Exception) { output.AppendText(Environment.NewLine + RamListing); }
-            };
-            layout.Controls.Add(subscription, 0, 6);
             var actions = new FlowLayoutPanel {
                 AutoSize = true, Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft
             };
@@ -98,7 +86,7 @@ namespace CbaSetup
             install.Click += delegate { StartInstall(); };
             actions.Controls.Add(close);
             actions.Controls.Add(install);
-            layout.Controls.Add(actions, 0, 7);
+            layout.Controls.Add(actions, 0, 6);
             AcceptButton = install;
             CancelButton = close;
 
@@ -195,7 +183,6 @@ namespace CbaSetup
             string profile = (string)profiles.SelectedItem;
             bool installRam = ram.Checked;
             bool installSpeed = speed.Checked;
-            subscription.Visible = false;
             output.Text = "Installing in " + profile + Environment.NewLine;
             SetInstalling(true);
 
@@ -218,11 +205,11 @@ namespace CbaSetup
                 output.AppendText(Environment.NewLine + "Installation complete. Start or restart AoE II: DE.");
                 if (installRam)
                 {
-                    output.AppendText(Environment.NewLine + "RAM multiplayer: subscribe using the link below. When hosting, select the published RAM v0.13.0 Data Mod and the CBA Hero 4v4 RAM v0.13.0 custom scenario.");
-                    subscription.Visible = true;
+                    output.AppendText(Environment.NewLine + "For a private skirmish, choose the RAM v0.14.1 local Data Mod and the CBA Hero 4v4 RAM v0.14.1 scenario. The public multiplayer mod is a different version.");
                 }
                 if (installSpeed)
-                    output.AppendText(Environment.NewLine + "RA Speed: choose the Definitive Set and the CBA Hero 4v4 RA Speed v0.2.0 custom scenario.");
+                    output.AppendText(Environment.NewLine + "For RA Speed, choose the Definitive Set and the CBA Hero 4v4 RA Speed v0.3.1 custom scenario.");
+                output.AppendText(Environment.NewLine + "Choose the default AI for computer players. Leave Full Tech Tree unchecked and start a fresh match.");
                 close.Focus();
             };
             worker.RunWorkerAsync();

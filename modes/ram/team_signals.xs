@@ -1,5 +1,6 @@
 // RAM_SIGNALS_BEGIN -- requests originate ONLY in synchronized MP selection triggers.
 int gRamSignalLast = -1;
+int gRamSignalSelection = -1;
 
 int ramSignalTeam(int color = 0) {
     if (color <= 4) return(1);
@@ -28,6 +29,20 @@ void ramRequestSignal(int color = 0, int event = 0) {
     xsArraySetInt(gRamSignalLast, color, now);
 }
 
+// The inverse DE multiplayer selection can be true for a held selection.
+// Sample every selected post, even during cooldown, so holding or selecting
+// a group can never turn a rejected command into a delayed broadcast.
+void ramSelectSignal(int color = 0, int event = 0) {
+    if (color < 1 || color > 8 || event < 1 || event > 24) return;
+    if (gRamSignalSelection < 0) return;
+    int index = color * 25 + event;
+    int now = xsGetGameTime();
+    int previous = xsArrayGetInt(gRamSignalSelection, index);
+    xsArraySetInt(gRamSignalSelection, index, now);
+    if (now - previous <= 2) return;
+    ramRequestSignal(color, event);
+}
+
 bool ramSignalCanDispatch(int color = 0) {
     if (xsTriggerVariable(${VOICE_BUSY}) != 0) return(false);
     int cursor = xsTriggerVariable(${CURSOR});
@@ -41,6 +56,7 @@ bool ramSignalCanDispatch(int color = 0) {
 }
 
 void ramSignalHousekeeping() {
+    if (gRamSignalSelection < 0) gRamSignalSelection = xsArrayCreateInt(225, -10, "ramSignalSelection");
     for (color = 1; <= 8) {
         int event = xsTriggerVariable(${QUEUE_BASE} + color - 1);
         if (event != 0 && ramSignalAllowed(color, event) == false) {

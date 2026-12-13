@@ -1,0 +1,83 @@
+# Shared by the RAM and Speed scenarios, the army measurements and the player guide.
+# Castle and Imperial thresholds are total kills, including centre awards.
+# Retain the original 59 pairs. Saxons and Danes follow the close infantry line,
+# while the Varangian ranged melee army uses the common 300 / 600 path.
+[ages]
+1 = [300, 500]  # British
+2 = [300, 450]  # French
+3 = [250, 350]  # Goths
+4 = [300, 450]  # Teutons
+5 = [300, 500]  # Japanese
+6 = [200, 500]  # Chinese
+7 = [300, 600]  # Byzantine
+8 = [300, 750]  # Persians
+9 = [300, 650]  # Saracens
+10 = [300, 750]  # Turks
+11 = [200, 500]  # Vikings
+12 = [300, 650]  # Mongols
+13 = [200, 450]  # Celts
+14 = [300, 750]  # Spanish
+15 = [250, 500]  # Aztecs
+16 = [250, 450]  # Mayan
+17 = [200, 400]  # Huns
+18 = [300, 600]  # Koreans
+19 = [300, 500]  # Italians
+20 = [300, 600]  # Hindustanis
+21 = [250, 350]  # Incas
+22 = [250, 600]  # Magyars
+23 = [300, 600]  # Slavs
+24 = [300, 600]  # Portuguese
+25 = [200, 500]  # Ethiopians
+26 = [300, 600]  # Malians
+27 = [250, 500]  # Berbers
+28 = [300, 700]  # Khmer
+29 = [200, 400]  # Malay
+30 = [300, 600]  # Burmese
+31 = [300, 500]  # Vietnamese
+32 = [250, 500]  # Bulgarians
+33 = [250, 500]  # Tatars
+34 = [300, 500]  # Cumans
+35 = [300, 600]  # Lithuanians
+36 = [300, 600]  # Burgundians
+37 = [200, 350]  # Sicilians
+38 = [300, 600]  # Poles
+39 = [300, 600]  # Bohemians
+40 = [300, 600]  # Dravidians
+41 = [300, 600]  # Bengalis
+42 = [300, 750]  # Gurjaras
+43 = [300, 600]  # Romans
+44 = [300, 600]  # Armenians
+45 = [250, 600]  # Georgians
+46 = [300, 600]  # Achaemenids
+47 = [250, 500]  # Athenians
+48 = [250, 600]  # Spartans
+49 = [300, 600]  # Shu
+50 = [300, 600]  # Wu
+51 = [300, 600]  # Wei
+52 = [300, 600]  # Jurchens
+53 = [250, 500]  # Khitans
+54 = [300, 600]  # Macedonians
+55 = [250, 500]  # Thracians
+56 = [300, 500]  # Puru
+57 = [250, 500]  # Muisca
+58 = [300, 500]  # Mapuche
+59 = [250, 500]  # Tupi
+60 = [250, 500]  # Saxons
+61 = [300, 600]  # Varangians
+62 = [250, 500]  # Danes
+
+[blacksmith]
+opening = [211, 199, 67, 81, 74]
+second = [82, 76, 68, 200, 212]
+second_civs = [11, 25, 29]
+second_seconds = 8
+
+# The last three formerly doubled as age-up conditions. Keep the upgrades
+# for their own civilizations, independent of kill progression.
+[extra]
+4 = [215]      # Squires
+6 = [47, 437]  # Chemistry and Thumb Ring
+18 = [47]      # Chemistry
+46 = [1115]    # Elite Immortal
+47 = [1125]    # Elite Strategos
+51 = [1036]    # Elite Tiger Cavalry

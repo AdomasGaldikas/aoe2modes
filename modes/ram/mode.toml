@@ -1,7 +1,7 @@
 [mode]
 id = "ram"
 name = "CBA Hero 4v4: RAM"
-version = "0.13.0"
+version = "0.14.1"
 description = "4v4 arena battles with center control, reinforcements, hero progression and custom voice announcements, including private team signals."
 authors = []
 tags = ["cba", "hero", "arena", "4v4"]
@@ -99,6 +99,10 @@ y2 = 79
 [army_staging]
 enabled = true
 
+[army_report]
+enabled = true
+reminder_seconds = 6
+
 # A broad plateau with ordinary engine-generated slopes on all eight approaches.
 [center_hill]
 enabled = true
@@ -173,8 +177,8 @@ reason = "Send Huskarls through an archer flank while a teammate handles the opp
 civilization = 4
 army_cap = 68
 spawn_seconds = 9
-hit_points_bonus = 8
-reason = "Retain the nine-second Teutonic Knight wave. It leads the frontal muster screen while its low mobility leaves room for an opposing ranged flank."
+hit_points_bonus = 4
+reason = "Keep nine-second waves and screen an ally with Teutonic Knights. Four bonus HP soften the first volley without extending their strong frontal fight as much."
 
 [[civilization_balance.adjustments]]
 civilization = 5
@@ -336,7 +340,8 @@ civilization = 29
 army_cap = 76
 spawn_seconds = 6
 hit_points_bonus = 8
-reason = "Spread Karambits into gaps or surround an isolated target. Feeding them singly accelerates enemy hero progression."
+melee_armour_bonus = 1
+reason = "Use the extra melee armour to reach a flank with a group of Karambits. Hold a reserve to avoid handing over easy hero kills."
 
 [[civilization_balance.adjustments]]
 civilization = 30
@@ -556,10 +561,12 @@ unit_id = 2750
 
 # All commanders use native bows, crossbows or firearms with the same starting
 # combat envelope. The original eight-second HP/attack growth is unchanged.
+# Half a second was the median release delay across the 62 original actors.
 [civilization_leaders.profiles.ranged]
 hit_points = 300
 attack = 25
 reload_seconds = 2.0
+release_seconds = 0.5
 melee_armour = 2
 pierce_armour = 2
 range = 5.0
@@ -570,6 +577,7 @@ accuracy_percent = 100
 hit_points = 300
 attack = 25
 reload_seconds = 2.0
+release_seconds = 0.5
 melee_armour = 2
 pierce_armour = 2
 range = 5.0

@@ -1,17 +1,68 @@
-# CBA Hero 4v4 RA Speed v0.2.0 playtest
+# CBA Hero 4v4 RA Speed v0.3.1 private beta
 
-Subscribe to the [unlisted RA Speed release on Age Mods](https://www.ageofempires.com/mods/details/605143/).
+Use the **Definitive Set** and v0.3.1 scenario with Full Tech Tree unchecked.
+Choose the default AI for [computer players](../../docs/cba-computer-players.md).
+They gather several waves, push towards enemy Castles, defend teammates
+and build only at home. Rush shortens their wait before the next counterattack.
 
-Choose the Speed v0.2.0 custom scenario with the Definitive Set. Castle armies
-begin on HOLD and the hero slider begins on its usual active setting. The Sheep
-adjusts where later waves gather. Your opening message shows the wave interval
-and military threshold for your civilization.
+Select the white King labelled **P# Kills** near your base for a private
+update. The first line shows HOLD or your route, surviving Castles, wave
+interval, military count and the next wave or reason for a delay. The
+second shows your kills, hero production and progress to the next age and hero.
+Deselect for three seconds before checking again. Your Backup King remains separate.
+
+If a wave is at least six game seconds overdue because the army or lobby
+is full, a private reminder appears once per match. Your commander, other
+heroes and support can reduce the room left for Castle soldiers. Move the
+Penguin onto snow to pause new heroes while gathering troops. Put it back
+on the road to resume. See the [group planning examples](../../docs/cba-armies.md#planning-a-mixed-army).
+
+When your kills unlock a hero tier, a private message shows its kill range,
+hero, spawn interval, bonuses and next unlock. If one fight skips several
+tiers you see only the highest one reached. If hero production is off, you
+also get a reminder to move your Penguin.
+The in-game **Hero Milestones** guide lists the [starting commander and all
+eleven unlocks](../../docs/cba-specialists.md).
+Bonuses apply to new heroes. Move your Penguin onto the road and leave room
+under the population limit to receive them.
+
+Double-click a male or female villager to select your villagers together on
+screen. Idle villagers, builders, repairers and other working villagers share
+one group. Military units and heroes still select by exact unit type.
+
+The [offline guide](../../releases/player-guide/README.md) includes the
+matching printable tier sheet. Share the same build with your team and
+start a fresh match. The public [Age Mods listing](https://www.ageofempires.com/mods/details/605143/)
+is separate from this private beta.
+
+Castle armies begin on HOLD. The Penguin starts on road position 3. To gather
+heroes with the troops by your Castles, move the Penguin to the first road
+position and leave the Sheep on HOLD. The [slider guide](../../docs/cba-armies.md#gathering-heroes-with-castle-troops)
+shows where each setting sends new arrivals. Your opening message shows
+the wave interval and military threshold for your civilization.
 
 After 15 game minutes, losing a teammate can give the remaining players five
 game minutes of 2× movement and 1.8× attack rate to rebuild and counterattack.
-Active Rush countdowns appear in
-Objectives. The map uses its own [62-civilization Castle balance](../../docs/cba-armies.md)
+Active Rush countdowns appear in Objectives. The map uses its own
+[62-civilization Castle balance](../../docs/cba-armies.md)
 and a revised [hero and support roster](../../docs/cba-specialists.md).
+
+In v0.2.4, dismounted Konniks keep the Rush bonus on their own infantry stats.
+The change covers both ordinary and Elite forms. Queued support keeps its
+regular movement and attack timing. The [offline field guide](../../releases/player-guide/README.md)
+lets you compare gathering times with up to three allies. Set a game clock,
+route lengths and remaining Rush seconds to [arrive together](../../docs/cba-approaches.md).
+Choose an enemy to compare volleys when standing still and moving back.
+
+The [infantry comparison](../../docs/cba-frontline-trial.md) explains the
+Malay armour and Teuton HP changes. Castle timers, hero tiers and Rush stay the same.
+The [team comparison](../../docs/cba-team-comparison.md) covers all 62 armies.
+
+The new Rush code saves attack delays and restores them after the boost.
+It also checks heroes already on the field and new arrivals that have a
+personal bonus. A refresh extends the timer without stacking bonuses.
+See the [private runs](../../docs/cba-live-checks.md) for the checks on
+boosted stats. Save and reload across the boundary still needs a check.
 
 ## RA Speed v0.1.5 playtest
 
@@ -31,10 +82,8 @@ capacity and lobby-cap enforcement; this is a code correction, not engine proof.
 Builder rewards now retain undelivered pairs after creation failure, retry only
 the missing builder, and announce completion only after both births succeed.
 
-Double-click/type selection is set to match the exact object type in both modes;
-shared names and selection groups cannot broaden it. Military/civilian roles remain
-intact: drag-box selection uses the engine's army priority with civilians selected
-separately. Fresh DE verification remains pending.
+In v0.1.5 and v0.2.0 exact-type selection also split villagers by sex and job.
+Speed v0.2.1 restores shared villager selection.
 
 The shared v0.1.4 source also removes the in-game population chooser island,
 King, signs and script-selected limit. Population is chosen in the lobby for
@@ -45,8 +94,9 @@ An independent Speed candidate built from the maintained normal RA
 map and rules. It does not import Zalabatta's scenario or trigger graph. Normal RA
 remains `evolution_alpha`; this mode is `ra_speed` with a separate filename/version.
 
-After 15 minutes, losing a teammate who actually started the match gives the
-survivors on that team 2x movement and 3x attack rate for five minutes. Another
+In v0.1.5, after 15 minutes, losing a teammate who actually started the match gave the
+survivors on that team 2x movement and 3x attack rate for five minutes. Speed v0.2.0
+and later use 1.8x attack rate. Another
 teammate loss refreshes the deadline, without stacking the bonuses. Early departures
 are consumed during warm-up; they do not produce a delayed boost. Closed slots never
 count as losses. Both teams have independent deadlines and compact HUD countdowns.

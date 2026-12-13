@@ -1,0 +1,24 @@
+# The new beta uses the measured adjustments. Retain the earlier controls for paired tests.
+[ra_speed]
+control = "0.3.0"
+version = "0.3.1"
+
+[ram]
+control = "0.14.0"
+version = "0.14.1"
+
+[[adjustments]]
+civilization = 4
+unit = 554
+control_hp = 8
+hit_points_bonus = 4
+melee_armour_bonus = 0
+control_reason = "Retain the nine-second Teutonic Knight wave. It leads the frontal muster screen while its low mobility leaves room for an opposing ranged flank."
+
+[[adjustments]]
+civilization = 29
+unit = 1125
+control_hp = 8
+hit_points_bonus = 8
+melee_armour_bonus = 1
+control_reason = "Spread Karambits into gaps or surround an isolated target. Feeding them singly accelerates enemy hero progression."

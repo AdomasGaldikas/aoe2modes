@@ -1,0 +1,249 @@
+Mode,Civilization,Castle unit,ID,Limit,Wave seconds,Support,Paused,5s,4s,3s,4s + 6s
+Speed,Britons,Elite Longbowman,530,72,9,0,44,44,44,40,36
+Speed,Britons,Elite Longbowman,530,72,9,6,44,44,41,36,32
+Speed,Franks,Elite Throwing Axeman,531,72,9,0,44,44,44,40,36
+Speed,Franks,Elite Throwing Axeman,531,72,9,6,44,44,41,36,32
+Speed,Goths,Elite Huskarl,761,84,9,0,44,44,44,44,43
+Speed,Goths,Elite Huskarl,761,84,9,6,44,44,44,44,40
+Speed,Teutons,Elite Teutonic Knight,554,68,9,0,44,44,43,37 to 38,34
+Speed,Teutons,Elite Teutonic Knight,554,68,9,6,44,42,39,34 to 35,31 to 32
+Speed,Japanese,Elite Samurai,560,72,9,0,44,44,44,40,36
+Speed,Japanese,Elite Samurai,560,72,9,6,44,44,41,36,32
+Speed,Chinese,Elite Chu Ko Nu,559,60,9,0,44,40,37,32 to 33,29 to 31
+Speed,Chinese,Elite Chu Ko Nu,559,60,9,6,44,36,33,29 to 30,28
+Speed,Byzantines,Elite Cataphract,553,52,11,0,36,32,29 to 30,26,24
+Speed,Byzantines,Elite Cataphract,553,52,11,6,36,28,26,23 to 24,20
+Speed,Persians,War Elephant,239,36,14,0,28,20,18,16,12 to 13
+Speed,Persians,War Elephant,239,36,14,6,28,16,15 to 16,12,12
+Speed,Saracens,Elite Mameluke,556,52,14,0,28,28,27,23 to 24,20
+Speed,Saracens,Elite Mameluke,556,52,14,6,28,26,24,20,17
+Speed,Turks,Janissary,46,56,10,0,40,36,33,29,27
+Speed,Turks,Janissary,46,56,10,6,40,32,29 to 30,26,24
+Speed,Vikings,Elite Berserk,694,80,8,0,48,48,48,47 to 48,43 to 44
+Speed,Vikings,Elite Berserk,694,80,8,6,48,48,48,44,40
+Speed,Mongols,Elite Mangudai,561,56,9,0,44,37 to 38,35,31 to 32,28
+Speed,Mongols,Elite Mangudai,561,56,9,6,44,33,31 to 32,28,24
+Speed,Celts,Elite Woad Raider,534,76,8,0,48,48,48,44,40
+Speed,Celts,Elite Woad Raider,534,76,8,6,48,48,45 to 46,40,36 to 37
+Speed,Spanish,Conquistador,771,48,12,0,32,28,26 to 27,23 to 24,20
+Speed,Spanish,Conquistador,771,48,12,6,32,25,23 to 24,20,16 to 18
+Speed,Aztecs,Elite Jaguar Warrior,726,80,9,0,44,44,44,44,40
+Speed,Aztecs,Elite Jaguar Warrior,726,80,9,6,44,44,44,40 to 41,36 to 37
+Speed,Maya,Elite Plumed Archer,765,72,9,0,44,44,44,40,36
+Speed,Maya,Elite Plumed Archer,765,72,9,6,44,44,41,36,32
+Speed,Huns,Elite Tarkan,757,68,11,0,36,36,36,34 to 35,31 to 32
+Speed,Huns,Elite Tarkan,757,68,11,6,36,36,36,32,28
+Speed,Koreans,Elite War Wagon,829,52,13,0,28,28,28,24,20
+Speed,Koreans,Elite War Wagon,829,52,13,6,28,27,24,20,19
+Speed,Italians,Elite Genoese Crossbowman,868,76,8,0,48,48,48,44,40
+Speed,Italians,Elite Genoese Crossbowman,868,76,8,6,48,48,45 to 46,40,36 to 37
+Speed,Hindustanis,Elite Ghulam,1749,68,11,0,36,36,36,34 to 35,31 to 32
+Speed,Hindustanis,Elite Ghulam,1749,68,11,6,36,36,36,32,28
+Speed,Inca,Elite Kamayuk,881,80,8,0,48,48,48,47 to 48,43 to 44
+Speed,Inca,Elite Kamayuk,881,80,8,6,48,48,48,44,40
+Speed,Magyars,Elite Magyar Huszar,871,76,11,0,36,36,36,36,35
+Speed,Magyars,Elite Magyar Huszar,871,76,11,6,36,36,36,36,32
+Speed,Slavs,Elite Boyar,878,52,11,0,36,32,29 to 30,26,24
+Speed,Slavs,Elite Boyar,878,52,11,6,36,28,26,23 to 24,20
+Speed,Portuguese,Organ Gun,1001,32,13,0,28,18 to 19,16,14,12
+Speed,Portuguese,Organ Gun,1001,32,13,6,25,15,12 to 13,12,10
+Speed,Ethiopians,Elite Shotel Warrior,1018,80,8,0,48,48,48,47 to 48,43 to 44
+Speed,Ethiopians,Elite Shotel Warrior,1018,80,8,6,48,48,48,44,40
+Speed,Malians,Elite Gbeto,1015,64,10,0,40,40,38 to 39,33 to 34,30 to 31
+Speed,Malians,Elite Gbeto,1015,64,10,6,40,37 to 38,35,31,28
+Speed,Berbers,Elite Camel Archer,1009,60,10,0,40,39 to 40,36,32,28
+Speed,Berbers,Elite Camel Archer,1009,60,10,6,40,35 to 36,32,28,25
+Speed,Khmer,Elite Ballista Elephant,1122,24,15,0,23,12,12,8 to 9,8
+Speed,Khmer,Elite Ballista Elephant,1122,24,15,6,17,8 to 9,8,7 to 8,5 to 6
+Speed,Malay,Elite Karambit Warrior,1125,76,6,0,64,57 to 64,54 to 64,49 to 64,45 to 64
+Speed,Malay,Elite Karambit Warrior,1125,76,6,6,64,53 to 64,50 to 64,45 to 64,42 to 62
+Speed,Burmese,Elite Arambai,1128,52,11,0,36,32,29 to 30,26,24
+Speed,Burmese,Elite Arambai,1128,52,11,6,36,28,26,23 to 24,20
+Speed,Vietnamese,Elite Rattan Archer,1131,80,10,0,40,40,40,40,38 to 39
+Speed,Vietnamese,Elite Rattan Archer,1131,80,10,6,40,40,40,40,36
+Speed,Bulgarians,Elite Konnik,1227,44,12,0,32,27,24,20,18 to 20
+Speed,Bulgarians,Elite Konnik,1227,44,12,6,32,23,20,17 to 18,16
+Speed,Tatars,Elite Keshik,1230,64,11,0,36,36,36,32,28
+Speed,Tatars,Elite Keshik,1230,64,11,6,36,36,33,28,26
+Speed,Cumans,Elite Kipchak,1233,64,12,0,32,32,32,31 to 32,28
+Speed,Cumans,Elite Kipchak,1233,64,12,6,32,32,32,28,24
+Speed,Lithuanians,Elite Leitis,1236,75,9,0,44,44,44,41 to 42,37 to 38
+Speed,Lithuanians,Elite Leitis,1236,75,9,6,44,44,44,38 to 39,35
+Speed,Burgundians,Elite Coustillier,1657,52,9,0,44,35,32,28,26
+Speed,Burgundians,Elite Coustillier,1657,52,9,6,44,31,28,24 to 25,23 to 24
+Speed,Sicilians,Elite Serjeant,1659,84,9,0,44,44,44,44,43
+Speed,Sicilians,Elite Serjeant,1659,84,9,6,44,44,44,44,40
+Speed,Poles,Elite Obuch,1703,56,9,0,44,37 to 38,35,31 to 32,28
+Speed,Poles,Elite Obuch,1703,56,9,6,44,33,31 to 32,28,24
+Speed,Bohemians,Elite Hussite Wagon,1706,32,16,0,24,16,15 to 16,12,11 to 12
+Speed,Bohemians,Elite Hussite Wagon,1706,32,16,6,24,13,12,9 to 10,8
+Speed,Dravidians,Elite Urumi Swordsman,1737,56,9,0,44,37 to 38,35,31 to 32,28
+Speed,Dravidians,Elite Urumi Swordsman,1737,56,9,6,44,33,31 to 32,28,24
+Speed,Bengalis,Elite Ratha (Ranged),1761,44,9,0,43,29,28,24,21 to 22
+Speed,Bengalis,Elite Ratha (Ranged),1761,44,9,6,37,25,24,20,19
+Speed,Gurjaras,Elite Chakram Thrower,1743,32,13,0,28,18 to 19,16,14,12
+Speed,Gurjaras,Elite Chakram Thrower,1743,32,13,6,25,15,12 to 13,12,10
+Speed,Romans,Elite Centurion,1792,56,10,0,40,36,33,29,27
+Speed,Romans,Elite Centurion,1792,56,10,6,40,32,29 to 30,26,24
+Speed,Armenians,Elite Composite Bowman,1802,68,8,0,48,48,44,40,36
+Speed,Armenians,Elite Composite Bowman,1802,68,8,6,48,44,40,36,32 to 33
+Speed,Georgians,Elite Monaspa,1805,72,9,0,44,44,44,40,36
+Speed,Georgians,Elite Monaspa,1805,72,9,6,44,44,41,36,32
+Speed,Achaemenids,Elite Immortal (Ranged),2175,72,10,0,40,40,40,38,34 to 35
+Speed,Achaemenids,Elite Immortal (Ranged),2175,72,10,6,40,40,40,35 to 36,32
+Speed,Athenians,Elite Strategos,2105,76,10,0,40,40,40,40,36
+Speed,Athenians,Elite Strategos,2105,76,10,6,40,40,40,36,32 to 33
+Speed,Spartans,Elite Hippeus,2108,68,9,0,44,44,43,37 to 38,34
+Speed,Spartans,Elite Hippeus,2108,68,9,6,44,42,39,34 to 35,31 to 32
+Speed,Shu,Elite White Feather Guard,1961,64,9,0,44,44,40,36,32
+Speed,Shu,Elite White Feather Guard,1961,64,9,6,44,39 to 40,36,32,28 to 29
+Speed,Wu,Elite Fire Archer,1970,52,11,0,36,32,29 to 30,26,24
+Speed,Wu,Elite Fire Archer,1970,52,11,6,36,28,26,23 to 24,20
+Speed,Wei,Elite Tiger Cavalry,1951,56,11,0,36,36,32,28,24
+Speed,Wei,Elite Tiger Cavalry,1951,56,11,6,36,32,28,24,22 to 23
+Speed,Jurchens,Elite Iron Pagoda,1910,72,11,0,36,36,36,36,32
+Speed,Jurchens,Elite Iron Pagoda,1910,72,11,6,36,36,36,32 to 33,29 to 30
+Speed,Khitans,Elite Liao Dao,1922,76,10,0,40,40,40,40,36
+Speed,Khitans,Elite Liao Dao,1922,76,10,6,40,40,40,36,32 to 33
+Speed,Macedonians,Elite Companion Cavalry,2383,64,11,0,36,36,36,32,28
+Speed,Macedonians,Elite Companion Cavalry,2383,64,11,6,36,36,33,28,26
+Speed,Thracians,Elite Rhomphaia Warrior,2387,84,9,0,44,44,44,44,43
+Speed,Thracians,Elite Rhomphaia Warrior,2387,84,9,6,44,44,44,44,40
+Speed,Puru,Elite Pattiyodha Longbowman,2389,72,10,0,40,40,40,38,34 to 35
+Speed,Puru,Elite Pattiyodha Longbowman,2389,72,10,6,40,40,40,35 to 36,32
+Speed,Muisca,Elite Temple Guard,2587,72,9,0,44,44,44,40,36
+Speed,Muisca,Elite Temple Guard,2587,72,9,6,44,44,41,36,32
+Speed,Mapuche,Elite Bolas Rider,2571,64,10,0,40,40,38 to 39,33 to 34,30 to 31
+Speed,Mapuche,Elite Bolas Rider,2571,64,10,6,40,37 to 38,35,31,28
+Speed,Tupi,Elite Ibirapema Warrior,2584,72,9,0,44,44,44,40,36
+Speed,Tupi,Elite Ibirapema Warrior,2584,72,9,6,44,44,41,36,32
+Speed,Saxons,Elite Hearth Troop,2706,76,9,0,44,44,44,42 to 43,38 to 39
+Speed,Saxons,Elite Hearth Troop,2706,76,9,6,44,44,44,39 to 40,36
+Speed,Varangians,Elite Jarl,2709,64,10,0,40,40,38 to 39,33 to 34,30 to 31
+Speed,Varangians,Elite Jarl,2709,64,10,6,40,37 to 38,35,31,28
+Speed,Danes,Elite Jomsviking,2712,76,9,0,44,44,44,42 to 43,38 to 39
+Speed,Danes,Elite Jomsviking,2712,76,9,6,44,44,44,39 to 40,36
+RAM,Britons,Elite Longbowman,530,76,9,0,44,44,44,42 to 43,38 to 39
+RAM,Britons,Elite Longbowman,530,76,9,6,44,44,44,39 to 40,36
+RAM,Franks,Elite Throwing Axeman,531,72,9,0,44,44,44,40,36
+RAM,Franks,Elite Throwing Axeman,531,72,9,6,44,44,41,36,32
+RAM,Goths,Elite Huskarl,761,84,9,0,44,44,44,44,43
+RAM,Goths,Elite Huskarl,761,84,9,6,44,44,44,44,40
+RAM,Teutons,Elite Teutonic Knight,554,68,9,0,44,44,43,37 to 38,34
+RAM,Teutons,Elite Teutonic Knight,554,68,9,6,44,42,39,34 to 35,31 to 32
+RAM,Japanese,Elite Samurai,560,72,9,0,44,44,44,40,36
+RAM,Japanese,Elite Samurai,560,72,9,6,44,44,41,36,32
+RAM,Chinese,Elite Chu Ko Nu,559,64,9,0,44,44,40,36,32
+RAM,Chinese,Elite Chu Ko Nu,559,64,9,6,44,39 to 40,36,32,28 to 29
+RAM,Byzantines,Elite Cataphract,553,52,11,0,36,32,29 to 30,26,24
+RAM,Byzantines,Elite Cataphract,553,52,11,6,36,28,26,23 to 24,20
+RAM,Persians,War Elephant,239,36,14,0,28,20,18,16,12 to 13
+RAM,Persians,War Elephant,239,36,14,6,28,16,15 to 16,12,12
+RAM,Saracens,Elite Mameluke,556,56,14,0,28,28,28,24,20 to 22
+RAM,Saracens,Elite Mameluke,556,56,14,6,28,28,25,21 to 22,20
+RAM,Turks,Janissary,46,56,10,0,40,36,33,29,27
+RAM,Turks,Janissary,46,56,10,6,40,32,29 to 30,26,24
+RAM,Vikings,Elite Berserk,694,80,8,0,48,48,48,47 to 48,43 to 44
+RAM,Vikings,Elite Berserk,694,80,8,6,48,48,48,44,40
+RAM,Mongols,Elite Mangudai,561,60,9,0,44,40,37,32 to 33,29 to 31
+RAM,Mongols,Elite Mangudai,561,60,9,6,44,36,33,29 to 30,28
+RAM,Celts,Elite Woad Raider,534,76,8,0,48,48,48,44,40
+RAM,Celts,Elite Woad Raider,534,76,8,6,48,48,45 to 46,40,36 to 37
+RAM,Spanish,Conquistador,771,52,12,0,32,32,28,24,21 to 23
+RAM,Spanish,Conquistador,771,52,12,6,32,28,24 to 25,21 to 22,20
+RAM,Aztecs,Elite Jaguar Warrior,726,80,9,0,44,44,44,44,40
+RAM,Aztecs,Elite Jaguar Warrior,726,80,9,6,44,44,44,40 to 41,36 to 37
+RAM,Maya,Elite Plumed Archer,765,72,9,0,44,44,44,40,36
+RAM,Maya,Elite Plumed Archer,765,72,9,6,44,44,41,36,32
+RAM,Huns,Elite Tarkan,757,72,11,0,36,36,36,36,32
+RAM,Huns,Elite Tarkan,757,72,11,6,36,36,36,32 to 33,29 to 30
+RAM,Koreans,Elite War Wagon,829,52,13,0,28,28,28,24,20
+RAM,Koreans,Elite War Wagon,829,52,13,6,28,27,24,20,19
+RAM,Italians,Elite Genoese Crossbowman,868,76,9,0,44,44,44,42 to 43,38 to 39
+RAM,Italians,Elite Genoese Crossbowman,868,76,9,6,44,44,44,39 to 40,36
+RAM,Hindustanis,Elite Ghulam,1749,68,11,0,36,36,36,34 to 35,31 to 32
+RAM,Hindustanis,Elite Ghulam,1749,68,11,6,36,36,36,32,28
+RAM,Inca,Elite Kamayuk,881,80,9,0,44,44,44,44,40
+RAM,Inca,Elite Kamayuk,881,80,9,6,44,44,44,40 to 41,36 to 37
+RAM,Magyars,Elite Magyar Huszar,871,76,11,0,36,36,36,36,35
+RAM,Magyars,Elite Magyar Huszar,871,76,11,6,36,36,36,36,32
+RAM,Slavs,Elite Boyar,878,52,11,0,36,32,29 to 30,26,24
+RAM,Slavs,Elite Boyar,878,52,11,6,36,28,26,23 to 24,20
+RAM,Portuguese,Organ Gun,1001,36,13,0,28,20,19,16,14 to 15
+RAM,Portuguese,Organ Gun,1001,36,13,6,28,16 to 17,16,12,12
+RAM,Ethiopians,Elite Shotel Warrior,1018,80,8,0,48,48,48,47 to 48,43 to 44
+RAM,Ethiopians,Elite Shotel Warrior,1018,80,8,6,48,48,48,44,40
+RAM,Malians,Elite Gbeto,1015,68,10,0,40,40,40,36,32
+RAM,Malians,Elite Gbeto,1015,68,10,6,40,40,36 to 37,32,28 to 29
+RAM,Berbers,Elite Camel Archer,1009,64,10,0,40,40,38 to 39,33 to 34,30 to 31
+RAM,Berbers,Elite Camel Archer,1009,64,10,6,40,37 to 38,35,31,28
+RAM,Khmer,Elite Ballista Elephant,1122,26,15,0,24,13 to 14,12,10 to 11,8
+RAM,Khmer,Elite Ballista Elephant,1122,26,15,6,19,10 to 11,8,8,7 to 8
+RAM,Malay,Elite Karambit Warrior,1125,76,6,0,64,57 to 64,54 to 64,49 to 64,45 to 64
+RAM,Malay,Elite Karambit Warrior,1125,76,6,6,64,53 to 64,50 to 64,45 to 64,42 to 62
+RAM,Burmese,Elite Arambai,1128,56,11,0,36,36,32,28,24
+RAM,Burmese,Elite Arambai,1128,56,11,6,36,32,28,24,22 to 23
+RAM,Vietnamese,Elite Rattan Archer,1131,80,10,0,40,40,40,40,38 to 39
+RAM,Vietnamese,Elite Rattan Archer,1131,80,10,6,40,40,40,40,36
+RAM,Bulgarians,Elite Konnik,1227,44,12,0,32,27,24,20,18 to 20
+RAM,Bulgarians,Elite Konnik,1227,44,12,6,32,23,20,17 to 18,16
+RAM,Tatars,Elite Keshik,1230,64,11,0,36,36,36,32,28
+RAM,Tatars,Elite Keshik,1230,64,11,6,36,36,33,28,26
+RAM,Cumans,Elite Kipchak,1233,64,12,0,32,32,32,31 to 32,28
+RAM,Cumans,Elite Kipchak,1233,64,12,6,32,32,32,28,24
+RAM,Lithuanians,Elite Leitis,1236,75,9,0,44,44,44,41 to 42,37 to 38
+RAM,Lithuanians,Elite Leitis,1236,75,9,6,44,44,44,38 to 39,35
+RAM,Burgundians,Elite Coustillier,1657,56,9,0,44,37 to 38,35,31 to 32,28
+RAM,Burgundians,Elite Coustillier,1657,56,9,6,44,33,31 to 32,28,24
+RAM,Sicilians,Elite Serjeant,1659,84,9,0,44,44,44,44,43
+RAM,Sicilians,Elite Serjeant,1659,84,9,6,44,44,44,44,40
+RAM,Poles,Elite Obuch,1703,56,9,0,44,37 to 38,35,31 to 32,28
+RAM,Poles,Elite Obuch,1703,56,9,6,44,33,31 to 32,28,24
+RAM,Bohemians,Elite Hussite Wagon,1706,32,16,0,24,16,15 to 16,12,11 to 12
+RAM,Bohemians,Elite Hussite Wagon,1706,32,16,6,24,13,12,9 to 10,8
+RAM,Dravidians,Elite Urumi Swordsman,1737,56,9,0,44,37 to 38,35,31 to 32,28
+RAM,Dravidians,Elite Urumi Swordsman,1737,56,9,6,44,33,31 to 32,28,24
+RAM,Bengalis,Elite Ratha (Ranged),1761,44,9,0,43,29,28,24,21 to 22
+RAM,Bengalis,Elite Ratha (Ranged),1761,44,9,6,37,25,24,20,19
+RAM,Gurjaras,Elite Chakram Thrower,1743,36,13,0,28,20,19,16,14 to 15
+RAM,Gurjaras,Elite Chakram Thrower,1743,36,13,6,28,16 to 17,16,12,12
+RAM,Romans,Elite Centurion,1792,56,10,0,40,36,33,29,27
+RAM,Romans,Elite Centurion,1792,56,10,6,40,32,29 to 30,26,24
+RAM,Armenians,Elite Composite Bowman,1802,72,8,0,48,48,47 to 48,42,38 to 39
+RAM,Armenians,Elite Composite Bowman,1802,72,8,6,48,46,43 to 44,39,35 to 36
+RAM,Georgians,Elite Monaspa,1805,72,9,0,44,44,44,40,36
+RAM,Georgians,Elite Monaspa,1805,72,9,6,44,44,41,36,32
+RAM,Achaemenids,Elite Immortal (Ranged),2175,72,10,0,40,40,40,38,34 to 35
+RAM,Achaemenids,Elite Immortal (Ranged),2175,72,10,6,40,40,40,35 to 36,32
+RAM,Athenians,Elite Strategos,2105,76,10,0,40,40,40,40,36
+RAM,Athenians,Elite Strategos,2105,76,10,6,40,40,40,36,32 to 33
+RAM,Spartans,Elite Hippeus,2108,72,9,0,44,44,44,40,36
+RAM,Spartans,Elite Hippeus,2108,72,9,6,44,44,41,36,32
+RAM,Shu,Elite White Feather Guard,1961,64,9,0,44,44,40,36,32
+RAM,Shu,Elite White Feather Guard,1961,64,9,6,44,39 to 40,36,32,28 to 29
+RAM,Wu,Elite Fire Archer,1970,56,11,0,36,36,32,28,24
+RAM,Wu,Elite Fire Archer,1970,56,11,6,36,32,28,24,22 to 23
+RAM,Wei,Elite Tiger Cavalry,1951,56,11,0,36,36,32,28,24
+RAM,Wei,Elite Tiger Cavalry,1951,56,11,6,36,32,28,24,22 to 23
+RAM,Jurchens,Elite Iron Pagoda,1910,72,11,0,36,36,36,36,32
+RAM,Jurchens,Elite Iron Pagoda,1910,72,11,6,36,36,36,32 to 33,29 to 30
+RAM,Khitans,Elite Liao Dao,1922,76,10,0,40,40,40,40,36
+RAM,Khitans,Elite Liao Dao,1922,76,10,6,40,40,40,36,32 to 33
+RAM,Macedonians,Elite Companion Cavalry,2383,64,11,0,36,36,36,32,28
+RAM,Macedonians,Elite Companion Cavalry,2383,64,11,6,36,36,33,28,26
+RAM,Thracians,Elite Rhomphaia Warrior,2387,84,9,0,44,44,44,44,43
+RAM,Thracians,Elite Rhomphaia Warrior,2387,84,9,6,44,44,44,44,40
+RAM,Puru,Elite Pattiyodha Longbowman,2389,72,10,0,40,40,40,38,34 to 35
+RAM,Puru,Elite Pattiyodha Longbowman,2389,72,10,6,40,40,40,35 to 36,32
+RAM,Muisca,Elite Temple Guard,2587,72,9,0,44,44,44,40,36
+RAM,Muisca,Elite Temple Guard,2587,72,9,6,44,44,41,36,32
+RAM,Mapuche,Elite Bolas Rider,2571,68,10,0,40,40,40,36,32
+RAM,Mapuche,Elite Bolas Rider,2571,68,10,6,40,40,36 to 37,32,28 to 29
+RAM,Tupi,Elite Ibirapema Warrior,2584,72,9,0,44,44,44,40,36
+RAM,Tupi,Elite Ibirapema Warrior,2584,72,9,6,44,44,41,36,32
+RAM,Saxons,Elite Hearth Troop,2706,76,9,0,44,44,44,42 to 43,38 to 39
+RAM,Saxons,Elite Hearth Troop,2706,76,9,6,44,44,44,39 to 40,36
+RAM,Varangians,Elite Jarl,2709,64,10,0,40,40,38 to 39,33 to 34,30 to 31
+RAM,Varangians,Elite Jarl,2709,64,10,6,40,37 to 38,35,31,28
+RAM,Danes,Elite Jomsviking,2712,76,9,0,44,44,44,42 to 43,38 to 39
+RAM,Danes,Elite Jomsviking,2712,76,9,6,44,44,44,39 to 40,36

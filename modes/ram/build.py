@@ -49,6 +49,10 @@ from AoE2ScenarioParser.datasets.units import UnitInfo
 from AoE2ScenarioParser.objects.managers.unit_manager import create_id_generator
 
 from aoe2modes.context import BuildContext
+from aoe2modes.lib.cba_ai import configure_ai
+from aoe2modes.lib.cba_army_report import army_briefing, configure_army_report
+from aoe2modes.lib.cba_hero_notices import configure_hero_notices
+from aoe2modes.lib.cba_progression import configure_progression
 from aoe2modes.lib.cba_specialists import configure_specialists
 from aoe2modes.lib.civilization_balance import balanced_spawn_rules, render_civilization_balance
 from aoe2modes.lib.decompile import (
@@ -2095,10 +2099,7 @@ def _render_color_spawn_xs(ctx: BuildContext, population_xs: str = "") -> str:
     wave_admission = admission if cap_castle_births else (
         "(xsPlayerAttribute(worldPlayer, cAttributeMilitaryPopulation) - 1) < populationCap"
     )
-    briefing = (
-        (ctx.repo.root / "xs/lib/cba-army-briefing.xs").read_text(encoding="utf-8").rstrip() + "\n"
-        if settings["army_staging"]["enabled"] else ""
-    )
+    briefing = army_briefing(ctx.repo, settings["army_staging"]["enabled"])
 
     coordinate_branches = []
     for index, (scenario_player, points) in enumerate(
@@ -2272,13 +2273,7 @@ void cbaAnnounceLocalBuilderGoal() {{
         return;
     }}
     int threshold = xsArrayGetInt(gCbaBuilderThresholdByCiv, civilization);
-{briefing}    string civilizationName = xsArrayGetString(gCbaNameByCiv, civilization);
-    if (threshold > 0) {{
-        xsChatData(
-            "[CBA] " + civilizationName + ": first builder pair after " + threshold +
-            " building razings; each later razing earns another pair."
-        );
-    }}
+{briefing}
 }}
 
 void cbaRefreshCombatValues(int worldPlayer = 0) {{
@@ -5588,7 +5583,8 @@ def _configure_sparse_vote_kick(
 
 def build(ctx: BuildContext) -> None:
     with (ctx.mode_dir / "mode.toml").open("rb") as handle:
-        hold_at_start = tomllib.load(handle)["army_staging"]["enabled"]
+        settings = tomllib.load(handle)
+        hold_at_start = settings["army_staging"]["enabled"]
     # The pinned checker predates the engine rename; keep validation enabled.
     ctx.xm.xs_check.additional_args.extend([
         "--extra-prelude-path", str(ctx.mode_dir / "xs-check-185872.xs"),
@@ -5692,7 +5688,9 @@ def build(ctx: BuildContext) -> None:
         eliminated_base=COLOR_ELIMINATED_VARIABLE_BASE,
     )
     _stop_eliminated_color_production(ctx)
-    population_xs = configure_population_setup(ctx)
+    population_xs = configure_population_setup(ctx, enforce_limit=(
+        hold_at_start or settings["army_report"]["enabled"] or settings["civilization_balance"]["enabled"]
+    ))
     birth_wrappers = configure_birth_orders(
         ctx, identity_base=COLOR_XS_VARIABLE_BASE, identity_tag=XS_IDENTITY_TAG_BASE,
     )
@@ -5740,4 +5738,13 @@ def build(ctx: BuildContext) -> None:
     configure_civilization_leaders(ctx)
     configure_leader_selection(ctx)
     configure_specialists(ctx)
+    configure_progression(ctx, roster=CIV_SPAWN_RULES, active_base=COLOR_ACTIVE_VARIABLE_BASE,
+                          world_base=COLOR_WORLD_VARIABLE_BASE, ready=MATCH_READY_VARIABLE_ID)
+    configure_hero_notices(ctx, ready=MATCH_READY_VARIABLE_ID, hero_base=HERO_RANGE_VARIABLE_BASE,
+                           occupied_base=COLOR_OCCUPIED_VARIABLE_BASE,
+                           eliminated_base=COLOR_ELIMINATED_VARIABLE_BASE)
+    configure_army_report(ctx, active_base=COLOR_ACTIVE_VARIABLE_BASE, world_base=COLOR_WORLD_VARIABLE_BASE,
+                          ready=MATCH_READY_VARIABLE_ID, army_base=ARMY_RANGE_VARIABLE_BASE,
+                          hero_base=HERO_RANGE_VARIABLE_BASE)
+    configure_ai(ctx)
     _assert_variable_ids_are_contiguous(ctx)

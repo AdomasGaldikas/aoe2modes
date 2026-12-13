@@ -150,9 +150,17 @@ def _commit_package(files: dict[str, bytes], folder: Path, archive: Path, archiv
         _write_missing(manifest_path, manifest_data)
 
 
-def package_mod(scenario: Path, dataset: Path, output: Path, mode_dir: Path) -> tuple[Path, Path, dict]:
+def package_mod(
+    scenario: Path, dataset: Path, output: Path, mode_dir: Path, *, frontline_control=False,
+) -> tuple[Path, Path, dict]:
     """Package explicit files only; never alter the installed game dataset."""
     spec = load_mode_spec(mode_dir)
+    if frontline_control:
+        from aoe2modes.lib.civilization_balance import control_spec, frontline_controls
+
+        spec = control_spec(spec)
+        if scenario.name != spec.output_name:
+            raise ValueError("Expected the exact RAM frontline control scenario")
     with (mode_dir / "mode.toml").open("rb") as handle:
         config = tomllib.load(handle)
     settings = config["ram_mod"]
@@ -247,6 +255,9 @@ def package_mod(scenario: Path, dataset: Path, output: Path, mode_dir: Path) -> 
     if leader_report is not None:
         manifest["civilization_leaders"] = leader_report
     manifest["civilization_balance"] = config.get("civilization_balance", {})
+    if frontline_control:
+        balance = manifest["civilization_balance"]
+        balance["adjustments"] = frontline_controls(mode_dir, balance["adjustments"], CIV_SPAWN_RULES)
     manifest_data = (json.dumps(manifest, indent=2) + "\n").encode()
     _commit_package(files, folder, archive, archive_data,
                     manifest_path=output / f"RAM-v{spec.version}-manifest.json",

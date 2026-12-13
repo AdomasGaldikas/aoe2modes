@@ -48,6 +48,8 @@ from AoE2ScenarioParser.datasets.units import UnitInfo
 from AoE2ScenarioParser.objects.managers.unit_manager import create_id_generator
 
 from aoe2modes.context import BuildContext
+from aoe2modes.lib.cba_army_report import army_briefing
+from aoe2modes.lib.cba_selection import render_villager_selection
 from aoe2modes.lib.decompile import (
     CONDITION_PARAMS,
     EFFECT_PARAMS,
@@ -2084,10 +2086,8 @@ def _render_color_spawn_xs(
     wave_admission = admission if cap_castle_births else (
         "(xsPlayerAttribute(worldPlayer, cAttributeMilitaryPopulation) - 1) < populationCap"
     )
-    briefing = (
-        (ctx.repo.root / "xs/lib/cba-army-briefing.xs").read_text(encoding="utf-8").rstrip() + "\n"
-        if ctx.spec.id == "ra_speed" else ""
-    )
+    briefing = army_briefing(ctx.repo, ctx.spec.id == "ra_speed")
+    villager_selection = render_villager_selection(group=1) if ctx.spec.id == "ra_speed" else ""
 
     coordinate_branches = []
     for index, (scenario_player, points) in enumerate(
@@ -2260,13 +2260,7 @@ void cbaAnnounceLocalBuilderGoal() {{
         return;
     }}
     int threshold = xsArrayGetInt(gCbaBuilderThresholdByCiv, civilization);
-{briefing}    string civilizationName = xsArrayGetString(gCbaNameByCiv, civilization);
-    if (threshold > 0) {{
-        xsChatData(
-            "[CBA] " + civilizationName + ": first builder pair after " + threshold +
-            " building razings; each later razing earns another pair."
-        );
-    }}
+{briefing}
 }}
 
 void cbaRefreshCombatValues(int worldPlayer = 0) {{
@@ -2349,7 +2343,7 @@ void main() {{
             // the whole engine table, including future births and upgraded types.
             xsEffectAmount(cSetAttribute, objectId, {int(ObjectAttribute.RUN_PATTERN)}, 255, worldPlayer);
         }}
-        cbaRefreshCombatValues(worldPlayer);
+{villager_selection}        cbaRefreshCombatValues(worldPlayer);
     }}
 }}
 
@@ -5675,7 +5669,7 @@ def build(ctx: BuildContext, *, army_roster=None, army_hp_xs="") -> None:
         eliminated_base=COLOR_ELIMINATED_VARIABLE_BASE,
     )
     _stop_eliminated_color_production(ctx)
-    population_xs = configure_population_setup(ctx)
+    population_xs = configure_population_setup(ctx, enforce_limit=ctx.spec.id == "ra_speed")
     birth_wrappers = configure_birth_orders(
         ctx, identity_base=COLOR_XS_VARIABLE_BASE, identity_tag=XS_IDENTITY_TAG_BASE,
     )

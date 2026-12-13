@@ -11,10 +11,14 @@ namespace CbaSetup
 {
     internal static class Installer
     {
-        internal const string RamScenario = "CBA Hero 4v4 RAM v0.13.0.aoe2scenario";
-        internal const string SpeedScenario = "CBA Hero 4v4 RA Speed v0.2.0.aoe2scenario";
-        internal const string RamZipHash = "65db76ad74188855df2ee7c72636ef7d1d81e90110d1b1aceaeb7ae8dfc66fda";
-        internal const string SpeedHash = "8e0ac8d335b928b0c77d09ae1ac513301fc363ca6be48686f0b862f9def42b3a";
+        internal const string RamScenario = "CBA Hero 4v4 RAM v0.14.1.aoe2scenario";
+        internal const string SpeedScenario = "CBA Hero 4v4 RA Speed v0.3.1.aoe2scenario";
+        internal const string RamZipHash = "a9a345754066b57b202ef13dc449b725502bcec1d2507af29a5e1d86a6edc6b8";
+        internal const string SpeedHash = "d1b24e446e40cab26e931494576792e5ddba83d876d865b02ec3a5fd8fa06a5c";
+        private const string RamModDir = @"mods\local\RAM-v0.14.1";
+        // DE rewrites local RAM 0.14.1 info.json with Author "Unpublished" and CacheStatus 0.
+        // Accept only that exact second version and leave it in place on upgrades.
+        private const string CachedRamInfoHash = "ae8ad2423b7046cb650a27de2da58635f6fac978953a8d26f5b2866141f900f8";
 
         private static string ExtendedPath(string path)
         {
@@ -58,6 +62,15 @@ namespace CbaSetup
             }
         }
 
+        private static bool HashMatches(Stream stream, string expectedHash)
+        {
+            using (var sha = SHA256.Create())
+            {
+                var actual = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
+                return String.Equals(actual, expectedHash, StringComparison.OrdinalIgnoreCase);
+            }
+        }
+
         private static Stream OpenPayload(string name, string expectedHash)
         {
             Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
@@ -65,12 +78,8 @@ namespace CbaSetup
                 throw new InvalidDataException("An installer payload is missing. Download a fresh copy.");
             try
             {
-                using (var sha = SHA256.Create())
-                {
-                    var actual = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
-                    if (!String.Equals(actual, expectedHash, StringComparison.OrdinalIgnoreCase))
-                        throw new InvalidDataException("The installer payload failed its checksum. Download a fresh copy.");
-                }
+                if (!HashMatches(stream, expectedHash))
+                    throw new InvalidDataException("The installer payload failed its checksum. Download a fresh copy.");
                 stream.Position = 0;
                 return stream;
             }
@@ -86,8 +95,7 @@ namespace CbaSetup
             {
                 if (ram)
                 {
-                    report("Checking and unpacking RAM v0.13.0...");
-                    var modDir = Path.Combine("mods", "local", "RAM-v0.13.0");
+                    report("Checking and unpacking RAM v0.14.1...");
                     using (var stream = OpenPayload("ram.zip", RamZipHash))
                     using (var archive = new ZipArchive(stream, ZipArchiveMode.Read))
                     {
@@ -95,20 +103,20 @@ namespace CbaSetup
                         {
                             if (entry.Name.Length == 0)
                                 continue;
-                            string relative = Path.Combine(modDir, entry.FullName.Replace('/', Path.DirectorySeparatorChar));
+                            string relative = Path.Combine(RamModDir, entry.FullName.Replace('/', Path.DirectorySeparatorChar));
                             using (var content = entry.Open())
                                 StageFile(stage.FullName, relative, content);
                             files.Add(relative);
                         }
                     }
                     var ramScenario = Path.Combine(scenarioDir, RamScenario);
-                    using (var source = File.OpenRead(Path.Combine(stage.FullName, modDir, ramScenario)))
+                    using (var source = File.OpenRead(Path.Combine(stage.FullName, RamModDir, ramScenario)))
                         StageFile(stage.FullName, ramScenario, source);
                     files.Add(ramScenario);
                 }
                 if (speed)
                 {
-                    report("Checking RA Speed v0.2.0...");
+                    report("Checking RA Speed v0.3.1...");
                     var output = Path.Combine(scenarioDir, SpeedScenario);
                     using (var content = OpenPayload("speed.aoe2scenario", SpeedHash))
                         StageFile(stage.FullName, output, content);
@@ -122,11 +130,17 @@ namespace CbaSetup
                     CheckTarget(profile, target);
                     if (!File.Exists(target))
                         missing.Add(relative);
-                    else if (!FilesMatch(target, Path.Combine(stage.FullName, relative)))
+                    else if (!FilesMatch(target, Path.Combine(stage.FullName, relative)) &&
+                             !IsCachedRamInfo(relative, target))
                         throw new IOException("A different file already exists at " + target +
                             ". Move your copy somewhere safe and run setup again.");
                 }
-                report("Installing " + missing.Count + " new files...");
+                if (missing.Count == 0)
+                {
+                    report("The selected modes are already installed.");
+                    return;
+                }
+                report(missing.Count == 1 ? "Installing 1 new file..." : "Installing " + missing.Count + " new files...");
                 Commit(profile, stage.FullName, missing);
             }
             finally { stage.Delete(true); }
@@ -158,6 +172,14 @@ namespace CbaSetup
                 if (isDirectory != shouldBeDirectory)
                     throw new IOException("An existing file or folder is in the way at " + path + ".");
             }
+        }
+
+        private static bool IsCachedRamInfo(string relative, string target)
+        {
+            if (relative != RamModDir + @"\info.json")
+                return false;
+            using (var stream = File.OpenRead(target))
+                return HashMatches(stream, CachedRamInfoHash);
         }
 
         private static bool FilesMatch(string left, string right)

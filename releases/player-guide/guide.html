@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>CBA Field Guide · RAM and Speed Rush</title>
+<style>
+:root{--paper:#f8f7f0;--ink:#172b24;--quiet:#53645b;--accent:#934013;--green:#11563f;--line:#d5d9cf;--tint:#e3eee4;--gold:#ffd692}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:26px clamp(14px,4vw,45px) 48px}
+header,nav,.row,.notice,.controls,.intro{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{justify-content:space-between;padding:0 0 18px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.big{font:normal 36px/1.12 Georgia,serif;letter-spacing:-.02em}
+h1 em{color:var(--green)}
+h2{font-size:30px}
+h3,.big{font-size:26px}
+header p,.label{font-size:12px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--quiet)}
+header p{letter-spacing:.04em}
+button,input,select{font:inherit;color:inherit;border:1px solid #9caea3;background:#fffef9;border-radius:5px;min-height:44px;padding:7px 10px;max-width:100%}
+button,summary,select{cursor:pointer}
+input,select{width:100%;margin-top:5px;min-width:0}
+button:hover{background:var(--tint)}
+:focus-visible{outline:3px solid #c05d13;outline-offset:3px}
+nav{border-block:1px solid var(--line);gap:22px}
+nav button{border:0;background:none;font-weight:600;color:var(--quiet);padding:11px 0;border-radius:0;border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+nav button:hover{background:none;color:var(--green)}
+section{padding-top:24px}
+.intro{justify-content:space-between;margin-bottom:16px}
+.controls{align-items:end;margin:16px 0;gap:12px}
+label{font-size:14px;font-weight:600}
+label input,label select{font-size:16px;font-weight:400}
+.controls label{flex:1 1 128px;min-width:0}
+.controls .wide{flex:2 1 230px}
+.notice{background:#143d32;color:#fffcf0;padding:19px 22px;border-radius:8px;gap:16px 30px;align-items:center}
+.notice .label{color:var(--gold);display:block;margin-bottom:4px}
+.notice p{color:#e2efe8;margin-top:4px;font-size:15px}
+.notice #hero-total,.notice #next-total{color:#fffdf3;font-weight:600}
+.notice>div{flex:1 1 190px;min-width:0}
+.notice>div:first-child{flex-grow:1.5}
+.notice input{color:var(--ink);font-weight:600;font-size:21px;margin-top:0;padding:9px 10px}
+.notice>label{flex:0 1 122px;min-width:0}
+.hint,footer,.muted,details p{font-size:14px;color:var(--quiet)}
+.hint{margin:12px 0 16px}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:10px 11px;border-bottom:1px solid var(--line)}
+thead th{font-size:12px;color:var(--quiet);text-transform:uppercase;letter-spacing:.06em;font-weight:650}
+tbody th{font-weight:600}
+td:last-child{font-size:15px}
+tbody tr[aria-current=true]{background:var(--tint)}
+tbody tr[aria-current=true] th:first-child{box-shadow:inset 4px 0 var(--green)}
+.jump{white-space:nowrap;border:none;background:transparent;color:var(--green);padding:5px 7px;min-height:34px;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
+.jump:hover{background:#cde4d3}
+#heroes th:first-child{padding:2px 7px}
+#heroes tbody td{padding-block:7px}
+#heroes tbody tr{cursor:pointer}
+@media(hover:hover){#heroes tbody tr:not([aria-current=true]):hover{background:#eeefe8}}
+#heroes tr[aria-current=true] .jump{font-weight:700}
+#heroes td:nth-child(2){font-weight:600}
+#heroes td:nth-child(3){font-variant-numeric:tabular-nums}
+#heroes td:last-child{color:#3f5049}
+.hero-group:not(:empty){display:block;color:var(--green);font-weight:600;margin-top:3px}
+#hero-comparison .controls,#matchup .controls{margin-block:6px 12px}
+#matchup-table{table-layout:fixed}
+#matchup-table th:first-child{width:40%;overflow-wrap:anywhere}
+#matchup-table td,#matchup-table th:not(:first-child){text-align:right;padding-inline:5px}
+#matchup-table td:last-child{color:var(--green);font-weight:650}
+#matchup-table .muted{display:block;font-size:13px;font-weight:400}
+#matchup-table .boost{color:var(--green);font-size:14px;display:block}
+#matchup-stat{font-weight:600}
+#matchup-note{margin-top:12px}
+#castle-table{table-layout:fixed}
+#castle-table th:first-child{width:40%;overflow-wrap:anywhere}
+#castle-table th,#castle-table td{padding-inline:5px}
+#castle-table th:not(:first-child),#castle-table td{text-align:right}
+#castle-table td:last-child,#castle-gain{color:var(--green);font-weight:650}
+#castle-table th span{display:block;font-size:14px;font-weight:400}
+#castle-gain{margin-top:12px}
+.small-only{display:none}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{color:var(--green);font-weight:600;padding:6px 0}
+details p{max-width:80ch;margin:6px 0 12px}
+footer{margin-top:24px}
+#armies .notice{margin:18px 0}
+.force{grid-column:1/-1;min-width:0;padding:0 0 7px}
+.force .controls{margin:5px 0 10px}
+.force summary{font-size:15px;overflow-wrap:anywhere;min-height:42px;padding:9px 0}
+.ally>label,.ally output{min-width:0}
+.ally output{overflow-wrap:anywhere}
+input[aria-invalid=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ally{display:grid;grid-template-columns:2fr 1fr 1fr minmax(80px,1fr) auto;align-items:end;gap:10px;margin:12px 0}
+.ally output{color:var(--green);font-weight:600;align-self:end;padding-block:10px;text-align:center}
+.ally button{color:var(--accent)}
+#team-result{margin:12px 0 6px;color:var(--green);font-weight:650}
+#add-ally,#use-groups{color:var(--green);font-weight:600}
+#team-result>div+div{margin-top:6px}
+#rally-timing{margin:12px 0}
+#rally-timing input{max-width:10em}
+#rally-timing label{display:block}
+#rally-timing label:has(>#rush-left),#rally-timing label:has(>#match-clock){display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap}
+#arrival-gap:not(:empty){font-weight:600;color:var(--ink);margin-block:8px}
+#rally-timing output{display:block;color:var(--green);font-weight:600;user-select:all;margin-top:8px}
+#rally-timing .arrival-switch{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+#sync-arrival{width:19px;height:19px;min-height:0;margin:0;accent-color:var(--green)}
+#rally-travel{border-left:3px solid var(--green);padding-left:14px}
+#routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,158px),1fr));gap:10px;margin:12px 0}
+#routes label span,#routes label small{display:block}
+#routes label small{font-size:14px;color:var(--green);margin-top:5px}
+#routes label input{max-width:100%}
+#march-note:not(:empty),#clock-help{margin-top:7px}
+#approach{border-top:1px solid var(--line);padding-top:16px}
+#approach h3{font-size:22px}
+#approach td,#approach thead th:not(:first-child){text-align:right}
+#approach td:last-child{font-weight:650;color:var(--green)}
+#approach th{overflow-wrap:anywhere}
+#approach th,#approach td{padding:9px 5px}
+#tactic{font:20px/1.4 Georgia,serif;max-width:75ch;margin:10px 0 16px}
+#compare th:not(:first-child),#compare td,#support-table td{font-variant-numeric:tabular-nums;text-align:right}
+#compare [aria-current=true]{font-weight:650}
+#support-table td:nth-child(2){text-align:left}
+#support-table td,#support-table th{padding-block:9px}
+#support-table thead th:nth-child(n+3){text-align:right}
+#support-table .muted{font-size:13px;font-weight:400}
+#support-table .meter{display:inline-block;background:var(--tint);height:10px;width:48px;border-radius:2px;margin-right:10px;text-align:left}
+#support-table .meter>i{background:var(--green);display:block;height:100%;border-radius:2px}
+#support-table td:last-child{font-size:18px;color:var(--green);font-weight:650;white-space:nowrap}
+#support-table th .muted{white-space:nowrap}
+#support-note{font-size:14px;color:var(--quiet);margin:0 0 8px}
+[hidden]{display:none!important}
+@media(max-width:850px){
+ #support-table .meter{display:none}
+ #support-table th,#support-table td{padding-inline:5px}
+}
+@media(max-width:680px){
+ main{padding-top:16px}
+ header{gap:5px;padding-bottom:12px}
+ h1{font-size:31px}h2{font-size:26px}h3,.big{font-size:23px}
+ nav{justify-content:space-between;gap:2px}
+ nav button{font-size:15px;padding:10px 0}
+ section{padding-top:18px}
+ .intro{margin-bottom:12px;gap:5px}
+ .notice{gap:14px;padding:15px}
+ .notice>label{flex:0 0 94px}
+ .notice>div{flex-basis:148px}
+ .notice>div:last-child{flex-basis:100%;padding-top:10px;border-top:1px solid #477062}
+ .notice p{font-size:14px}
+ th,td{padding:9px 5px;font-size:14px}
+ thead th{letter-spacing:.01em;font-size:11px}
+ #heroes thead{display:none}
+ #heroes tr{display:grid;grid-template-columns:minmax(103px,30%) 1fr;column-gap:7px;border-bottom:1px solid var(--line);align-items:center;padding:6px 0}
+ #heroes th:first-child{grid-row:1/4;padding:0;align-self:stretch;display:flex;align-items:center}
+ #heroes th,#heroes td{border:0;min-width:0}
+ #heroes tbody td{grid-column:2;padding:1px 4px;font-size:14px}
+ #heroes td:nth-child(2){font-size:16px}
+ #heroes td:nth-child(3){color:var(--quiet)}
+ #heroes .jump{min-height:44px;font-size:14px;padding:5px}
+ .small-only{display:block;font-weight:400;font-size:13px;color:var(--quiet)}
+ .desktop{display:none}
+ .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .controls .wide{grid-column:1/-1}
+ #armies .controls label:last-child{grid-column:1/-1}
+ .ally{grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding-top:8px}
+ .ally>label:first-child{grid-column:1/-1}
+ .force .controls label:nth-child(3){grid-column:1/-1}
+ #support-table td:last-child{font-size:16px}
+ #support-table th:first-child{width:53%}
+ #compare td,#compare th{padding:9px 4px}
+ #tactic{font-size:18px}
+}
+@media(max-width:374px){
+ nav button{font-size:13px}
+ #heroes tr{grid-template-columns:93px 1fr;column-gap:4px}
+ #heroes .jump{font-size:13px}
+ header p{font-size:11px}
+ .notice>label{flex:0 0 84px}
+ .notice>div{flex-basis:128px}
+}
+@media print{
+ :root{--paper:white;--ink:black;--quiet:#333}
+ nav,.controls,.notice,footer,.jump+span,details{display:none}
+ section{padding:5px 0}
+ main{padding:0}
+ tr{break-inside:avoid}
+ th,td{padding:5px}
+ button{color:black;text-decoration:none}
+ .jump{min-height:0}
+ #armies .notice{display:block;color:black;background:white;padding:0}
+ #armies .notice p,#armies .label{color:black}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>CBA <em>Field Guide</em></h1><p id="versions"></p></header>
+<nav aria-label="Guide sections">
+  <button aria-pressed="true" aria-controls="heroes">Hero tiers</button>
+  <button aria-pressed="false" aria-controls="armies">Castle armies</button>
+  <button aria-pressed="false" aria-controls="support">Support units</button>
+</nav>
+<section id="heroes">
+  <div class="intro"><h2>Hero unlocks</h2><span class="muted">Commander + 11 unlocks</span></div>
+  <div class="notice">
+    <label><span class="label">Your kills</span><input id="kills" value="2000" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+    <div aria-live="polite"><span id="now-band" class="label"></span><h3 id="hero"></h3><p id="perks"></p><p id="hero-total"></p></div>
+    <div aria-live="polite"><span class="label" id="next-label">Next unlock</span><div class="big" id="left"></div><p id="next"></p><p id="next-total"></p></div>
+  </div>
+  <p class="hint">Choose a row or enter your kills to see the next unlock. Stats include tier bonuses. Technologies and civilization bonuses can raise them further. Khan bonuses are measured from a regular Khan.</p>
+  <details id="hero-comparison">
+    <summary>Compare one minute of new heroes</summary>
+    <div class="controls">
+      <label class="wide">Enemy Castle army<select id="hero-target"></select></label>
+      <label>Free slots for new heroes<input id="hero-slots" type="number" min="0" max="500" step="1" inputmode="numeric" placeholder="No limit"></label>
+    </div>
+    <p id="hero-comparison-note" class="hint" aria-live="polite"></p>
+  </details>
+  <table aria-label="Personal hero kill tiers">
+    <thead><tr><th>Kills</th><th>Hero</th><th>Arrival</th><th>Base stats with tier bonus</th></tr></thead>
+    <tbody id="tier-rows"></tbody>
+  </table>
+  <details><summary>Commander growth and hero controls</summary>
+    <p>Only the starting commander gains 5 HP and 3 pierce attack every eight game seconds through 8:00. The starting unit is Genghis Khan in Speed and your civilization’s commander in RAM.</p>
+    <p>In either mode, select your white King for your next wave, military space and kills to the next age and hero. Deselect for three game seconds and select again to refresh. The separate King on your island calls Scorpion Backup.</p>
+    <p>Move the Penguin onto snow to pause heroes. Return it to the road to resume. Both modes show a private notice when you unlock a tier. A large jump shows the highest tier you reached.</p>
+    <p>The final tier uses two separate pads. With enough population space, they produce up to 25 Elite Khans per game minute.</p>
+  </details>
+</section>
+<section id="armies" hidden>
+  <div class="intro"><h2>Plan a team push</h2><span class="muted">62 civilizations · Game time</span></div>
+  <div class="controls">
+    <label class="wide">Civilization<select id="civ"></select></label>
+    <label>Mode<select id="mode"><option value="speed">Speed Rush</option><option value="ram">RAM</option></select></label>
+    <label>Living Castles<select id="castles"><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+    <label>Soldier target<input id="count" type="number" min="1" max="200" value="24" step="1" inputmode="numeric"></label>
+  </div>
+  <template id="force-fields">
+    <details class="force">
+      <summary></summary>
+      <div class="controls">
+        <label>Already gathered<input class="gathered" type="number" min="0" max="500" value="0" step="1" inputmode="numeric" required></label>
+        <label>Other military<input class="other" type="number" min="0" max="500" value="1" step="1" inputmode="numeric" required></label>
+        <label>Free lobby slots<input class="free" type="number" min="0" max="500" placeholder="No limit" step="0.5" inputmode="decimal"></label>
+        <label class="wide">New heroes by kill tier<select class="production"><option value="0">No new heroes</option></select></label>
+      </div>
+      <p>Count your commander, existing heroes, support and any troops away from the group under Other military. Exclude the Penguin. Enter only the lobby slots still free, or leave blank for unlimited space.</p>
+    </details>
+  </template>
+  <div id="your-force"></div>
+  <div class="notice" aria-live="polite">
+    <div><span class="label" id="army-civ"></span><h3 id="army-unit"></h3><p id="builders"></p></div>
+    <div><span class="label" id="gather-label">Time to gather</span><div class="big" id="waves"></div><p id="calculation"></p></div>
+  </div>
+  <div class="label">Team tactic</div><p id="tactic"></p>
+  <table id="compare" aria-label="Castle rules by mode"><thead><tr><th>Mode</th><th>Wave</th><th>Military limit</th><th>HP bonus</th></tr></thead><tbody id="modes"></tbody></table>
+  <p class="hint">Time starts when waves begin, a few seconds into a fresh match. Estimates assume clear spawns and exclude travel, losses, hill rewards and new training. Rush keeps the same wave interval. Select your white King to check the timer and military count.</p>
+  <p class="hint">The military limit pauses Castle waves. Heroes and trained support can take you over it until you lose troops. A Karambit uses one military slot and half a lobby slot. Split groups larger than 60 and keep a fast commander behind your front line.</p>
+  <details id="team">
+    <summary>Time a team push</summary>
+    <p>Use the army above for your own timing. Add up to three allies with their own targets. Open the settings under each ally to change troops already on the field, free slots and new heroes.</p>
+    <div id="allies"></div>
+    <button id="add-ally">+ Add teammate</button>
+    <div id="team-result" tabindex="-1" aria-live="polite"></div>
+    <button id="use-groups" hidden></button>
+    <div id="rally-timing" hidden>
+      <label>Current game time, optional <input id="match-clock" type="text" maxlength="6" placeholder="15:00" autocomplete="off" aria-describedby="clock-help"></label>
+      <p id="clock-help">Enter minutes and seconds for a game clock call, or leave blank for a countdown. Copy the line below into team chat.</p>
+      <label class="arrival-switch"><input id="sync-arrival" type="checkbox" aria-controls="rally-travel">Arrive together at a chosen meeting point</label>
+      <div id="rally-travel" hidden>
+        <p>Enter the route length in tiles for each group. From HOLD to the centre is about 54 tiles in a straight line. Use zero for an army already there.</p>
+        <div id="routes"></div>
+        <label id="rush-field">Rush seconds left for your team <input id="rush-left" type="number" min="0" value="0" required step="1" inputmode="numeric"></label>
+        <p id="march-note"></p>
+        <p id="arrival-gap"></p>
+        <p>These estimates use each Castle unit’s starting speed. Allow extra time for gates, turns, traffic or slower units mixed into the group.</p>
+      </div>
+      <output id="rally-call" for="match-clock sync-arrival rush-left" aria-live="polite"></output>
+    </div>
+  </details>
+  <details id="matchup">
+    <summary>Compare your team against an enemy</summary>
+    <div class="controls">
+      <label class="wide">Enemy Castle army<select id="enemy"></select></label>
+    </div>
+    <div aria-live="polite">
+      <p id="matchup-stat"></p>
+      <table id="matchup-table" aria-label="Damage with all shots landing on enemies of the selected type">
+        <thead><tr><th>Planned group</th><th>First hit</th><th>All hits</th><th>Group</th></tr></thead>
+        <tbody id="matchup-rows"></tbody>
+      </table>
+      <p id="matchup-note"></p>
+    </div>
+    <p class="hint">First hit counts one soldier’s main attack. All hits includes any extra shots. Group assumes every requested soldier attacks once and every shot lands. Misses, movement, pass-through hits, splash, charges and upgrades can change the result.</p>
+    <div id="approach" hidden>
+      <h3>Volleys before contact</h3>
+      <div class="controls" id="lane-controls">
+        <label>Rush during the approach<select id="lane-rush">
+          <option value="0">Neither team</option><option value="1">Your team</option>
+          <option value="2">Enemy team</option><option value="3">Both teams</option>
+        </select></label>
+      </div>
+      <table aria-label="Potential volleys before melee reach">
+        <thead><tr><th>Ranged vs melee</th><th>Stand still</th><th>Retreat 12 tiles</th></tr></thead>
+        <tbody id="lane-rows"></tbody>
+      </table>
+      <p class="hint">The first army fires from maximum range. The second runs straight at it. Compare holding ground with moving between volleys after a 0.25s pause. Count a volley if its first shot could arrive before melee reach. Misses, casualties, turns and obstacles can change the result. A range of counts reflects possible rounding of the firing animation during Rush.</p>
+    </div>
+  </details>
+  <details id="castle-pressure">
+    <summary>Compare attacks on a Castle</summary>
+    <div class="controls">
+      <label class="wide">Defending civilization<select id="castle-defender"></select></label>
+    </div>
+    <p id="castle-reference" aria-live="polite"></p>
+    <table id="castle-table" aria-label="Landed primary hits against one starting Castle">
+      <thead><tr><th>Planned group</th><th>Reach</th><th>Hit</th><th>Group</th></tr></thead>
+      <tbody id="castle-rows"></tbody>
+    </table>
+    <p id="castle-gain" aria-live="polite"></p>
+    <p id="castle-tips"></p>
+    <p class="hint">Count one main hit for each soldier on a Castle with starting armour. A dash means the group needs a timing or space check. Extra shots, special attacks, upgrades, repairs and enemy fire can change the result. Narrow approaches limit how many soldiers can reach a wall at once.</p>
+  </details>
+  <details open><summary>Gather and reinforce</summary>
+    <p>Your Sheep starts on HOLD. Gather several waves at home, agree on a lane and send them together. Move the Sheep to redirect later waves. Each raze after the first builder reward earns another pair of villagers.</p>
+    <p>To gather heroes alongside Castle troops on HOLD, move the Penguin to the first road position. The starting position sends heroes 13 tiles farther forward. Snow pauses hero production.</p>
+    <p>For backup, keep the Backup King on its mark and leave six population slots. Six Scorpions arrive together for 50 seconds with 100 extra HP and 8 extra pierce attack each.</p>
+  </details>
+  <details id="computer-players"><summary>Play with computer teammates</summary>
+    <p>Choose the default AI in the lobby. Both maps include the tactics. Computers gather several waves, look for an opening at a gate and focus on Castles. They keep fighting while a Castle stands. Leave space inside their bases for production buildings.</p>
+    <p>In <strong>RAM</strong>, select an Outpost on your signal island. Allow 12 game seconds between calls. Deselect and reselect to repeat a call.</p>
+    <p><strong>HELP P1</strong> calls allies to your gate if you are P1. <strong>ATTACK P5</strong> points your team at P5. <strong>REGROUP P2</strong> asks just P2 to pull back. Match the numbers to the player colours. Allies defending their own home may have to wait.</p>
+    <p>Keep a few soldiers at home. Computer allies can respond to a threatened gate, and save their own Backup for an emergency. In Speed, time your next push with the Rush countdown.</p>
+  </details>
+  <details><summary>How the modes differ</summary>
+    <p><strong>RAM</strong> rewards the team for controlling the hill. Hold it with military units. Participants can bank four reserve soldiers, who wait for space at a surviving Castle. Team progression kills help unlock heroes.</p>
+    <p><strong>Speed Rush</strong> gives the surviving team members 2× movement and 1.8× attack rate for five minutes when a teammate is eliminated from minute 15 onward. A further loss refreshes the timer. Check Objectives for time remaining.</p>
+    <p>Rush covers Castle troops, including dismounted Konniks, heroes, Scorpions and villagers. A packed reward Trebuchet moves faster. Its deployed siege rate and manually trained support stay unchanged.</p>
+  </details>
+</section>
+<section id="support" hidden>
+  <div class="intro"><h2>Compare support</h2><span class="muted">Base stats · One primary hit</span></div>
+  <div class="controls">
+    <label class="wide">Search by unit or ID<input type="search" id="search" autocomplete="off" placeholder="Try Halberdier"></label>
+    <label class="wide">Against<select id="target"><option value="82">Castle</option></select></label>
+    <label class="wide">Producer<select id="producer"><option value="">All buildings</option></select></label>
+  </div>
+  <p class="hint">Availability depends on civilization, age, allies and upgrades. The 17 Command Post forms come from game data alone. Their availability still needs a match check.</p>
+  <p id="support-note" aria-live="polite"></p>
+  <table id="support-table" aria-label="Support unit comparison by target">
+    <thead><tr><th>Unit</th><th class="desktop">Producer</th><th>Train</th><th>HP</th><th class="desktop">Range</th><th class="desktop">Reload</th><th>Hit</th></tr></thead>
+    <tbody id="support-rows"></tbody>
+  </table>
+  <details><summary>Reading the numbers</summary>
+    <p>Each comparison uses the support unit’s base attack against the defender’s opening armour. Movement, misses, extra projectiles, charge, team bonuses and later upgrades can change the result. Training times are unmodified game seconds. Some upgrades reuse unit names and IDs.</p>
+  </details>
+</section>
+<footer>
+  <details><summary>Hosting a new match</summary>
+    <p id="setup"></p>
+    <p>This is a private beta. Use RAM in a local skirmish. The public RAM Data Mod belongs to an earlier build. Speed uses the standard game data.</p>
+    <p>Use the same build across the lobby. Start a fresh game to use new rules. In Speed, double-click either a male or female villager to select your visible workers together.</p>
+  </details>
+  <p class="hint">This guide works offline. It uses the numbers you enter and never connects to your match.</p>
+</footer>
+</main>
+<script>
+"use strict";
+const guide = __CBA_DATA__;
+const el = id => document.getElementById(id);
+const show = (id, value) => { el(id).textContent = value; };
+const num = n => n.toLocaleString("en-US");
+const plural = (n, word) => num(n) + " " + word + (n === 1 ? "" : "s");
+const node = (tag, text = "", cls = "") => {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  if (cls) item.className = cls;
+  if (tag === "th") item.scope = "row";
+  return item;
+};
+const every = t => t.seconds.length === 0 ? "At the start" :
+  t.seconds.length === 1 ? "Every " + t.seconds[0] + "s" : "Every " + t.seconds.join("s + every ") + "s";
+const rate = t => t.seconds.reduce((count,s) => count + Math.floor(60/s),0);
+const info = t => [every(t), t.bonus, t.kills ? "Up to " + rate(t) + " per game minute" :
+  "+5 HP and +3 attack every 8s through 8:00"].filter(Boolean).join(" · ");
+for (const army of guide.armies) {
+  for (const id of ["hero-target","enemy"]) {
+    el(id).add(new Option(army.civ + " · " + army.unit, army.id));
+  }
+}
+el("hero-target").value = "530";
+el("enemy").value = "239";
+show("versions","Private beta · RAM " + guide.ram + "   /   RA Speed " + guide.speed);
+show("setup","For Speed, choose the Definitive Set and the RA Speed v" + guide.speed +
+     " custom scenario. For RAM, choose the RAM v" + guide.ram + " Data Mod and matching RAM scenario. " +
+     "Leave Full Tech Tree unchecked. Check the population limit shown in the match before planning your waves.");
+const tabs = Array.from(document.querySelectorAll("nav button"));
+for (const button of tabs) {
+  button.addEventListener("click", () => {
+    for (const tab of tabs) {
+      tab.setAttribute("aria-pressed",tab === button);
+      el(tab.getAttribute("aria-controls")).hidden = tab !== button;
+    }
+  });
+}
+
+function updateTier() {
+  const raw = el("kills").value.trim();
+  const value = /^\d+$|^\d{1,3}(,\d{3})+$/.test(raw) ? Number(raw.replaceAll(",", "")) : -1;
+  const index = guide.tiers.filter(t => value >= t.kills).length - 1;
+  const tier = guide.tiers[index], next = guide.tiers[index + 1];
+  Array.from(el("tier-rows").rows).forEach((row,i) => row.setAttribute("aria-current", i === index));
+  el("kills").setAttribute("aria-invalid",!tier);
+  show("now-band",tier ? tier.band + " kills" : "Kill count");
+  show("hero",tier ? tier.name : "Enter a whole number");
+  show("perks",tier ? info(tier) : "Use zero or more kills.");
+  show("hero-total",tier ? tier.stats : "");
+  show("next-label",tier ? next ? "Next unlock" : "Final tier" : "");
+  show("left",tier ? next ? plural(next.kills - value,"kill") + " left" : "Two hero pads" : "");
+  show("next",tier ? next ? num(next.kills) + " · " + next.name + " · " + every(next) :
+       "Up to 25 Elite Khans per game minute" : "");
+  show("next-total",tier && next ? next.stats : "");
+}
+for (const tier of guide.tiers) {
+  const row = node("tr"), th = node("th"), pick = node("button",tier.band,"jump");
+  pick.setAttribute("aria-label","Show " + tier.name + " at " + num(tier.kills) + " kills");
+  pick.addEventListener("click", () => {
+    el("kills").value = tier.kills;
+    updateTier();
+    if (el("kills").getBoundingClientRect().top < 0) el("heroes").scrollIntoView();
+  });
+  th.append(pick);
+  row.append(th, node("td",tier.name), node("td",every(tier)),
+             node("td",tier.stats));
+  row.lastElementChild.append(node("span","","hero-group"));
+  row.addEventListener("click",e => { if (e.target !== pick) pick.click(); });
+  el("tier-rows").append(row);
+}
+el("kills").addEventListener("input",updateTier);
+updateTier();
+
+function updateHeroGroups() {
+  const slots = el("hero-slots"), active = el("hero-comparison").open;
+  const valid = slots.validity.valid;
+  slots.setAttribute("aria-invalid",!valid);
+  const free = slots.value === "" ? Infinity : slots.valueAsNumber;
+  const target = guide.matchups[el("hero-target").value];
+  show("hero-comparison-note",valid ?
+    "Each row starts with fresh timers. Every new hero lands one hit using base attack plus tier bonuses against opening armour. Excludes the starting commander, earlier heroes and overkill." :
+    "Use a whole number of slots from 0 to 500, or leave blank.");
+  Array.from(el("tier-rows").rows).forEach((row,i) => {
+    const tier = guide.tiers[i], label = row.querySelector(".hero-group");
+    label.textContent = "";
+    if (!active || !valid || !tier.kills) return;
+    const count = Math.min(free,tier.seconds.reduce((n,t) => n + Math.floor(60 / t),0));
+    const hit = target.heroes[tier.kills];
+    label.textContent = num(count) + " new × " + num(hit) + " damage = " + num(count * hit);
+  });
+}
+el("hero-comparison").addEventListener("toggle",updateHeroGroups);
+for (const id of ["hero-target","hero-slots"]) el(id).addEventListener("input",updateHeroGroups);
+
+for (const army of guide.armies) el("civ").add(new Option(army.civ,army.civ));
+el("civ").value = "Britons";
+const clock = seconds => Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2,"0");
+// Both timers start fresh. Compare both possible orders for simultaneous births.
+// The map rechecks the Castle limit before each soldier. Heroes only need lobby room.
+function simulate(army,mode,castles,target,force,heroFirst,weighted) {
+  const [limit,interval] = army[mode];
+  const cost = army.id === 1125 ? 0.5 : 1;
+  const militaryCost = weighted ? cost : 1;
+  let {gathered,other,free,seconds} = force;
+  let occupied = other + gathered * militaryCost;
+  let time = 0, waves = 0, heroes = 0;
+  while (gathered < target) {
+    time += interval;
+    const through = heroFirst ? time : time - 1;
+    const due = seconds.reduce((n,rate) => n + Math.floor(through / rate),0);
+    const arrivals = Math.min(due - heroes, Math.floor(free));
+    heroes += arrivals;
+    free -= arrivals;
+    occupied += arrivals;
+    waves++;
+    for (let i = 0; i < castles; i++) {
+      if (free < cost || occupied >= limit) {
+        if (gathered >= target) break;
+        return {time:null,gathered,waves,reason:free < cost ? "population" : "military"};
+      }
+      gathered++;
+      free -= cost;
+      occupied += militaryCost;
+    }
+  }
+  return {time,gathered,waves,reason:""};
+}
+function addForce(parent) {
+  const box = el("force-fields").content.firstElementChild.cloneNode(true);
+  const menu = box.querySelector(".production");
+  for (const tier of guide.tiers.slice(1)) {
+    menu.add(new Option(num(tier.kills) + " · " + tier.name + " · " + tier.seconds.join("s + ") + "s",tier.kills));
+  }
+  box.addEventListener("input",updateArmy);
+  parent.append(box);
+}
+function readForce(box) {
+  const read = cls => {
+    const input = box.querySelector("." + cls);
+    const ok = input.validity.valid;
+    input.setAttribute("aria-invalid",!ok);
+    if (!ok) return NaN;
+    return input.value === "" ? Infinity : input.valueAsNumber;
+  };
+  const gathered = read("gathered"), other = read("other"), free = read("free");
+  const tier = guide.tiers[box.querySelector(".production").selectedIndex];
+  const valid = ![gathered,other,free].some(Number.isNaN);
+  const description = [num(gathered) + " gathered",num(other) + " other military",
+      ...(free < Infinity ? [num(free) + " free"] : []),
+      tier.kills ? tier.name + " / " + tier.seconds.join("s + ") + "s" : "No new heroes"];
+  box.querySelector("summary").textContent = valid ? description.join(" · ") : "Check army and hero settings";
+  return {valid,gathered,other,free,seconds:tier.seconds};
+}
+function muster(army,castles,input,settings) {
+  const mode = el("mode").value;
+  const target = input.valueAsNumber;
+  const [limit,interval] = army[mode];
+  const force = readForce(settings);
+  const valid = Number.isInteger(target) && target >= 1 && target <= 200;
+  input.setAttribute("aria-invalid",!valid);
+  const result = {time:null,target,army,limit};
+  if (!valid || !force.valid) {
+    result.label = valid ? "Army and heroes" : "Soldier target";
+    result.title = valid ? "Check army settings" : "Choose 1 to 200";
+    result.detail = valid ? "Use whole unit counts and whole or half population slots from 0 to 500." :
+       "Enter a whole number.";
+    return result;
+  }
+  const scenarios = [true,false].map(first => simulate(army,mode,castles,target,force,first,false));
+  const good = scenarios.filter(s => s.time !== null);
+  const min = Math.min(...scenarios.map(s => s.gathered));
+  const max = Math.max(...scenarios.map(s => s.gathered));
+  const count = min === max ? String(min) : min + "–" + max;
+  result.safe = Math.min(min,target);
+  result.input = input;
+  result.safeTime = result.safe ? Math.ceil(Math.max(0,result.safe-force.gathered)/castles)*interval : null;
+  if (good.length === scenarios.length) {
+    const {time,waves} = good[0];
+    result.time = time;
+    result.label = "Time to gather";
+    result.title = time ? clock(time) + " · " + plural(waves,"wave") : "Ready now";
+    result.detail = time ? plural(castles,"soldier") + " per full wave · " + interval + "s apart" :
+        "Your group already meets the target.";
+  } else if (good.length) {
+    result.label = "Check before committing";
+    result.title = "Timing dependent";
+    result.detail = "A hero and Castle wave arrive together. " +
+        count + " soldiers possible. " + (min ? "Aim for " + min + " to allow for either outcome." : "Leave an extra slot.");
+  } else {
+    const population = scenarios.every(s => s.reason === "population");
+    result.label = population ? "Lobby population" : "Military limit";
+    result.title = population ? "Need more space" : "Above the limit";
+    const paused = simulate(army,mode,castles,target,{...force,seconds:[]},true,false);
+    result.detail = "Can gather " + count + " of " + target + ". " +
+      (force.seconds.length && paused.time !== null ?
+         "Pause heroes with the Penguin to reach " + target + " in " + clock(paused.time) + "." :
+         force.seconds.length && paused.gathered > max ?
+           "Pausing heroes lets you gather " + paused.gathered + ". Lower the target or make room." :
+         population ? "Free up population or choose a smaller group." :
+         "Heroes, support and your commander share the military limit.");
+  }
+  return result;
+}
+for (const army of guide.armies) el("castle-defender").add(new Option(army.civ,army.civ));
+function updateCastle(plans,team) {
+  const rows = el("castle-rows"), tips = new Set();
+  const defender = guide.armies[el("castle-defender").selectedIndex];
+  rows.replaceChildren();
+  let total = 0, gain = 0, available = 0;
+  for (const [i,p] of plans.entries()) {
+    const profile = guide.matchups[p.army.id].castle;
+    const name = node("th",(i ? "Ally " + i : "You") + " · " + p.army.civ);
+    const [provider] = Object.keys(profile.bonus).map(Number);
+    const extra = team.has(provider) ? profile.bonus[provider] : 0;
+    const hit = profile.hit + extra, ready = p.time !== null;
+    if (ready) {
+      name.append(node("span",num(p.target) + " × " + p.army.unit,"muted"));
+      total += hit*p.target;
+      gain += extra*p.target;
+      available++;
+    }
+    if (provider) {
+      const ally = guide.armies.find(a => a.id === provider).civ;
+      if (extra) name.append(node("span","+" + extra + " from " + ally,"boost"));
+      else tips.add(ally + " would raise the " + p.army.unit + " hit from " + profile.hit +
+                    " to " + (profile.hit + profile.bonus[provider]) + ".");
+    }
+    if (profile.range > defender.castleRange) {
+      tips.add(p.army.civ + " can reach " + plural(profile.range - defender.castleRange,"tile") +
+               " beyond this Castle’s opening range. Have an ally guard the flank.");
+    } else if (profile.range === defender.castleRange) {
+      tips.add(p.army.civ + " match this Castle’s opening range. Expect return fire.");
+    }
+    const row = node("tr");
+    row.append(name,node("td",profile.range || "Close"),node("td",hit),node("td",ready ? num(hit*p.target) : "—"));
+    rows.append(row);
+  }
+  show("castle-reference",defender.civ + " · " + num(defender.castleHP) + " HP · " +
+       defender.castleRange + " range after opening upgrades. Add allies under Time a team push for team bonuses.");
+  show("castle-gain",available ? (available < plans.length ? "Available groups only · " : "") +
+       num(total) + " damage if every main hit lands." + (gain ? " Includes " + num(gain) +
+       " damage from team bonuses." : "") : "Check group sizes above before planning a push.");
+  show("castle-tips",Array.from(tips).join(" "));
+}
+function updateApproaches(plans,enemy,mode) {
+  const target = guide.matchups[enemy.id], rows = el("lane-rows");
+  const state = mode === "speed" ? Number(el("lane-rush").value) : 0;
+  el("lane-controls").hidden = mode !== "speed";
+  rows.replaceChildren();
+  for (const {army} of plans) {
+    const own = guide.matchups[army.id].lanes[enemy.id];
+    const reverse = target.lanes[army.id];
+    if (!own && !reverse) continue;
+    const names = own ? [army.civ,enemy.civ] : [enemy.civ,army.civ];
+    // Data is keyed by shooter and pursuer. The menu is keyed by team.
+    const [stand,retreat] = own ? own[state] : reverse[[0,2,1,3][state]];
+    const row = node("tr");
+    row.append(node("th",names.join(" vs ")),node("td",stand),node("td",retreat));
+    rows.append(row);
+  }
+  el("approach").hidden = !rows.childElementCount;
+}
+function updateMatchups(plans) {
+  const enemy = el("enemy").value, mode = el("mode").value;
+  const target = guide.matchups[enemy], army = guide.armies[el("enemy").selectedIndex];
+  const team = new Map(plans.map(p => [p.army.id,p.army.civ]));
+  updateCastle(plans,team);
+  const stats = [num(target.hp + army[mode][2]) + " HP",num(target.melee) + " melee armour",
+                 num(target.pierce) + " pierce armour"];
+  if (target.resistance) stats.push(target.resistance + "% less bonus damage");
+  show("matchup-stat",stats.join(" · "));
+  el("matchup-rows").replaceChildren();
+  const notes = new Set();
+  const gains = new Map();
+  for (const [i,plan] of plans.entries()) {
+    const unit = guide.matchups[plan.army.id], row = node("tr");
+    const name = node("th",(i ? "Ally " + i : "You") + " · " + plan.army.civ);
+    const available = plan.time !== null;
+    const size = available ? num(plan.target) + " × " : "";
+    name.append(node("span",size + plan.army.unit,"muted"));
+    const [source,delta] = unit.bonuses[enemy] || [];
+    const bonus = team.has(source) ? delta : 0;
+    const primary = unit.hits[enemy] + bonus;
+    const full = (unit.volleys[enemy] ?? unit.hits[enemy]) + bonus;
+    if (bonus) {
+      name.append(node("span","+" + num(bonus) + " from " + team.get(source),"boost"));
+      if (available) gains.set(source,(gains.get(source) || 0) + plan.target * bonus);
+    }
+    if (unit.shots > 1) name.append(node("span",unit.shots + " shots per attack","muted"));
+    const estimate = unit.estimated ? "≈" : "";
+    if (unit.estimated) notes.add("After opening upgrades, Wu fire three arrows at troops from seven tiles. The two extra arrows are estimated at 3 pierce each before armour. Against buildings they fire once from eleven tiles.");
+    row.append(name,node("td",num(primary)),node("td",estimate + num(full)),
+               node("td",available ? estimate + num(plan.target * full) : "—"));
+    el("matchup-rows").append(row);
+    if (!available) notes.add("A dash means the requested group needs a timing or space check.");
+    if (unit.shots > 1) notes.add("Extra shots can spread across several enemies. Treat all hits as a best case.");
+    if (unit.through) notes.add("Line up deep enemy ranks to hit soldiers behind the first one.");
+  }
+  for (const [source,damage] of gains) {
+    notes.add(team.get(source) + " add " + num(damage) + " damage across the groups shown if every attack lands.");
+  }
+  if (plans.length === 1) notes.add("Add allies under Time a team push to compare their armies too.");
+  show("matchup-note",Array.from(notes).join(" "));
+  updateApproaches(plans,army,mode);
+}
+// Travel is measured in equivalent seconds at normal speed. Inverting this
+// clock lets each army lose the bonus at the same time, including during a trip.
+function planMarch(groups,seconds) {
+  const factor = guide.rush.movement_multiplier;
+  const distance = t => t + (factor - 1) * Math.min(t,seconds);
+  const time = d => d <= factor * seconds ? d / factor : d - (factor - 1) * seconds;
+  const earliest = groups.map(g => time(distance(g.ready) + g.tiles / g.speed));
+  const meet = Math.ceil(Math.max(...earliest) - 1e-7);
+  const leave = groups.map(g =>
+    Math.max(g.ready, Math.floor(time(distance(meet) - g.tiles / g.speed) + 1e-7)));
+  const together = distance(Math.max(...groups.map(g => g.ready)));
+  const arrivals = groups.map(g => time(together + g.tiles / g.speed));
+  const spread = Math.max(...arrivals) - Math.min(...arrivals);
+  return {meet,leave,spread};
+}
+const routes = new WeakMap();
+el("rush-left").max = guide.rush.duration_seconds;
+function routeFields(plans) {
+  const fields = plans.map(({army,input},i) => {
+    if (!routes.has(input)) {
+      const label = node("label"), title = node("span"), field = node("input"), departure = node("small");
+      Object.assign(field,{type:"number",min:0,max:500,step:1,value:54,required:true,inputMode:"numeric"});
+      field.addEventListener("input",updateArmy);
+      label.append(title,field,departure);
+      routes.set(input,{label,title,field,departure});
+    }
+    const route = routes.get(input);
+    route.title.textContent = (i ? "Ally " + i : "You") + " · " + army.civ + " · tiles";
+    route.field.setAttribute("aria-label",route.title.textContent);
+    return route;
+  });
+  const box = el("routes");
+  // Keep the focused number field attached while the user edits a route.
+  if (box.children.length !== fields.length || fields.some((r,i) => box.children[i] !== r.label)) {
+    box.replaceChildren(...fields.map(r => r.label));
+  }
+  return fields;
+}
+function updateMarch(plans,now,total) {
+  const fields = routeFields(plans);
+  const rush = el("rush-left"), speed = el("mode").value === "speed";
+  const canRush = speed && plans.length < 4;
+  el("rush-field").hidden = !canRush;
+  rush.disabled = !canRush;
+  const seconds = canRush ? rush.valueAsNumber : 0;
+  const groups = fields.map(({field,departure},i) => {
+    field.setAttribute("aria-invalid",!field.validity.valid);
+    departure.textContent = "";
+    return {ready:plans[i].time,tiles:field.valueAsNumber,speed:guide.matchups[plans[i].army.id].pace};
+  });
+  const early = seconds > 0 && now !== null && now < guide.rush.delay_seconds;
+  rush.setAttribute("aria-invalid",!rush.validity.valid || early);
+  if (fields.some(r => !r.field.validity.valid)) {
+    show("rally-call","Use a whole number from 0 to 500 tiles for each route.");
+    return;
+  }
+  if ((canRush && !rush.validity.valid) || early) {
+    show("rally-call",early ? "Rush can only start from " + clock(guide.rush.delay_seconds) + " onward." :
+         "Enter 0 to " + guide.rush.duration_seconds + " whole seconds of Rush.");
+    return;
+  }
+  const {meet,leave,spread} = planMarch(groups,seconds);
+  const at = t => now === null ? (t ? "in " + clock(t) : "now") : "at " + clock(now + t);
+  const names = plans.map(p => p.army.civ);
+  const calls = fields.map(({departure},i) => {
+    const name = names[i], same = names.indexOf(name) !== names.lastIndexOf(name);
+    departure.textContent = "Leave " + at(leave[i]) + " · " + groups[i].speed + " tiles/s";
+    return name + (same ? " #" + (names.slice(0,i).filter(n => n === name).length + 1) : "") +
+           " " + (now === null ? "+" : "") + clock((now ?? 0) + leave[i]);
+  });
+  show("march-note",seconds ? (seconds <= Math.min(...leave) ? "Rush expires before travel starts." :
+    seconds < meet ? "Rush expires on the way. The times include the slower finish." :
+    "Rush lasts through the scheduled arrival.") :
+    speed && !canRush ? "A full team of four has no elimination bonus." : "");
+  show("arrival-gap",spread >= 1 ? "Leaving together would put the first army about " +
+    plural(Math.round(spread),"second") + " ahead of the last." :
+    "Leaving together gets everyone there within a second.");
+  show("rally-call","Meet " + at(meet) + ". Leave " + calls.join(", ") + ". " + total + " soldiers.");
+}
+function updateTeam(own) {
+  const allies = Array.from(el("allies").children);
+  el("add-ally").hidden = allies.length >= 3;
+  const plans = [own];
+  for (const box of allies) {
+    const [civ,castles,count] = box.querySelectorAll(":scope > label > select,:scope > label > input");
+    const army = guide.armies[civ.selectedIndex];
+    const plan = muster(army, Number(castles.value), count, box.querySelector(".force"));
+    plans.push(plan);
+    box.querySelector("output").textContent = plan.time !== null ? clock(plan.time) : plan.title;
+  }
+  updateMatchups(plans);
+  const blocked = plans.flatMap((p,i) => p.time === null ?
+    [(i ? "Ally " + i : "You") + " (" + p.army.civ + ") · " + p.title + ". " + p.detail] : []);
+  const adjust = el("use-groups");
+  const timing = el("rally-timing"), now = el("match-clock");
+  timing.hidden = true;
+  show("rally-call","");
+  show("march-note","");
+  show("arrival-gap","");
+  el("rally-travel").hidden = !el("sync-arrival").checked;
+  for (const label of el("routes").querySelectorAll("small")) label.textContent = "";
+  now.setAttribute("aria-invalid","false");
+  adjust.hidden = true;
+  adjust.onclick = null;
+  if (!allies.length) {
+    show("team-result","");
+  } else if (blocked.length) {
+    el("team-result").replaceChildren(...blocked.map(text => node("div",text)));
+    if (plans.every(p => p.safe > 0)) {
+      const seconds = Math.max(...plans.map(p => p.safeTime));
+      const total = plans.reduce((n,p) => n + p.safe,0);
+      adjust.textContent = "Use smaller targets · " + num(total) + " soldiers by " + clock(seconds);
+      adjust.hidden = false;
+      adjust.onclick = () => {
+        for (const p of plans) p.input.value = p.safe;
+        updateArmy();
+        el("team-result").focus();
+      };
+    }
+  } else {
+    const ready = Math.max(...plans.map(p => p.time));
+    const total = plans.reduce((sum,p) => sum+p.target,0);
+    const wait = ready - own.time;
+    show("team-result","Ready together in " + clock(ready) + " · " + num(total) + " soldiers requested. " +
+       (wait ? "Your group has " + plural(wait,"second") + " to spare." : "Your group sets the pace."));
+    timing.hidden = false;
+    const raw = now.value.trim(), match = /^(\d{1,3}):([0-5]\d)$/.exec(raw);
+    if (raw && !match) {
+      el("rally-travel").hidden = true;
+      now.setAttribute("aria-invalid","true");
+      show("rally-call","Use minutes and seconds, for example 15:00.");
+    } else if (el("sync-arrival").checked) {
+      updateMarch(plans,match ? 60 * Number(match[1]) + Number(match[2]) : null,total);
+    } else {
+      const at = match ? "at " + clock(60 * Number(match[1]) + Number(match[2]) + ready) :
+                 ready ? "in " + clock(ready) : "now";
+      show("rally-call","Leave together " + at + " with " + num(total) + " soldiers. Which lane?");
+    }
+  }
+}
+el("add-ally").addEventListener("click", () => {
+  if (el("allies").childElementCount >= 3) return;
+  const box = node("div","","ally");
+  const civ = el("civ").cloneNode(true), castles = el("castles").cloneNode(true), count = el("count").cloneNode();
+  const used = new Set([el("civ").value, ...Array.from(el("allies").querySelectorAll("label:first-child select"),s => s.value)]);
+  civ.value = guide.armies.find(a => !used.has(a.civ)).civ;
+  castles.value = "4";
+  count.value = 24;
+  for (const [name,input] of [["Ally civilization",civ],["Living Castles",castles],["Soldier target",count]]) {
+    const label = node("label",name);
+    input.removeAttribute("id");
+    input.addEventListener("input",updateArmy);
+    label.append(input);
+    box.append(label);
+  }
+  const remove = node("button","Remove");
+  remove.addEventListener("click",() => { box.remove(); updateArmy(); el("add-ally").focus(); });
+  box.append(node("output"),remove);
+  addForce(box);
+  el("allies").append(box);
+  updateArmy();
+  civ.focus();
+});
+function updateArmy() {
+  const army = guide.armies[el("civ").selectedIndex];
+  const castles = Number(el("castles").value);
+  const mode = el("mode").value;
+  const own = muster(army,castles,el("count"),el("your-force"));
+  show("army-civ",army.civ + " · " + (mode === "ram" ? "RAM" : "Speed"));
+  show("army-unit",army.unit);
+  show("builders","First builder pair at " + plural(army.razes,"raze") +
+       " · Castle Age at " + army.castleKills + " kills · Imperial at " + army.imperialKills);
+  show("tactic",army.note);
+  show("gather-label",own.label);
+  show("waves",own.title);
+  show("calculation",own.detail);
+  el("modes").replaceChildren();
+  for (const key of ["speed","ram"]) {
+    const [cap,seconds,hp] = army[key], row = node("tr");
+    row.setAttribute("aria-current",key === mode);
+    row.append(node("th",key === "speed" ? "Speed" : "RAM"),node("td",seconds + "s"),
+               node("td",cap),node("td","+" + hp));
+    el("modes").append(row);
+  }
+  updateTeam(own);
+}
+addForce(el("your-force"));
+for (const id of ["civ","mode","castles","count","enemy","castle-defender","match-clock","sync-arrival","rush-left","lane-rush"]) {
+  el(id).addEventListener("input",updateArmy);
+}
+updateArmy();
+
+for (const army of guide.armies) {
+  el("target").add(new Option(army.civ + " · " + army.unit, army.id));
+}
+el("target").value = "239";
+for (const producer of [...new Set(guide.support.map(u => u.producer))].sort()) {
+  el("producer").add(new Option(producer,producer));
+}
+function updateSupport() {
+  const target = Number(el("target").value), building = el("producer").value;
+  const filter = el("search").value.trim().toLowerCase();
+  const rows = guide.support.filter(u => (!building || u.producer === building) &&
+     (u.unit.toLowerCase().includes(filter) || String(u.id) === filter));
+  rows.sort((a,b) => b.hits[target]-a.hits[target] || a.unit.localeCompare(b.unit));
+  show("support-note",rows.length ? plural(rows.length,"unit") + " · Highest estimated hit first" :
+       "No matching units. Try a shorter name or a different building.");
+  el("support-rows").replaceChildren();
+  const maxHit = Math.max(...guide.support.map(u => u.hits[target]));
+  for (const unit of rows) {
+    const row = node("tr"), label = node("th",unit.unit);
+    const producer = unit.producer + (unit.conditional ? " · Unverified" : "");
+    label.append(node("span"," · " + unit.id,"muted"),node("span",producer,"small-only"));
+    const hit = node("td"), meter = node("span","","meter"), bar = node("i");
+    meter.setAttribute("aria-hidden","true");
+    bar.style.width = (100*unit.hits[target]/maxHit) + "%";
+    meter.append(bar);
+    hit.append(meter,String(unit.hits[target]));
+    row.append(label,node("td",producer,"desktop"),node("td",unit.time+"s"),node("td",unit.hp),
+               node("td",unit.range,"desktop"),node("td",unit.reload+"s","desktop"),hit);
+    el("support-rows").append(row);
+  }
+}
+for (const id of ["search","producer","target"]) el(id).addEventListener("input",updateSupport);
+updateSupport();
+</script>
+</body>
+</html>

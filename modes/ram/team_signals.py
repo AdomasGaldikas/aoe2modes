@@ -137,9 +137,9 @@ def configure_team_signals(ctx):
             reference = post.reference_id
             label = (f"HELP P{color}" if item["signal"] == "help" else
                      f"ATTACK P{item['target']}" if item["signal"] == "attack" else
-                     f"P{item['target']} DON'T FEED")
+                     f"REGROUP P{item['target']}")
             protect.new_effect.change_object_name(source_player=0, selected_object_ids=[reference],
-                                                  message=f"{label} — P{color} TEAM SIGNAL")
+                                                  message=f"P{color} | {label}")
             protect.new_effect.change_object_player_color(
                 source_player=0, selected_object_ids=[reference],
                 player_color=int(ColorId(item["target"] - 1)),
@@ -148,11 +148,11 @@ def configure_team_signals(ctx):
             protect.new_effect.disable_unit_attackable(source_player=0, selected_object_ids=[reference])
             protect.new_effect.disable_object_deletion(source_player=0, selected_object_ids=[reference])
             function = f"ramSignalSelectP{color}E{item['event']}"
-            wrappers.append(f"void {function}() {{ ramRequestSignal({color}, {item['event']}); }}")
+            wrappers.append(f"void {function}() {{ ramSelectSignal({color}, {item['event']}); }}")
             for owner in range(1, 9):
-                press = ctx.tm.add_trigger(f"RAM Signal select — P{color} E{item['event']} W{owner}")
-                release = ctx.tm.add_trigger(f"RAM Signal release — P{color} E{item['event']} W{owner}",
-                                             enabled=0)
+                press = ctx.tm.add_trigger(f"RAM Signal select — P{color} E{item['event']} W{owner}",
+                                           looping=1)
+                press.new_condition.timer(timer=1)
                 press.new_condition.variable_value(variable=40 + color - 1, quantity=owner,
                                                     comparison=Comparison.EQUAL)
                 press.new_condition.variable_value(variable=32 + color - 1, quantity=1,
@@ -160,10 +160,6 @@ def configure_team_signals(ctx):
                 # The local-only Object Selected condition would desynchronize.
                 press.new_condition.object_selected_multiplayer(unit_object=reference, source_player=owner)
                 press.new_effect.script_call(message=function)
-                press.new_effect.activate_trigger(trigger_id=release.trigger_id)
-                release.new_condition.object_selected_multiplayer(unit_object=reference,
-                                                                  source_player=owner, inverted=1)
-                release.new_effect.activate_trigger(trigger_id=press.trigger_id)
         function = f"ramSignalDispatchP{color}"
         wrappers.append(f"bool {function}() {{ return(ramSignalCanDispatch({color})); }}")
         dispatch = ctx.tm.add_trigger(f"RAM Signal dispatch — P{color}", looping=1)
@@ -186,6 +182,9 @@ def configure_team_signals(ctx):
                 f"Deselect/reselect to repeat. {settings['cooldown_seconds']}s cooldown per player.",
     )
     for name, item in lines.items():
+        target = item["target"]
+        text = {"help": f"P{target} needs help!", "attack": f"Attack P{target} together!",
+                "feed": f"P{target}, regroup at home!"}[item["signal"]]
         for recipient in audience_for(item):
             for owner in range(1, 9):
                 playback = ctx.tm.add_trigger(
@@ -197,7 +196,7 @@ def configure_team_signals(ctx):
                     playback.new_condition.variable_value(variable=variable, quantity=quantity,
                                                           comparison=Comparison.EQUAL)
                 playback.new_effect.play_sound(source_player=owner, global_sound=True, sound_name=name)
-                playback.new_effect.send_chat(source_player=owner, message=f"[TEAM] {item['text']}")
+                playback.new_effect.send_chat(source_player=owner, message=f"[TEAM] {text}")
                 playback.new_effect.change_variable(variable=ack_base + recipient - 1,
                                                      quantity=1, operation=Operation.SET)
 
@@ -207,9 +206,9 @@ def configure_team_signals(ctx):
     })
     ctx.add_xs(source + "\n" + "\n".join(wrappers), label="RAM team-only map signals")
     ctx.message_manager.instructions += (
-        "\nTEAM SIGNALS: Each player has an outer signal island with eight colored Outposts. "
-        "Select HELP, ATTACK an enemy, or DON'T FEED for a teammate. Only your team receives "
-        f"the voice and text. Deselect/reselect to repeat; "
+        "\nTEAM SIGNALS\nSelect an Outpost on your signal island. HELP calls allies to your gate. "
+        "ATTACK marks an enemy and REGROUP asks one teammate to fall back. Only your team receives "
+        f"the voice and text. Deselect and reselect to repeat. "
         f"{settings['cooldown_seconds']}s personal cooldown. "
         "Commands are queued and holding a post selected does not repeat it."
     )

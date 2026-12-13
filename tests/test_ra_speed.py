@@ -36,6 +36,35 @@ def candidates(repo, tmp_path_factory):
     return result
 
 
+def test_speed_staged_mixed_forces(candidates):
+    from cba_muster_runtime import check_muster
+
+    check_muster(candidates["ra_speed"])
+
+
+def test_speed_private_wave_report(candidates, tmp_path):
+    from cba_report import check_report
+
+    check_report(candidates["ra_speed"], tmp_path)
+
+
+def test_speed_computers(candidates, tmp_path):
+    from cba_tactician import check_tactician
+
+    check_tactician(candidates["ra_speed"], tmp_path, ram=False)
+
+
+def _resolve_targets(rows):
+    # Progression retires obsolete triggers. Compare links by identity across
+    # the ID remap and fail on a dangling or out-of-range reference.
+    assert len({row["name"] for row in rows}) == len(rows)
+    for row in rows:
+        for kind, fields in (*row["conditions"], *row["effects"]):
+            if kind in ("trigger_active", "activate_trigger", "deactivate_trigger"):
+                assert 0 <= fields["trigger_id"] < len(rows)
+                fields["trigger_id"] = rows[fields["trigger_id"]]["name"]
+
+
 def test_speed_preserves_ra_map_units_players_and_every_gameplay_trigger(candidates, repo):
     base, speed = (snapshot(candidates[name]) for name in ("evolution_alpha", "ra_speed"))
     for field in ("map_size", "active_players", "terrain", "options"):
@@ -59,11 +88,26 @@ def test_speed_preserves_ra_map_units_players_and_every_gameplay_trigger(candida
     normal_spec, speed_spec = (registry.get(name, repo) for name in ("evolution_alpha", "ra_speed"))
     normal_name = f"{normal_spec.name} v{normal_spec.version}"
     speed_name = f"{speed_spec.name} v{speed_spec.version}"
+    _resolve_targets(base["triggers"])
+    _resolve_targets(speed["triggers"])
+    targets = {t["name"] for t in base["triggers"]
+               if any(k == "research_technology" and f["technology"] in {67, 68, 102, 103}
+                      for k, f in t["effects"])}
+    sources = {t["name"] for t in base["triggers"]
+               if any(k == "activate_trigger" and f["trigger_id"] in targets for k, f in t["effects"])}
+    assert len(targets) == 171 and len(sources) == 472
     variants = {trigger["name"]: trigger for trigger in speed["triggers"]}
+    assert {t["name"] for t in base["triggers"]} - variants.keys() == targets | sources
     assert set(variants) - {trigger["name"] for trigger in base["triggers"]} == {
         f"{prefix}Speed Rush HUD Team {team}"
         for team in (1, 2) for prefix in ("", "Show ", "Hide ")
-    } | {f"Assemble Scorpion Backup P{color}" for color in range(1, 9)}
+    } | {f"Assemble Scorpion Backup P{color}" for color in range(1, 9)} | {
+        f"Army report select S{color} W{owner}" for color in range(1, 9) for owner in range(1, 9)
+    } | {
+        f"CBA {label} W{owner}" for owner in range(1, 9)
+        for label in ("Opening", "Extra4", "Extra6", "Extra18", "Extra46", "Extra47", "Extra51",
+                      "Second", "Castle", "Imperial")
+    }
     original_claims = {t["name"]: t for t in base["triggers"] if t["name"].startswith("King Island S")}
     for color in range(1, 9):
         prep = variants[f"Assemble Scorpion Backup P{color}"]
@@ -76,11 +120,24 @@ def test_speed_preserves_ra_map_units_players_and_every_gameplay_trigger(candida
         effect, = prep["effects"]
         assert effect == ("script_call", {"string_id": -1, "message": f"cbaPrepareBackupP{color}"})
     for normal in base["triggers"]:
+        if normal["name"] in targets | sources:
+            continue
         variant = variants[normal["name"]]
         if normal["name"] == "XS SCRIPT":
             assert normal["attrs"] == variant["attrs"]
             continue
         expected = json.loads(json.dumps(normal).replace(normal_name, speed_name))
+        if normal["name"] == "Research Walls":
+            for factory, fields in expected["effects"]:
+                assert factory == "research_technology"
+                fields["force_research_technology"] = 1
+        if match := re.fullmatch(r"Center Kills S[1-8] W([1-8])", normal["name"]):
+            chat, tribute = expected["effects"]
+            assert tribute == ["tribute", {"quantity": 10, "tribute_list": 20, "source_player": 0,
+                                           "target_player": int(match[1])}]
+            chat[1]["message"] = "Center +10 kills | 3 min cooldown"
+            expected["effects"][-1] = ["modify_resource", {"quantity": 10, "tribute_list": 20,
+                                                          "source_player": int(match[1]), "operation": 2}]
         if match := re.fullmatch(r"Color Owner Detect S([1-8]) W[1-8]", normal["name"]):
             for factory, fields in expected["effects"]:
                 if factory == "change_variable" and fields["variable"] == 88 + int(match[1]):
@@ -161,6 +218,31 @@ def test_speed_only_shows_active_countdowns_and_includes_worker_roles(candidates
     assert castle_wave.count("cbaArmyHasRoom(worldPlayer, unitId)") == 32
 
 
+def test_speed_boosts_the_whole_castle_army_including_both_konnik_lives(candidates, repo):
+    from AoE2ScenarioParser.datasets.units import UnitInfo
+
+    speed = candidates["ra_speed"]
+    base = _load_build_module(registry.get("evolution_alpha", repo))
+    castle_ids = {unit for unit, _, _ in base.CIV_SPAWN_RULES.values()}
+    assert len(castle_ids) == 62
+    source = xs_source(speed).split("void cbaSpeedSetOwner(", 1)[1].split("void cbaSpeedTick()", 1)[0]
+    movement = list(map(int, re.findall(r"cMulAttribute, (\d+), cMovementSpeed,", source)))
+    reloads = list(map(int, re.findall(r"cMulAttribute, (\d+), cAttackReloadTime,", source)))
+    delays = [(int(unit), int(slot)) for unit, slot in re.findall(
+        r"cbaSpeedFrameDelay\(owner, (\d+), (\d+), enabled, reload\)", source,
+    )]
+    assert reloads == sorted(set(reloads))
+    assert movement == [*reloads, UnitInfo.TREBUCHET_PACKED.ID]
+    assert delays == [(unit, slot) for slot, unit in enumerate(reloads)]
+    # Mounted and dismounted, both weapons for Ratha and Immortal, upgraded Janissary.
+    assert castle_ids | {1225, 1227, 1252, 1253, 1740, 1761, 2102, 2175, 557} <= set(reloads)
+    assert not {4, 38, 74, 93, 1254, 1255, 1258, 1663, 1697, 1699}.intersection(movement)
+    assert "including dismounted Konniks" in speed.message_manager.instructions
+    for player in speed.player_manager.players[1:9]:
+        assert {1225, 1227, 1254, 1255} <= set(player.disabled_units)
+        assert not {1252, 1253}.intersection(player.disabled_units)
+
+
 def test_speed_passes_strict_serialized_audit(candidates):
     report = audit_scenario(candidates["ra_speed"])
     assert report.errors == report.warnings == [], report
@@ -171,6 +253,13 @@ def test_speed_emitted_state_machine_handles_losses_refresh_expiry_and_independe
 ):
     source = xs_source(candidates["ra_speed"])
     runtime = "// RA Speed Rush:" + source.split("// RA Speed Rush:", 1)[1].split("void cbaCreateWave(", 1)[0]
+    notices = source.split("// CBA_HERO_NOTICES_BEGIN", 1)[1].split("// CBA_HERO_NOTICES_END", 1)[0]
+    functions, rule = notices.split("rule cbaHeroUpdates", 1)
+    assert "active" in rule and "minInterval 1" in rule and "cbaHeroNotices();" in rule
+    assert "cbaHeroNotices" not in xs_source(candidates["evolution_alpha"])
+    runtime += functions
+    runtime = runtime.replace("for (cursor = 0; < xsArrayGetSize(gRaSpeedRefs))",
+                              "for (int cursor = 0; cursor < xsArrayGetSize(gRaSpeedRefs); ++cursor)")
     runtime = re.sub(r"for \((\w+) = (\d+); <= (\d+)\)",
                      lambda m: f"for (int {m[1]} = {m[2]}; {m[1]} <= {m[3]}; ++{m[1]})", runtime)
     harness = (repo.root / "tests/ra_speed_runtime.cpp").read_text()
@@ -208,14 +297,30 @@ def test_speed_rejects_invalid_settings(field, value, repo, tmp_path):
 
 
 @pytest.mark.parametrize("mode", ["evolution_alpha", "ra_speed"])
-def test_same_type_selection_initializes_every_runtime_owner_and_future_type(
+def test_only_speed_groups_male_and_female_villagers_across_jobs_for_every_owner(
     candidates, mode, tmp_path, cpp_compiler,
 ):
+    from AoE2ScenarioParser.datasets.units import UnitInfo
+
+    workers = {unit.ID for unit in UnitInfo.vils()}
+    # The stock dataset includes 27 worker forms. Pin the ordinary reward pair
+    # and the two jobs common to CBA independently of the renderer's enum query.
+    assert len(workers) == 27
+    assert {83, 293, 118, 212, 156, 222} <= workers
+    grouped = workers if mode == "ra_speed" else set()
     source = xs_source(candidates[mode])
     marker = "int objectCount = xsGetPlayerNumberOfObjects(worldPlayer);"
     assert source.count(marker) == 1
     initialization = marker + source.split(marker, 1)[1].split("cbaRefreshCombatValues(worldPlayer);", 1)[0]
     assert "xsEffectAmount(cSetAttribute, objectId, 140, 255, worldPlayer);" in initialization
+    # Rush transitions and reward triggers must leave the owner's selection rules alone.
+    writes = r"xsEffectAmount\s*\(\s*\w+\s*,\s*[^,]+,\s*140\s*,"
+    assert len(re.findall(writes, source)) == len(re.findall(writes, initialization)) == 1 + len(grouped)
+    assert not any(
+        effect.object_attributes == 140
+        for trigger in candidates[mode].trigger_manager.triggers
+        for effect in trigger.effects
+    )
     initialization = re.sub(r"for \((\w+) = (\d+); < (\w+)\)",
                             lambda m: f"for (int {m[1]} = {m[2]}; {m[1]} < {m[3]}; ++{m[1]})",
                             initialization)
@@ -224,16 +329,22 @@ def test_same_type_selection_initializes_every_runtime_owner_and_future_type(
     harness = r'''
 #include <cassert>
 #include <map>
+#include <set>
 #include <tuple>
 constexpr int cSetAttribute = 0;
 constexpr int cFoodCost = 103, cWoodCost = 104, cGoldCost = 105, cStoneCost = 106;
+const std::set<int> villagers = {GROUPED_TYPES};
 std::map<std::tuple<int,int,int>, float> writes;
-int xsGetPlayerNumberOfObjects(int owner) { return 2400 + owner * 3; }
+int xsGetPlayerNumberOfObjects(int owner) { return owner == 7 ? 1892 : 2400 + owner * 3; }
 void xsEffectAmount(int operation, int type, int attribute, float value, int owner) {
     assert(operation == cSetAttribute && owner >= 1 && owner <= 8);
     assert(attribute == 140 || (attribute >= 103 && attribute <= 106));
     assert(type >= 0 && type < xsGetPlayerNumberOfObjects(owner));
-    assert(writes.emplace(std::make_tuple(owner, type, attribute), value).second);
+    auto result = writes.emplace(std::make_tuple(owner, type, attribute), value);
+    if (!result.second) {
+        assert(attribute == 140 && villagers.count(type) && result.first->second == 255 && value == 1);
+        result.first->second = value;
+    }
 }
 void initialize(int worldPlayer) {
 // INITIALIZATION
@@ -242,13 +353,14 @@ int main() {
     for (int owner : {7, 2, 5, 8, 3, 1, 4, 6}) initialize(owner);
     for (int owner = 1; owner <= 8; ++owner) {
         for (int type = 0; type < xsGetPlayerNumberOfObjects(owner); ++type) {
-            assert(writes.at({owner, type, 140}) == 255);
+            assert(writes.at({owner, type, 140}) == (villagers.count(type) ? 1 : 255));
             for (int cost = 103; cost <= 106; ++cost) assert(writes.at({owner, type, cost}) == 0);
         }
     }
 }
 '''
     cpp = tmp_path / "selection.cpp"
+    harness = harness.replace("GROUPED_TYPES", ", ".join(map(str, sorted(grouped))))
     cpp.write_text(harness.replace("// INITIALIZATION", initialization))
     binary = tmp_path / ("selection.exe" if os.name == "nt" else "selection")
     result = subprocess.run([*cpp_compiler, "-std=c++17", "-Wall", "-Werror", str(cpp), "-o", str(binary)],
@@ -286,8 +398,70 @@ def test_current_hero_roster_removes_archer_and_subotai_and_unlocks_harald_at_80
     assert sum(bool(re.fullmatch(r"Hero Milestone S[1-8] W[1-8] K800", t.name))
                for t in scenario.trigger_manager.triggers) == 64
     instructions = scenario.message_manager.instructions
-    assert "800 Harald Hardrada" in instructions
+    expected = "800-999 | Harald Hardrada every 5s" if mode == "ra_speed" else "800 Harald Hardrada"
+    assert expected in instructions
     assert "Archer of the Eyes" not in instructions and "Subotai" not in instructions
+
+
+def test_speed_hero_guide_and_messages_match_every_native_spawn_stream(candidates):
+    from collections import Counter
+
+    from AoE2ScenarioParser.datasets.conditions import ConditionId
+    from AoE2ScenarioParser.datasets.effects import EffectId
+    from AoE2ScenarioParser.datasets.trigger_lists import Attribute, DamageClass, Operation
+
+    from ascendants_runtime import logical_effects
+
+    scenario = candidates["ra_speed"]
+    guide = scenario.message_manager.instructions
+    assert "0-199 | Starting commander only" in guide
+    assert "Bonuses apply to new arrivals only" in guide
+    # Actual CBA triggers include an inclusive lower and an exclusive upper limit.
+    labels = {200: (200, "Robin Hood"), 400: (168, "Theodoric the Goth"), 600: (424, "Charles Martel"),
+              800: (426, "Harald Hardrada"), 1000: (731, "Genghis Khan"), 1500: (731, "Genghis Khan"),
+              2000: (731, "Super Khan"), 2501: (731, "Veteran Khan"), 3001: (731, "Elite Khan"),
+              3500: (731, "Elite Khan"), 5000: (731, "Dual Elite Khans")}
+    rows = re.findall(r'if \(tier == (\d+)\) xsChatData\("<YELLOW>([^"]+)"\);', xs_source(scenario))
+    assert [int(lower) for lower, _ in rows] == list(labels)
+    messages = {int(lower): message for lower, message in rows}
+    streams = Counter()
+    for trigger in scenario.trigger_manager.triggers:
+        match = re.fullmatch(r"Hero (?:Milestone|Boost K\d+[AB]?) S([1-8]) W([1-8])(?: K\d+)?", trigger.name)
+        if not match:
+            continue
+        color, owner = map(int, match.groups())
+        kills = [c for c in trigger.conditions if c.condition_type == ConditionId.ACCUMULATE_ATTRIBUTE
+                 and c.attribute == Attribute.UNITS_KILLED]
+        assert all(c.source_player == owner for c in kills)
+        lo, = [c.quantity for c in kills if not c.inverted]
+        hi = [c.quantity for c in kills if c.inverted]
+        band = f"{lo:,}-{hi[0] - 1:,}" if hi else f"{lo:,}+"
+        hero, title = labels[lo]
+        text = messages[lo]
+        assert text.startswith(f"{band} kills | {title}")
+        assert len(text) <= 115
+        if hi:
+            assert text.endswith(f" at {hi[0]:,}")
+        shown = text.rsplit(" | ", 1)[0] if hi else text
+        assert "\r" + shown.replace(" kills | ", " | ") + "\r" in guide
+        timer, = [c.timer for c in trigger.conditions if c.condition_type == ConditionId.TIMER]
+        assert f"every {timer}s" in shown
+        effects = list(logical_effects(scenario, trigger))
+        birth, = [e for e in effects if e.effect_type == EffectId.CREATE_OBJECT]
+        assert birth.object_list_unit_id == hero
+        for effect in effects:
+            if effect.effect_type == EffectId.CHANGE_OBJECT_HP:
+                assert effect.operation == Operation.ADD and f"+{effect.quantity} HP" in shown
+            if effect.effect_type == EffectId.CHANGE_OBJECT_ATTACK:
+                assert effect.operation == Operation.ADD
+                assert effect.armour_attack_class == DamageClass.BASE_PIERCE
+                assert f"+{effect.armour_attack_quantity} pierce attack" in shown
+            if effect.effect_type == EffectId.CHANGE_OBJECT_RANGE:
+                assert effect.operation == Operation.SET and f"{effect.quantity} range" in shown
+        streams[color, owner, lo] += 1
+    assert streams == {(c, o, tier): 2 if tier == 5000 else 1
+                       for c in range(1, 9) for o in range(1, 9) for tier in labels}
+
 
 def test_speed_embeds_every_reviewed_castle_army_and_leaves_normal_ra_independent(candidates, repo):
     import tomllib

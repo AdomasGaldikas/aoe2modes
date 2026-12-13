@@ -12,13 +12,16 @@ from __future__ import annotations
 import math
 import random
 from copy import deepcopy
-from statistics import median
+from statistics import mean, median
 
 
 def _numeric_keys(unit):
     result = deepcopy(unit)
     for field in ("attack", "armour"):
         result[field] = {int(k): v for k, v in result[field].items()}
+    if extra := result.get("secondary_profile"):
+        extra["attack"] = {int(k): v for k, v in extra["attack"].items()}
+    result.setdefault("bonus_damage_resistance", 0.0)
     result.setdefault("population_per_body", 1.0)
     # Bit 1 is native armour bypass on Leitis and Composite Bowmen. Explicit
     # IDs retain correct screening when older measured inputs lack this byte.
@@ -67,6 +70,14 @@ def apply_passive_technologies(snapshot, startup_techs=None, age="feudal"):
                 continue
             did_apply = False
             for command in effects[tech["effect_id"]]["commands"]:
+                # Chemistry also upgrades the arrow definition. A projectile
+                # upgrade is independent of stat changes to its shooter.
+                if command["type"] == 3 and command["a"] >= 0:
+                    for field in ("projectile", "secondary_projectile"):
+                        if unit.get(field) == command["a"]:
+                            unit[field] = command["b"]
+                            did_apply = True
+                    continue
                 if command["a"] != unit["unit_id"] and not (
                     command["a"] == -1 and command["b"] == unit["class"]
                 ):
@@ -76,9 +87,16 @@ def apply_passive_technologies(snapshot, startup_techs=None, age="feudal"):
                     unsupported.append({"technology": tech_id, **command})
                     continue
                 if attr in (8, 9):
-                    cls = int(value) // 256
-                    amount = value - cls * 256
+                    # A negative packed command is a penalty to the same
+                    # positive class, e.g. -769 is -1 pierce armour.
+                    cls = abs(int(value)) // 256
+                    amount = math.copysign(abs(value) - cls * 256, value)
                     field = "armour" if attr == 8 else "attack"
+                    # DE's Forging leaves the Ballista Elephant's absent melee
+                    # class absent. Adding/multiplying an existing entry and
+                    # setting an entry explicitly are distinct operations.
+                    if cls not in unit[field] and kind != 0:
+                        continue
                     old = unit[field].get(cls, 0)
                     unit[field][cls] = amount if kind == 0 else (old + amount if kind == 4 else old * amount)
                 else:
@@ -90,10 +108,11 @@ def apply_passive_technologies(snapshot, startup_techs=None, age="feudal"):
                         12: "range",
                         16: "projectile",
                         22: "splash",
+                        24: "bonus_damage_resistance",
                     }.get(attr)
                     if field is None:
                         # Noncombat attributes/costs are not part of the screen.
-                        if attr in (24, 59, 60, 61, 63, 100, 101, 102, 103, 104, 105, 106):
+                        if attr in (59, 60, 61, 63, 100, 101, 102, 103, 104, 105, 106):
                             unsupported.append({"technology": tech_id, **command})
                         continue
                     if field == "accuracy" and kind != 5:
@@ -108,6 +127,11 @@ def apply_passive_technologies(snapshot, startup_techs=None, age="feudal"):
     return rows
 
 
+# DE update 61321. Check armour tags because mounted siege can be classed
+# as cavalry. These tags cover buildings, ships and siege in the CBA roster.
+ARMOURED_TARGETS = frozenset((11, 16, 20, 21))
+
+
 def hit_damage(attacker, defender):
     """Native matching armour classes; absent bonus classes do not take damage."""
     damage = 0.0
@@ -120,29 +144,72 @@ def hit_damage(attacker, defender):
             or attacker.get("ignore_armour")
             or bool(attacker.get("break_off_combat", 0) & 1)
             or attacker.get("unit_id") in (1236, 1802)
-        ):
+        ) and ARMOURED_TARGETS.isdisjoint(defender["armour"]):
             armour = 0
-        damage += max(0.0, attack - armour)
-    return max(1.0, damage)
+        component = max(0.0, attack - armour)
+        if kind not in (3, 4):
+            component *= 1.0 - defender.get("bonus_damage_resistance", 0.0)
+        damage += component
+    # Strip binary32 noise from percentage bonuses before exporting the hit tables.
+    return max(1.0, round(damage, 6))
 
 
-def damage_per_second(attacker, defender, screened=False):
-    damage = hit_damage(attacker, defender)
-    shots = max(1.0, attacker.get("projectiles", 1.0))
-    # Secondary arrows usually carry reduced native projectile damage. Avoid
-    # treating all Chu Ko Nu/Organ Gun arrows as full-strength primary attacks.
-    damage += max(0, shots - 1) * 1.0
+def team_with_attacks(team):
+    """Apply each measured team effect once, only to its allies and to existing classes."""
+    sources = {u["team_bonus"]: u["team_attacks"] for u in team if u.get("team_attacks")}
+    if not sources:
+        return list(team)
+    result = []
+    for unit in team:
+        attack = unit["attack"].copy()
+        for grants in sources.values():
+            for grant in grants:
+                kind = grant["attack_class"]
+                if unit["unit_id"] in grant["unit_ids"] and kind in attack:
+                    attack[kind] += grant["amount"]
+        result.append(dict(unit, attack=attack))
+    return result
+
+
+# Sensitivities, not engine constants. Each pair gives the share of misses
+# finding another body and extra contacts for a projectile crossing a line.
+FORMATIONS = {"loose": (0.15, 0), "mixed": (0.35, 1), "packed": (0.55, 2)}
+
+
+def volley_damage(attacker, defender, *, crowded=False, formation="mixed", all_landed=False):
+    """One volley into like targets. Isolate direct hits from uncertain group geometry."""
+    recover, extra_contacts = FORMATIONS[formation] if crowded else (0.0, 0)
+    # Zero accuracy on an Organ Gun means dispersion. Retain a small
+    # direct-contact floor and vary the chance of finding another body.
+    accuracy = 1.0 if all_landed else max(0.05, min(1.0, attacker.get("accuracy", 1)))
+
+    def contribution(shooter, profile):
+        profile = profile or {}
+        indirect = 1.0 if profile.get("smart_mode", 0) & 2 else 0.5
+        through = extra_contacts if profile.get("hit_mode") == profile.get("vanish_mode") == 1 else 0
+        weight = accuracy * (1 + through * indirect) + (1 - accuracy) * recover * indirect
+        return hit_damage(shooter, defender) * weight
+
+    primary = contribution(attacker, attacker.get("projectile_profile"))
+    extras = max(0, attacker.get("projectiles", 1.0) - 1)
+    if not extras:
+        return primary
+    if profile := attacker.get("secondary_profile"):
+        return primary + extras * contribution(profile, profile)
+    if attacker.get("unit_id") == 1001 and attacker.get("secondary_projectile") == -1:
+        return primary * (1 + extras)
+    raise ValueError("Missing secondary attack profile. Refresh the Castle combat inputs.")
+
+
+def damage_per_second(attacker, defender, screened=False, *, formation="mixed"):
+    damage = volley_damage(attacker, defender, crowded=screened, formation=formation)
     if attacker.get("splash", 0) > 0:
         # At most one extra average target; actual density/terrain remain a limit.
         damage *= 1 + min(1.0, attacker["splash"] * 0.8) * max(
             0.0, min(1.0, attacker.get("splash_damage", 1.0))
         )
-    accuracy = max(0.05, min(1.0, attacker.get("accuracy", 1)))
-    # In packed team fights missed primary shots can still hit another enemy.
-    if screened and attacker.get("range", 0) >= 2:
-        accuracy += (1 - accuracy) * 0.35
     reload = max(0.1, attacker["reload"])
-    base = damage * accuracy / reload
+    base = damage / reload
     # Damage-charge types 1/3 have measurable capped opening and sustained charge.
     # Other native charge types are deliberately inventoried, not misread as damage.
     charge = 0.0
@@ -210,6 +277,8 @@ def with_rules(units, rules):
             raise ValueError("Army caps and spawn intervals must be positive integers")
         result[civ]["cap"], result[civ]["seconds"] = cap, seconds
         result[civ]["hp"] += row.get("hit_points_bonus", 0)
+        if row.get("melee_armour_bonus", 0):
+            result[civ]["armour"][4] += row["melee_armour_bonus"]
     return result
 
 
@@ -239,6 +308,8 @@ def simulate_teams(
     contact_mode="frontal",
     muster_seconds=None,
     castles=4,
+    formation="mixed",
+    frontage_basis="bodies",
 ):
     """Simultaneous cohort attrition, explicit frontage and kill-feed accounting.
 
@@ -251,7 +322,18 @@ def simulate_teams(
         raise ValueError("Two nonempty teams and positive simulation timing/frontage required")
     if contact_mode not in {"frontal", "wide"}:
         raise ValueError("contact_mode must be frontal or wide")
-    teams = [list(left), list(right)]
+    if formation not in FORMATIONS:
+        raise ValueError("Unknown target formation")
+    if frontage_basis not in {"bodies", "width"}:
+        raise ValueError("frontage_basis must be bodies or width")
+    needed_bodies = max(1, FORMATIONS[formation][1])
+    teams = [team_with_attacks(side) for side in (left, right)]
+    # Test a fixed length of front measured in ordinary infantry widths.
+    # A 0.15 radius Karambit uses three quarters of a 0.20 radius infantry slot.
+    widths = [[
+        (u.get("collision", 0.2) / 0.2 if frontage_basis == "width" else 1.0) if u["range"] < 2 else 0.0
+        for u in team
+    ] for team in teams]
     limits = [[unit_limit(u, cap_basis) for u in team] for team in teams]
     populations = [[limit if full_start else 0.0 for limit in side] for side in limits]
     if muster_seconds is not None:
@@ -273,7 +355,8 @@ def simulate_teams(
     dps = [
         [
             [
-                tuple(damage_per_second(attacker, defender, screened) for screened in (False, True))
+                tuple(damage_per_second(attacker, defender, crowded, formation=formation)
+                      for crowded in (False, True))
                 for defender in teams[1 - side]
             ]
             for attacker in team
@@ -293,8 +376,12 @@ def simulate_teams(
             ]
             if not targets:
                 continue
-            enemy_speed = sum(u["speed"] * n for _, u, n in targets) / sum(n for _, _, n in targets)
-            melee_total = sum(populations[side][i] for i, u in enumerate(teams[side]) if u["range"] < 2)
+            enemy_count = sum(n for _, _, n in targets)
+            enemy_speed = sum(u["speed"] * n for _, u, n in targets) / enemy_count
+            # No indirect hits against a single survivor. Fade out partial
+            # contacts as a continuous cohort drops below a complete line.
+            crowded = max(0.0, min(1.0, (enemy_count - 1.0) / needed_bodies))
+            melee_total = sum(n * w for n, w in zip(populations[side], widths[side], strict=True))
             contacts = (
                 frontage
                 * (2 if contact_mode == "wide" else 1)
@@ -316,9 +403,10 @@ def simulate_teams(
                     if front:
                         target_pool = front
                 total = sum(n for _, _, n in target_pool)
-                screened = int(ranged and melee_total > 1)
                 for j, defender, amount in target_pool:
-                    dealt = active * dps[side][i][j][screened] * amount / total * step
+                    direct, group = dps[side][i][j]
+                    rate = direct + (group - direct) * crowded if ranged else direct
+                    dealt = active * rate * amount / total * step
                     losses[enemy][j] += dealt / defender["hp"]
         for side in (0, 1):
             for i, unit in enumerate(teams[side]):
@@ -359,6 +447,61 @@ def simulate_teams(
         "cap_basis": cap_basis,
         "contact_mode": contact_mode,
         "full_start": full_start,
+    }
+
+
+def compare_team_slot(
+    units, *, attackers=None, muster=100, castles=4, rounds=1, seed=1212, contact="frontal",
+    formation="mixed", cap_basis="bodies", frontage_basis="bodies",
+):
+    """Rotate each Castle army through the same position with fixed allies and opponents.
+
+    Each round places every civilization in every supporting position exactly once.
+    The focal slot deliberately permits mirror picks so that swapping it cannot
+    change any other pick. An explicit attacking roster represents three vs four.
+    """
+    if len(units) < 7 or rounds < 1:
+        raise ValueError("A comparison needs at least seven civilizations and one full round")
+    if attackers is not None and attackers.keys() != units.keys():
+        raise ValueError("The Rush and defending rosters must cover the same civilizations")
+    own = units if attackers is None else attackers
+    ally_count = 3 if attackers is None else 2
+    rng = random.Random(seed)
+    margins = {civ: [] for civ in units}
+    health = {civ: [] for civ in units}
+    for _ in range(rounds):
+        order = rng.sample(sorted(units), len(units))
+        ring = order + order
+        for start in range(len(order)):
+            picks = ring[start:start + 7]
+            allies = [own[civ] for civ in picks[:ally_count]]
+            opponents = [units[civ] for civ in picks[3:]]
+            for civ, unit in own.items():
+                team = [unit, *allies]
+                fight = simulate_teams(
+                    team, opponents, seconds=35, muster_seconds=muster, castles=castles,
+                    contact_mode=contact, formation=formation, cap_basis=cap_basis,
+                    frontage_basis=frontage_basis,
+                )
+                fractions = []
+                for side, lineup in enumerate((team, opponents)):
+                    pairs = zip(fight["starting_units"][side], lineup, strict=True)
+                    initial_hp = sum(n * entry["hp"] for n, entry in pairs)
+                    if initial_hp <= 0:
+                        raise ValueError("Gather long enough for both teams to field an army")
+                    fractions.append(fight["remaining_hp"][side] / initial_hp)
+                margins[civ].append(fight["kills"][0] - fight["kills"][1])
+                health[civ].append(100 * (fractions[0] - fractions[1]))
+
+    # Subtract the same-lineup average. Each focal pick had identical support
+    # and opposition, so averaging over the contexts first is equivalent.
+    margin_baseline = mean(mean(group) for group in margins.values())
+    health_baseline = mean(mean(group) for group in health.values())
+    return {
+        "lineups_per_unit": len(units) * rounds,
+        "engagements": len(units) ** 2 * rounds,
+        "kill_margin_delta": {c: round(mean(values) - margin_baseline, 4) for c, values in margins.items()},
+        "hp_margin_delta_pp": {c: round(mean(values) - health_baseline, 4) for c, values in health.items()},
     }
 
 
@@ -491,7 +634,7 @@ def review_saved_inputs(
         "civilization_count": len(units),
         "assumptions": review["screen_assumptions"]
         + [
-            "Native military-cap accounting is unverified; body/population bases are separate sensitivities.",
+            "Observed Karambits take one military slot each. Population weighting is a sensitivity test.",
             "Fresh starts contain no ordinary units; replacements approximate four-Castle waves.",
             "Paired rounds equalize lineup positions; opponent coverage and human micro are not exhaustive.",
             "Deaths feed equal native kills; the screen does not change progression or add a kill ledger.",

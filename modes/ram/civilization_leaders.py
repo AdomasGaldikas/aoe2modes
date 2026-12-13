@@ -94,7 +94,8 @@ def _profiles(settings: dict) -> dict:
     integer_bounds = {"hit_points": (1, 32767), "attack": (1, 32767),
                       "melee_armour": (0, 32767), "pierce_armour": (0, 32767),
                       "accuracy_percent": (1, 100)}
-    scalar_bounds = {"reload_seconds": (0.1, 60), "range": (1, 20), "speed": (0.1, 3)}
+    scalar_bounds = {"reload_seconds": (0.1, 60), "release_seconds": (0.01, 2),
+                     "range": (1, 20), "speed": (0.1, 3)}
     fields = set(integer_bounds) | set(scalar_bounds)
     for role, profile in profiles.items():
         if not isinstance(profile, dict) or set(profile) != fields:
@@ -107,6 +108,8 @@ def _profiles(settings: dict) -> dict:
                 raise ValueError(f"Leader combat profile out of bounds: {role}/{key}")
             if key in integer_bounds and type(value) is not int:
                 raise ValueError(f"Leader combat profile requires integer: {role}/{key}")
+        if profile["release_seconds"] >= profile["reload_seconds"]:
+            raise ValueError(f"Leader release must precede reload: {role}")
     if profiles["ranged"] != profiles["ranged_cavalry"]:
         raise ValueError("Ranged leader profiles must share identical starting combat values")
     return profiles
@@ -141,8 +144,23 @@ def _native_visuals(unit) -> dict:
 
 def _copy_counter_template(clone, original_khan) -> None:
     clone.class_ = original_khan.class_
+    clone.collision_size_x = original_khan.collision_size_x
+    clone.collision_size_y = original_khan.collision_size_y
+    clone.terrain_restriction = original_khan.terrain_restriction
     clone.type_50.armours = deepcopy(original_khan.type_50.armours)
     clone.type_50.base_armor = original_khan.type_50.base_armor
+    clone.type_50.interrupt_frame = original_khan.type_50.interrupt_frame
+    clone.type_50.garrison_firepower = original_khan.type_50.garrison_firepower
+
+
+def _release_frame(graphic, seconds: float) -> int:
+    """Select the nearest whole frame on this actor's original attack animation."""
+    if graphic is None or not math.isfinite(graphic.frame_duration) or graphic.frame_duration <= 0:
+        raise ValueError("Leader attack graphic needs a positive frame duration")
+    frame = round(seconds / graphic.frame_duration)
+    if not 0 < frame < graphic.frame_count:
+        raise ValueError("Leader release is outside the attack animation")
+    return frame
 
 
 def _normalise_ranged_stats(clone, profile: dict) -> None:
@@ -150,7 +168,11 @@ def _normalise_ranged_stats(clone, profile: dict) -> None:
     combat = clone.type_50
     clone.hit_points = profile["hit_points"]
     clone.speed = float(profile["speed"])
-    clone.line_of_sight = max(clone.line_of_sight, float(profile["range"]) + 2.0, 7.0)
+    clone.line_of_sight = float(profile["range"]) + 2.0
+    clone.bird.search_radius = float(profile["range"]) + 1.0
+    # Attribute 63 also carries the Composite Bowman's armour bypass. Keeping
+    # the native attack animation must not grant its donor's special abilities.
+    combat.break_off_combat = 0
     attack_type = type(combat.attacks[0])
     combat.attacks = [attack_type(class_=3, amount=profile["attack"])]
     combat.reload_time = combat.displayed_reload_time = float(profile["reload_seconds"])
@@ -303,6 +325,8 @@ def package_civilization_leaders(dataset_bytes: bytes, mode_dir: Path) -> tuple[
         profile = profiles[role]
         main_class = 3
         _normalise_ranged_stats(clone, profile)
+        graphic = data.graphics[combat.attack_graphic]
+        combat.frame_delay = _release_frame(graphic, profile["release_seconds"])
         if civ_id in generated:
             clone.selection_sound = original_khan.selection_sound
         if selection_enabled:
@@ -329,6 +353,14 @@ def package_civilization_leaders(dataset_bytes: bytes, mode_dir: Path) -> tuple[
             "native_visuals_and_wwise_selection_fallback_preserved": True,
             "minimum_range": combat.min_range, "accuracy_percent": combat.accuracy_percent,
             "line_of_sight": clone.line_of_sight,
+            "search_radius": clone.bird.search_radius,
+            "collision_size": [clone.collision_size_x, clone.collision_size_y],
+            "terrain_restriction": clone.terrain_restriction,
+            "combat_ability": combat.break_off_combat,
+            "donor_combat_ability": donor.type_50.break_off_combat,
+            "donor_release_seconds": donor.type_50.frame_delay * graphic.frame_duration,
+            "release_frame": combat.frame_delay,
+            "release_seconds": combat.frame_delay * graphic.frame_duration,
             "population_cost": sum(cost.amount for cost in c.resource_costs if cost.type == 4),
             "population_storages": [
                 {"type": storage.type, "amount": storage.amount, "flag": storage.flag}
@@ -350,6 +382,20 @@ def package_civilization_leaders(dataset_bytes: bytes, mode_dir: Path) -> tuple[
     for civ in reloaded.civs:
         if len(civ.units) != reserved + 1 or civ.units[-1].id != reserved:
             raise ValueError("Leader clone table append was not serialized correctly")
+        commander, template = civ.units[-1], civ.units[GENGHIS_ID]
+        weapon = commander.type_50
+        animation = reloaded.graphics[weapon.attack_graphic]
+        common = profiles["ranged"]
+        if (weapon.break_off_combat != 0
+                or not math.isclose(commander.line_of_sight, common["range"] + 2, abs_tol=1e-5)
+                or not math.isclose(commander.bird.search_radius, common["range"] + 1, abs_tol=1e-5)
+                or commander.collision_size_x != template.collision_size_x
+                or commander.collision_size_y != template.collision_size_y
+                or commander.terrain_restriction != template.terrain_restriction
+                or weapon.garrison_firepower != template.type_50.garrison_firepower
+                or weapon.interrupt_frame != template.type_50.interrupt_frame
+                or weapon.frame_delay != _release_frame(animation, common["release_seconds"])):
+            raise ValueError("Serialized leader retained donor combat mechanics")
         if (_population_storage_snapshot(civ.units[-1].resource_storages)
                 != _population_storage_snapshot(civ.units[GENGHIS_ID].resource_storages)):
             raise ValueError("Serialized leader population storage differs from original Khan")
@@ -387,7 +433,8 @@ def package_civilization_leaders(dataset_bytes: bytes, mode_dir: Path) -> tuple[
     }
     text = ["RAM CIVILIZATION LEADERS", "", f"Reserved leader object ID: {reserved}",
             "Native bow/crossbow/firearm appearances and weapons; identical starting combat profiles.",
-            "Range, accuracy and movement speed are equal; original movement/weapon animations survive.",
+            "Range, sight, collision and movement speed are shared across commanders.",
+            "Each original attack animation releases on the nearest frame to the shared target time.",
             "Generated national selection replies use the existing leader role groups.",
             "Native donor Wwise selection fallbacks are preserved.",
             f"Move and attack order replies muted: {'yes' if selection_enabled else 'no'}.",

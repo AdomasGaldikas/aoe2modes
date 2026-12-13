@@ -43,6 +43,33 @@ def test_repackage_identical_or_partial_tree_is_idempotent(packaged):
     assert marker.stat().st_ino == old_inode and marker.stat().st_mtime_ns == old_mtime
 
 
+def test_control_manifest_reports_the_two_actual_changes_and_preserves_beta(packaged):
+    package, mode, control, dataset, output, folder, archive, original = packaged
+    settings = ROOT / "modes/cba-frontline-trial.toml"
+    (mode.parent / settings.name).write_bytes(settings.read_bytes())
+    config = mode / "mode.toml"
+    prefix, balance = config.read_text().split("[civilization_balance]", 1)
+    balance = balance.replace("enabled = false", "enabled = true", 1)
+    config.write_text(prefix + "[civilization_balance]" + balance)
+    trial = mode.parent / "CBA Hero 4v4 RAM v0.14.0.aoe2scenario"
+    trial.write_bytes(b"trial scenario fixture")
+    control_bytes = archive.read_bytes()
+    with pytest.raises(ValueError, match="exact RAM frontline control"):
+        package.package_mod(control, dataset, output, mode, frontline_control=True)
+    directory, new_zip, new = package.package_mod(trial, dataset, output, mode, frontline_control=True)
+    assert folder != directory and new_zip != archive and archive.read_bytes() == control_bytes
+    assert (directory / "resources/_common/scenario" / trial.name).read_bytes() == trial.read_bytes()
+    assert json.loads((output / "RAM-v0.14.0-manifest.json").read_bytes()) == new
+    before, after = (
+        {r["civilization"]: r for r in m["civilization_balance"]["adjustments"]} for m in (original, new)
+    )
+    assert len(before) == len(after) == 62
+    assert {c for c in before if before[c] != after[c]} == {4, 29}
+    assert before[4]["hit_points_bonus"] == 4 and before[29]["hit_points_bonus"] == 8
+    assert before[29]["melee_armour_bonus"] == 1
+    assert after[4]["hit_points_bonus"] == 8 and "melee_armour_bonus" not in after[29]
+
+
 @pytest.mark.parametrize("conflict", ["extra", "changed", "directory", "symlink", "archive", "manifest"])
 def test_repackage_rejects_conflicts_before_any_output_writes(packaged, tmp_path, conflict):
     package, mode, scenario, dataset, output, folder, archive, manifest = packaged

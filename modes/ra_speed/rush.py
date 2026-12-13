@@ -29,10 +29,11 @@ def render_runtime(unit_ids, settings, *, occupied_base, eliminated_base, countd
     fire_rate = float(settings["fire_rate_multiplier"])
     announcement = f"{speed:g}x movement, {fire_rate:g}x attack rate for {settings['duration_seconds']}s."
     effects = []
-    for unit_id in sorted(set(unit_ids)):
-        for attribute, factor in (("cMovementSpeed", "movement"),
-                                  ("cAttackReloadTime", "reload"), ("cAttackDelay", "reload")):
+    roster = sorted(set(unit_ids))
+    for slot, unit_id in enumerate(roster):
+        for attribute, factor in (("cMovementSpeed", "movement"), ("cAttackReloadTime", "reload")):
             effects.append(f"    xsEffectAmount(cMulAttribute, {unit_id}, {attribute}, {factor}, owner);")
+        effects.append(f"    cbaSpeedFrameDelay(owner, {unit_id}, {slot}, enabled, reload);")
     # An earned packed trebuchet can travel with the regrouping army. Keep its
     # native siege rate to preserve the defending army's window to respond.
     packed_trebuchet = UnitInfo.TREBUCHET_PACKED.ID
@@ -44,12 +45,15 @@ def render_runtime(unit_ids, settings, *, occupied_base, eliminated_base, countd
 int gRaSpeedSeenLoss = -1;
 int gRaSpeedUntil = -1;
 int gRaSpeedApplied = -1;
+int gRaSpeedDelays = -1;
+int gRaSpeedRefs = -1;
 
 void cbaSpeedInitialize() {{
     if (gRaSpeedSeenLoss >= 0) return;
     gRaSpeedSeenLoss = xsArrayCreateInt(9, 0, "raSpeedSeenLoss");
     gRaSpeedUntil = xsArrayCreateInt(3, 0, "raSpeedUntil");
     gRaSpeedApplied = xsArrayCreateInt(9, 0, "raSpeedApplied");
+    gRaSpeedDelays = xsArrayCreateFloat({8 * len(roster) * 2}, -1.0, "raSpeedDelays");
 }}
 
 int cbaSpeedTeam(int color = 0) {{
@@ -75,6 +79,60 @@ bool cbaSpeedTeamHasSurvivor(int team = 0) {{
     return(false);
 }}
 
+// Frame delay can be stored in whole frames. Multiplying back by the inverse
+// cannot recover a rounded value. Save the actual before/after pair per owner
+// and unit type, once per Rush, never on a refresh.
+void cbaSpeedFrameDelay(int owner = 0, int unit = -1, int slot = 0,
+                        bool enabled = false, float factor = 1.0) {{
+    if (gRaSpeedDelays < 0) return;
+    int index = 2 * ((owner - 1) * {len(roster)} + slot);
+    float current = xsGetObjectAttribute(owner, unit, cAttackDelay);
+    if (enabled) {{
+        xsArraySetFloat(gRaSpeedDelays, index, current);
+        if (current <= 0.0) return;
+        // DE converts the multiplier to an integer *before* multiplying
+        // frame delays. A fractional multiplier erased the entire wind-up.
+        // Round a positive whole-frame wind-up up to preserve its cue.
+        float adjusted = current * factor;
+        if (current >= 1.0) adjusted = xsCeilToInt(adjusted);
+        xsEffectAmount(cSetAttribute, unit, cAttackDelay, adjusted, owner);
+        xsArraySetFloat(gRaSpeedDelays, index + 1, xsGetObjectAttribute(owner, unit, cAttackDelay));
+        return;
+    }}
+    float original = xsArrayGetFloat(gRaSpeedDelays, index);
+    if (original <= 0.0 || current < 0.0) return;
+    float boosted = xsArrayGetFloat(gRaSpeedDelays, index + 1);
+    // Preserve an intervening multiplier. A delay rounded down to zero has
+    // no ratio, so restore its saved value directly.
+    if (boosted > 0.0 && current != boosted) original = original * (current / boosted);
+    xsEffectAmount(cSetAttribute, unit, cAttackDelay, original, owner);
+}}
+
+// DE gives individually upgraded units a private copy of their attributes.
+// Mirror only the Rush fields. Existing HP, attack, range and wounds belong
+// to that specific hero. Re-scan on expiry to include births during Rush.
+void cbaSpeedCopyField(int owner = 0, int ref = -1, int unit = -1, int attr = 0) {{
+    float target = xsGetObjectAttribute(owner, unit, attr);
+    if (target < 0.0) return;
+    if (xsGetUnitAttribute(ref, attr, -1) == target) return;
+    xsEffectAmount(cSetUnitAttribute, ref, attr, target, owner);
+}}
+
+void cbaSpeedSyncIndividuals(int owner = 0) {{
+    if (gRaSpeedRefs < 0) gRaSpeedRefs = xsArrayCreateInt(0, -1, "raSpeedRefs");
+    gRaSpeedRefs = xsGetPlayerUnitIds(owner, -1, gRaSpeedRefs);
+    for (cursor = 0; < xsArrayGetSize(gRaSpeedRefs)) {{
+        int ref = xsArrayGetInt(gRaSpeedRefs, cursor);
+        if (xsDoesUnitExist(ref) == false) continue;
+        if (xsGetUnitOwner(ref) != owner || xsGetUnitHitpoints(ref) <= 0) continue;
+        int unit = xsGetUnitObjectId(ref);
+        if (unit != 731 && unit != 279 && unit != 542) continue;
+        cbaSpeedCopyField(owner, ref, unit, cMovementSpeed);
+        cbaSpeedCopyField(owner, ref, unit, cAttackReloadTime);
+        cbaSpeedCopyField(owner, ref, unit, cAttackDelay);
+    }}
+}}
+
 void cbaSpeedSetOwner(int owner = 0, bool enabled = false) {{
     float movement = {1.0 / speed:.12g};
     float reload = {fire_rate:.12g};
@@ -83,6 +141,7 @@ void cbaSpeedSetOwner(int owner = 0, bool enabled = false) {{
         reload = {1.0 / fire_rate:.12g};
     }}
 {chr(10).join(effects)}
+    cbaSpeedSyncIndividuals(owner);
 }}
 
 void cbaSpeedTick() {{
@@ -152,6 +211,14 @@ def configure_speed_rush(ctx, unit_ids, shared):
         raise RuntimeError("Speed expects RA's single maintained XS runtime")
     for _label, chunk in ctx.xs_chunks:
         unit_ids.update(int(value) for value in re.findall(r"cbaCreateHeroBirth\(\d+, (\d+),", chunk))
+    # Castle training bans cover the mounted line. A defeated Konnik continues
+    # fighting as infantry (the DAT blood_unit_id), outside that trainable family.
+    for rider, infantry in (
+        (UnitInfo.KONNIK, UnitInfo.KONNIK_DISMOUNTED),
+        (UnitInfo.ELITE_KONNIK, UnitInfo.ELITE_KONNIK_DISMOUNTED),
+    ):
+        if rider.ID in unit_ids:
+            unit_ids.add(infantry.ID)
     unit_ids.update((UnitInfo.SCORPION.ID, UnitInfo.HEAVY_SCORPION.ID))
     unit_ids.update(unit.ID for unit in UnitInfo.vils())
     if UnitInfo.WAR_PENGUIN.ID in unit_ids or UnitInfo.SHEEP.ID in unit_ids or UnitInfo.KING.ID in unit_ids:
@@ -196,7 +263,8 @@ def configure_speed_rush(ctx, unit_ids, shared):
         f"{settings['fire_rate_multiplier']:g}x attack rate "
         f"for {settings['duration_seconds']} seconds. Another loss refreshes the "
         "time without stacking. Closed slots and earlier departures give no rush. "
-        "Castle armies, Heroes, Scorpions and villagers in every work role receive the boost. "
+        "Rush boosts Castle armies (including dismounted Konniks), heroes, Scorpions and villagers "
+        "in every work role. Manually trained support keeps its normal stats. "
         "Packed reward Trebuchets move faster. Their deployed siege rate stays at its usual pace. "
         "The countdown appears while a team has an active Rush."
     )

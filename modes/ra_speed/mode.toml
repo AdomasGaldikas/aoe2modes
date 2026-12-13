@@ -1,7 +1,7 @@
 [mode]
 id = "ra_speed"
 name = "CBA Hero 4v4: RA Speed"
-version = "0.2.0"
+version = "0.3.1"
 description = "Gather Castle armies at home and coordinate team attacks. After minute 15, losing a teammate gives survivors double movement and 1.8x attack rate for five game minutes."
 authors = []
 tags = ["cba", "hero", "arena", "4v4", "speed"]
@@ -44,6 +44,10 @@ duration_seconds = 300
 movement_multiplier = 2.0
 fire_rate_multiplier = 1.8
 
+[army_report]
+enabled = true
+reminder_seconds = 6
+
 # All Castle-wave definitions use native unit and counter identities.
 [civilization_balance]
 enabled = true
@@ -72,8 +76,8 @@ reason = "Send Huskarls through an archer flank while a teammate handles the opp
 civilization = 4
 army_cap = 68
 spawn_seconds = 9
-hit_points_bonus = 8
-reason = "Retain the nine-second Teutonic Knight wave. It leads the frontal muster screen while its low mobility leaves room for an opposing ranged flank."
+hit_points_bonus = 4
+reason = "Keep nine-second waves and screen an ally with Teutonic Knights. Four bonus HP soften the first volley without extending their strong frontal fight as much."
 
 [[civilization_balance.adjustments]]
 civilization = 5
@@ -235,7 +239,8 @@ civilization = 29
 army_cap = 76
 spawn_seconds = 6
 hit_points_bonus = 8
-reason = "Spread Karambits into gaps or surround an isolated target. Feeding them singly accelerates enemy hero progression."
+melee_armour_bonus = 1
+reason = "Use the extra melee armour to reach a flank with a group of Karambits. Hold a reserve to avoid handing over easy hero kills."
 
 [[civilization_balance.adjustments]]
 civilization = 30

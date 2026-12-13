@@ -1,10 +1,47 @@
-# CBA Hero 4v4 RAM v0.13.0 playtest
+# CBA Hero 4v4 RAM v0.14.1 private beta
+
+Choose the matching **local RAM v0.14.1 Data Mod** and v0.14.1 scenario
+in a fresh skirmish. Leave Full Tech Tree unchecked. The older published
+multiplayer pair uses its own scenario and Data Mod. Keep them together.
+
+Choose the default AI for [computer teammates](../../docs/cba-computer-players.md).
+Select a signal Outpost to call for help, focus a particular enemy or ask
+one teammate to regroup. Computers gather several waves, build inside
+their own courtyards and keep fighting until the last Castle is gone.
+
+This build includes the [Malay and Teuton changes](../../docs/cba-frontline-trial.md).
+The [team comparison](../../docs/cba-team-comparison.md) covers all 62
+Castle armies and what to check with allies.
+The [approach comparison](../../docs/cba-approaches.md) gives arrival
+times and compares ranged units standing still or moving between volleys.
+
+Select the white King labelled **P# Kills** near your base for a private
+update. The first line shows HOLD or your route, surviving Castles, wave
+interval, military count and the next wave or reason for a delay. The
+second shows your kills, hero production and progress to the next age and hero.
+Deselect for three seconds before checking again. Your Backup King remains separate.
+
+If a wave is at least six game seconds overdue because the army or lobby
+is full, a private reminder appears once per match. Your commander, other
+heroes and support can reduce the room left for Castle soldiers. Move the
+Penguin onto snow to pause new heroes while gathering troops. Put it back
+on the road to resume. See the [group planning examples](../../docs/cba-armies.md#planning-a-mixed-army).
+
+Each civilization keeps its own starting commander appearance and voice.
+All commanders share sight, target search distance, collision size and a
+half-second target for releasing the first shot. Each animation uses the
+nearest whole frame. Donor abilities such as the Composite Bowman's armour
+bypass no longer transfer to the commander. See the
+[commander comparison](../../docs/ram-commander-balance.md) for the checks.
+
+## RAM v0.13.0 multiplayer playtest
 
 Select the v0.13.0 RAM Data Mod and matching scenario in a fresh game. Each
 living Castle produces one soldier per wave. The Sheep starts on HOLD so you
 can assemble an army, choose a flank and coordinate a push. Move the Sheep
-along its road to change where future waves gather. The Penguin starts with
-hero production enabled.
+along its road to change where future waves gather. The Penguin starts at
+position 3. Put it on the first road position to gather new heroes alongside
+the army on HOLD. See [all slider settings](../../docs/cba-armies.md#gathering-heroes-with-castle-troops).
 
 The hill still pays progression kills to the whole team. Players holding the
 hill earn a personal reserve of four soldiers. If population or the army limit
@@ -212,9 +249,10 @@ Automated execution checks are separate from live DE acceptance.
 ## RAM v0.4.0 selectable team signals
 
 Each player has an isolated signal island near the outer edge, beside their base
-sector. Its eight colored Outposts are buttons: select one to request **Help**,
-**Attack** one of the four enemies, or tell one of the other three teammates
-**Don't feed**. The selected post's name identifies its command and owner.
+sector. Select a colored Outpost to request **Help**, **Attack** one of the
+four enemies, or ask a specific teammate to **Regroup** at home. The last
+command keeps the original warning about giving away kills. The short label
+shows who can send it and who it refers to.
 The announcer voice and a `[TEAM]` chat line reach only that player's
 occupied team slots, including the sender. Teams are P1–P4 and P5–P8.
 
@@ -268,8 +306,9 @@ Speech ships as canonical 48 kHz mono PCM WAV plus identical `.wem` aliases.
 [DE update 185872](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/)
 explicitly supports WAV data renamed to WEM and gives WEM lookup priority. The
 aliases support native sound-event lookup without a third-party Wwise encoder.
-The installer copies these uniquely named assets into this machine's game sound
-directory as well as the mixed-content package.
+The v0.3.0 installer also copied sound files to the game directory. The current
+[Windows installer](../../releases/windows-setup/README.md) keeps the sounds in
+the local RAM Data Mod under the selected profile.
 
 RAM is published as an **unlisted Data Mod** under Wiorius:
 [mod 551448](https://www.ageofempires.com/mods/details/551448/).

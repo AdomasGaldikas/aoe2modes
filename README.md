@@ -4,12 +4,20 @@ A Python build pipeline for **Age of Empires II: Definitive Edition** custom sce
 
 Built on top of [AoE2ScenarioParser](https://github.com/KSneijders/AoE2ScenarioParser). One `aoe2modes build` command turns a mode's `mode.toml` + `build.py` (+ optional `xs/*.xs`) into a `.aoe2scenario` file the game can load.
 
-## Quick start
+## Play CBA with friends
+
+**[Download RAM v0.14.1 and RA Speed v0.3.1 for Windows](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.1-speed-v0.3.1/CBA-RAM-0.14.1-and-RA-Speed-0.3.1-Friends-Guide-4.zip)** · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.1-speed-v0.3.1) · [Printable hero tiers](output/pdf/CBA-Speed-Rush-Hero-Tiers-v0.3.1.pdf)
+
+Extract the ZIP, close AoE II: DE and run the unsigned installer. Start a fresh Custom Scenario. Select **Definitive Set** for Speed or **local RAM v0.14.1** for RAM. Check that Full Tech Tree is off after choosing the scenario. Use the default AI for computer slots. Both maps include their own [computer player tactics](docs/cba-computer-players.md).
+
+This beta was tested in private single-player skirmishes. Online play still needs verification. See the [installation guide](releases/windows-setup/README.md) before hosting.
+
+## Build from source
 
 ```bash
 make setup                              # create .venv and install (editable) with dev extras
 aoe2modes list                          # every mode in modes/
-aoe2modes build --all                   # build all six modes into dist/
+aoe2modes build --all                   # build all modes into dist/
 aoe2modes build cba_hero --deploy       # build one mode and copy it to the game folder
 ```
 
@@ -21,22 +29,27 @@ Requires **Python 3.11+** (uses `tomllib`).
 
 ## What's here
 
-Eight modes ship with the repo, illustrating both authoring styles:
+The project includes blank, code-defined and decompiled scenarios.
 
 | Mode | Kind | Notes |
 | --- | --- | --- |
 | [`cba_hero`](modes/cba_hero/) | blank build | 8-player 4v4 hero arena. 45 triggers, 16 units, XS wave clock — everything is Python. The canonical example. |
 | [`cba_hero_duel`](modes/cba_hero_duel/) | blank build | 1v1 sudden-death cut of the above, on a smaller map. Same library, different pacing. |
+| [`adrenaline_rush`](modes/adrenaline_rush/) | decompiled | King Zalabatta's 4v4 variant with civilization-specific Rush bonuses. |
 | [`cba_naval`](modes/cba_naval/) | code-defined | **Naval Admirals v0.5.1** — isolated harbors, automatic fleets, flagship progression, and kill-earned construction. |
 | [`cba_royale`](modes/cba_royale/) | code-defined | **Last Caravan v0.1.1 prototype** — 4v4 moving command wagons, randomized shrinking firestorm, teammate rescues, supply objectives and limited construction. [Playable download](releases/cba-royale/v0.1.1/); live DE acceptance and human balance pending. |
 | [`big_ytri`](modes/big_ytri/) | decompiled | Big_Ytri's Royal 4v4, decompiled to Python: 2993 triggers, 3314 conditions, 7814 effects, 1123 units, 20736 terrain tiles. `verify` compares 100,857 fields against the original. |
-| [`ram`](modes/ram/) | code-defined + Data Mod | **RAM v0.13.0 playtest**. Gather Castle waves at home, push for the hill with allies and earn team progression and personal reinforcements. Includes civilian and military selection controls, civilization leaders and faction voices. Select the matching RAM Data Mod. |
+| [`ram`](modes/ram/) | code-defined + Data Mod | **RAM v0.14.1 private beta**. Use the local v0.14.1 Data Mod and scenario together. Hold the hill with allies, bank reserve soldiers and use Outpost calls to coordinate with [computer teammates](docs/cba-computer-players.md). |
 | [`evolution_alpha`](modes/evolution_alpha/) | code-defined | **CBA Hero 4v4: RA v1.9** — normal RA: automatic Castle armies, eleven Hero tiers, protected team routes, free development, independent Sheep/Penguin controls, Scorpion Backup, center rewards, vote-kicks, cleanup/victory and a compact lowercase combat HUD. [Current work and release gates](docs/ra-audit-plan.md). |
-| [`ra_speed`](modes/ra_speed/) | code-defined | **RA Speed v0.2.0 playtest**. Gather a mixed army on the RA map. After 15 game minutes a teammate loss gives the survivors 2× movement and 1.8× attack rate for five minutes. Each team has its own active countdown. |
+| [`ra_speed`](modes/ra_speed/) | code-defined | **RA Speed v0.3.1 private beta**. Follow eleven unlocks in chat and select your white King for a private army report. Double-click either villager to select your villagers together. After 15 game minutes a teammate loss gives survivors 2× movement and 1.8× attack rate for five minutes. Each team has its own active countdown. |
 | [`chieftains_4v4`](modes/chieftains_4v4/) | decompiled | Big_Ytri's published Chieftains 2026 4v4 (workshop `469500`) — Royal 4v4 plus the Chieftains/Greece/Three Kingdoms DLC blocks and a team vote-kick. 3184 triggers, 1171 units; `verify` compares 117,824 fields. |
 | [`chieftains_ffa`](modes/chieftains_ffa/) | decompiled | The free-for-all cut of the same 2026 release (workshop `469501`): all-enemy diplomacy, no vote-kick. 3151 triggers, 1059 units; `verify` compares 115,299 fields. |
 
-Download [RAM v0.13.0 and RA Speed v0.2.0](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.13.0-speed-v0.2.0) or subscribe on Age of Empires Mods to [RAM](https://www.ageofempires.com/mods/details/551448/) and [RA Speed](https://www.ageofempires.com/mods/details/605143/). For RAM, select the matching Data Mod and scenario together. Speed uses the Definitive Set. Both builds await a multiplayer playtest.
+The [earlier GitHub playtest](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.13.0-speed-v0.2.0) and the in-game [RAM](https://www.ageofempires.com/mods/details/551448/) and [RA Speed](https://www.ageofempires.com/mods/details/605143/) listings have separate versions. Always pair the RAM scenario with its matching Data Mod.
+
+The [offline field guide and friend bundle](releases/player-guide/README.md) cover the starting commander, all eleven hero unlocks and a four-player Castle wave planner. Pick an enemy to compare one minute of hero arrivals, team volleys or support units. The [specialist review](docs/cba-specialists.md) explains the availability checks and single-hit estimates.
+
+The [team comparison](docs/cba-team-comparison.md) reviews all 62 Castle armies after players gather several waves at home. The [paired comparison](docs/cba-frontline-trial.md) explains the Malay armour and Teuton HP changes in the beta. See the [private game observations](docs/cba-live-checks.md) and [remaining checks](docs/ra-audit-plan.md).
 
 Earlier normal RA and Speed builds are available in [the scenario archive](releases/ra-candidates/).
 

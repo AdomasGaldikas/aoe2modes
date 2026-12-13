@@ -5,7 +5,8 @@ import tomllib
 from AoE2ScenarioParser.datasets.heroes import HeroInfo
 from AoE2ScenarioParser.datasets.players import PlayerId
 from AoE2ScenarioParser.datasets.trigger_lists import Comparison, ObjectAttribute, Operation
-from AoE2ScenarioParser.datasets.units import UnitInfo
+
+from aoe2modes.lib.cba_selection import render_villager_selection
 
 from .civilization_leaders import leader_unit_id, leaders_enabled
 
@@ -24,23 +25,12 @@ def render_unit_selection(ctx):
     settings = _settings(ctx)
     if not settings["enabled"]:
         return ""
-    group = settings["villager_group"]
-    # The enclosing object-table loop first sets every type to 255. Override only
-    # ordinary villagers, including their working forms, then split Genghis below.
-    # All other types retain exact-ID selection, including later births.
-    lines = ["        // Male/female villagers and all their jobs share one selection group."]
-    for unit in sorted(UnitInfo.vils(), key=lambda unit: unit.ID):
-        lines.append(
-            f"        if (objectCount > {unit.ID}) xsEffectAmount(cSetAttribute, {unit.ID}, "
-            f"{int(ObjectAttribute.RUN_PATTERN)}, {group}, worldPlayer);"
-        )
     # Both sides must opt into groups: leaving army Genghis on exact-ID selection
     # would still let an army double-click collect the special same-ID leader.
-    lines.append(
+    return render_villager_selection(settings["villager_group"]) + (
         f"        xsEffectAmount(cSetAttribute, {HeroInfo.GENGHIS_KHAN.ID}, "
-        f"{int(ObjectAttribute.RUN_PATTERN)}, {settings['genghis_army_group']}, worldPlayer);"
+        f"{int(ObjectAttribute.RUN_PATTERN)}, {settings['genghis_army_group']}, worldPlayer);\n"
     )
-    return "\n".join(lines) + "\n"
 
 
 def configure_leader_selection(ctx):

@@ -1,0 +1,37 @@
+# CBA beta for Windows
+
+[Download Friends Guide 4](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.1-speed-v0.3.1/CBA-RAM-0.14.1-and-RA-Speed-0.3.1-Friends-Guide-4.zip) · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.1-speed-v0.3.1)
+
+Friends Guide 4 pairs RAM v0.14.1 with RA Speed v0.3.1. The ZIP contains the installer, instructions, offline HTML planner, a one-page Speed hero reference and SHA-256 checksums. It leaves the previous public pair and earlier friend bundles intact. No separate AI files are needed.
+
+## Playing
+
+1. Extract the ZIP. Start AoE II: Definitive Edition once on a new PC so it creates a profile. Close the game before installation.
+2. Run Setup, select the numbered profile for the account you play on and choose one or both modes. The executable is unsigned. Use a trusted copy.
+3. Start a fresh Custom Scenario in Skirmish. Pick the data set and the exact scenario version below. Keep Full Tech Tree unchecked. Choose the default AI for computer players.
+4. Leave the Sheep on HOLD and recruit several waves before attacking. The white King reports the next wave, army space and progress toward ages and heroes. In RAM the signal Outposts also give orders to [computer teammates](../../docs/cba-computer-players.md).
+
+| Mode | Data set | Scenario |
+|---|---|---|
+| RA Speed | Definitive Set | CBA Hero 4v4 RA Speed v0.3.1 |
+| RAM | Local RAM v0.14.1 | CBA Hero 4v4 RAM v0.14.1 |
+
+If several RAM entries look alike, hover over each Data Mod name to see the full version. Choose the local v0.14.1 entry and wait for the data to load. Check Full Tech Tree again after selecting the scenario because the game can turn it back on.
+
+Use RAM in a local skirmish for this beta. The older public RAM listing has different game data. For a private Speed lobby, use the same build across the team. Network play still needs a separate check.
+
+Setup installs a scenario in the profile's `resources/_common/scenario` folder for each selected mode. RAM also adds its versioned folder under `mods/local`. Each payload is checked before installation. A different file at the same path stops the install. Running Setup again preserves identical files and the known game rewrite of RAM's metadata. To remove just this build, close the game and move only the matching versioned scenarios and local mod folder to a backup outside the game profile.
+
+## Building and checking
+
+Use the maintained project root and Python environment on Windows. Build both scenarios and the RAM mixed-content archive first. The installer checksums in `Installer.cs` and `build.ps1` must refer to that exact pair. The Windows build uses the installed .NET Framework compiler. The guide needs ReportLab and the browser checks need Playwright with Chromium.
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File releases/windows-setup/build.ps1
+python -m pytest releases/windows-setup
+python releases/player-guide/verify_muster.py
+python releases/player-guide/build.py --bundle
+node releases/player-guide/test_guide.cjs dist/CBA-Player-Guide.html dist/guide-muster-checks.json
+```
+
+The ZIP is under `dist/windows-setup`. See the [guide build notes](../player-guide/README.md) for data refreshes. The installer tests create their own temporary profiles. The command-line entry point accepts `--profile <numbered profile folder>` and optionally `--ram-only` or `--speed-only`.

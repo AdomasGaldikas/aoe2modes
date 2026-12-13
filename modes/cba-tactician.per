@@ -1,0 +1,22 @@
+; CBA Tactician. The scenario coordinates orders by team and original player colour.
+; The engine still handles ordinary combat, pathfinding, training and construction.
+; This personality never resigns, drops a foundation or commands another player's army.
+(defrule
+    (true)
+=>
+    (set-strategic-number sn-number-attack-groups 0)
+    (set-strategic-number sn-number-defend-groups 0)
+    (set-strategic-number sn-number-explore-groups 0)
+    (set-strategic-number sn-percent-attack-soldiers 0)
+    (set-strategic-number sn-total-number-explorers 0)
+    (set-strategic-number sn-cap-civilian-explorers 0)
+    (set-strategic-number sn-percent-civilian-explorers 0)
+    (set-strategic-number sn-percent-enemy-sighted-response 0)
+    (set-strategic-number sn-task-ungrouped-soldiers 0)
+    (set-strategic-number sn-disable-builder-assistance 1)
+    (set-strategic-number sn-food-gatherer-percentage 0)
+    (set-strategic-number sn-wood-gatherer-percentage 0)
+    (set-strategic-number sn-gold-gatherer-percentage 0)
+    (set-strategic-number sn-stone-gatherer-percentage 0)
+    (disable-self)
+)

@@ -36,6 +36,24 @@ def ram(repo, tmp_path_factory):
     return spec, result.output, scenario
 
 
+def test_ram_staged_mixed_forces(ram):
+    from cba_muster_runtime import check_muster
+
+    check_muster(ram[2])
+
+
+def test_ram_private_wave_report(ram, tmp_path):
+    from cba_report import check_report
+
+    check_report(ram[2], tmp_path)
+
+
+def test_ram_computers(ram, tmp_path):
+    from cba_tactician import check_tactician
+
+    check_tactician(ram[2], tmp_path, ram=True)
+
+
 def test_ram_preserves_frozen_normal_ra_gameplay_when_center_is_disabled(repo, tmp_path):
     # Keep the original parity guarantee runnable alongside the intentional center
     # changes. Disable just that feature in a temporary copy, never in real sources.
@@ -569,32 +587,29 @@ def test_ram_signals_use_synchronized_selection_and_private_native_recipients(ra
     press = [t for t in graph if t.name.startswith("RAM Signal select — ")]
     release = [t for t in graph if t.name.startswith("RAM Signal release — ")]
     hear = [t for t in graph if t.name.startswith("RAM Signal hear — ")]
-    assert len(press) == len(release) == 64 * 8
+    assert len(press) == 64 * 8 and not release
     assert len(hear) == 24 * 4 * 8
     references = set()
     for trigger in press:
         color, event, owner = map(int, re.findall(r"\d+", trigger.name))
-        assert trigger.enabled and not trigger.looping
-        native, active, selection = trigger.conditions
+        assert trigger.enabled and trigger.looping
+        timer, native, active, selection = trigger.conditions
+        assert timer.condition_type == ConditionId.TIMER and timer.timer == 1
         assert (native.variable, native.quantity) == (40 + color - 1, owner)
         assert (active.variable, active.quantity) == (32 + color - 1, 1)
         assert selection.condition_type == ConditionId.OBJECT_SELECTED_MULTIPLAYER
         assert selection.source_player == owner and selection.inverted == 0
         references.add(selection.unit_object)
-        request, rearm = trigger.effects
+        request, = trigger.effects
         assert request.message == f"ramSignalSelectP{color}E{event}"
-        reset = graph[rearm.trigger_id]
-        assert not reset.enabled and not reset.looping
-        deselect, = reset.conditions
-        assert deselect.condition_type == ConditionId.OBJECT_SELECTED_MULTIPLAYER
-        assert deselect.unit_object == selection.unit_object
-        assert deselect.source_player == owner and deselect.inverted == 1
-        assert reset.effects[0].trigger_id == trigger.trigger_id
     assert len(references) == 64
     units = {u.reference_id: u for group in scenario.unit_manager.units for u in group}
     assert all(units[ref].unit_const == 598 for ref in references)
     assert references <= {u.reference_id for u in scenario.unit_manager.units[0]}
     protect = next(t for t in graph if t.name == "RAM — protect team signal posts")
+    names = [e.message for e in protect.effects if e.effect_type == EffectId.CHANGE_OBJECT_NAME]
+    assert len(set(names)) == 64
+    assert all(re.fullmatch(r"P[1-8] \| (HELP|ATTACK|REGROUP) P[1-8]", n) for n in names)
     for kind in (EffectId.DISABLE_UNIT_ATTACKABLE, EffectId.DISABLE_OBJECT_DELETION,
                  EffectId.ENABLE_OBJECT_SELECTION, EffectId.CHANGE_OBJECT_NAME):
         protected = {ref for e in protect.effects if e.effect_type == kind for ref in e.selected_object_ids}
@@ -612,7 +627,8 @@ def test_ram_signals_use_synchronized_selection_and_private_native_recipients(ra
         voice, chat, acknowledge = trigger.effects
         assert voice.effect_type == EffectId.PLAY_SOUND and voice.source_player == owner
         assert voice.global_sound and chat.source_player == owner
-        assert chat.message.startswith("[TEAM] ")
+        assert chat.message.startswith("[TEAM] ") and len(chat.message) <= 29
+        assert f"P{target}" in chat.message
         assert (acknowledge.variable, acknowledge.quantity) == (224 + color - 1, 1)
 
 
@@ -636,6 +652,7 @@ def test_ram_signal_emitted_xs_and_native_graph(ram, tmp_path):
         r"for (int \1 = \2; \1 \3 \4; ++\1)", signals,
     )
     signals += "\n" + "\n".join(re.findall(r"(?:void|bool) ramSignal\w+\(\) \{[^\n]+", source))
+    signals += "\n" + re.search(r"void tacHearSignal\([^}]+\}", source)[0]
     (tmp_path / "ram-signals.h").write_text(signals)
     graph = [t for t in scenario.trigger_manager.triggers if t.name.startswith((
         "RAM Signal ", "RAM Team signal voice cooldown", "RAM Scorpion voice —",

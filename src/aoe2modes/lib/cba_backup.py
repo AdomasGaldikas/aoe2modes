@@ -25,7 +25,10 @@ def configure_scorpion_group(ctx):
         ready_name = f"cbaHasBackupP{color}"
         release_name = f"cbaReleaseBackupP{color}"
         wrappers.extend((
-            f"void {try_name}() {{ cbaPrepareBackup({color}); }}",
+            # DE tries to shelter computer Kings at spawn even with a custom
+            # personality. Only a human move can use this physical shortcut.
+            f"void {try_name}() {{ int owner = cbaWorldPlayerForColor({color}); "
+            f"if (owner > 0 && xsGetPlayerType(owner) != cPlayerTypeComputer) cbaPrepareBackup({color}); }}",
             f"bool {ready_name}() {{ return(cbaHasBackup({color})); }}",
             f"void {release_name}() {{ cbaReleaseBackup({color}); }}",
         ))

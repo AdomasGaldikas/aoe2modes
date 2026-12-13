@@ -11,10 +11,11 @@ capacity and lobby-cap enforcement; this is a code correction, not engine proof.
 Builder rewards now retain undelivered pairs after creation failure, retry only
 the missing builder, and announce completion only after both births succeed.
 
-Double-click/type selection is set to match the exact object type in both modes;
-shared names and selection groups cannot broaden it. Military/civilian roles remain
-intact: drag-box selection uses the engine's army priority with civilians selected
-separately. Fresh DE verification remains pending.
+Normal RA selects by exact unit type on double-click. Since RA Speed v0.2.1,
+double-clicking either villager groups male and female villagers across jobs.
+Military units and heroes keep exact-type selection in both modes. Drag-box
+selection retains the engine's army priority. The [Speed checks](../../docs/cba-live-checks.md)
+covered both male and female villagers.
 
 The v1.9 source removes the population chooser island, King, signs, ownership
 transfer and 60-second default/lock. It no longer chooses a population limit or
