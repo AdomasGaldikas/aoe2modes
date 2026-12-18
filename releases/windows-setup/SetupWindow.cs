@@ -37,8 +37,8 @@ namespace CbaSetup
 
             var explanation = Caption("Close AoE II: DE before installing the private beta. Older builds stay installed.");
             layout.Controls.Add(explanation, 0, 0);
-            ram.Text = "CBA Hero 4v4 RAM v0.14.1 (local Data Mod)";
-            speed.Text = "CBA Hero 4v4 RA Speed v0.3.1";
+            ram.Text = "CBA Hero 4v4 RAM v0.14.2 (local Data Mod)";
+            speed.Text = "CBA Hero 4v4 RA Speed v0.3.2";
             var modes = new FlowLayoutPanel {
                 AutoSize = true, Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown,
                 WrapContents = false, Margin = new Padding(0, 4, 0, 8)
@@ -205,10 +205,10 @@ namespace CbaSetup
                 output.AppendText(Environment.NewLine + "Installation complete. Start or restart AoE II: DE.");
                 if (installRam)
                 {
-                    output.AppendText(Environment.NewLine + "For a private skirmish, choose the RAM v0.14.1 local Data Mod and the CBA Hero 4v4 RAM v0.14.1 scenario. The public multiplayer mod is a different version.");
+                    output.AppendText(Environment.NewLine + "For a private skirmish, choose the RAM v0.14.2 local Data Mod and the CBA Hero 4v4 RAM v0.14.2 scenario. Start a fresh match to use the new growth rule.");
                 }
                 if (installSpeed)
-                    output.AppendText(Environment.NewLine + "For RA Speed, choose the Definitive Set and the CBA Hero 4v4 RA Speed v0.3.1 custom scenario.");
+                    output.AppendText(Environment.NewLine + "For RA Speed, choose the Definitive Set and the CBA Hero 4v4 RA Speed v0.3.2 custom scenario.");
                 output.AppendText(Environment.NewLine + "Choose the default AI for computer players. Leave Full Tech Tree unchecked and start a fresh match.");
                 close.Focus();
             };

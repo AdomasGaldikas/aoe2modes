@@ -1,6 +1,6 @@
-# Offline CBA field guide for RAM v0.14.1 and Speed v0.3.1
+# Offline CBA field guide for RAM v0.14.2 and Speed v0.3.2
 
-Players can open [the offline planner](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.1-speed-v0.3.1/CBA-Player-Guide.html) directly from the [extracted friends ZIP](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.1-speed-v0.3.1/CBA-RAM-0.14.1-and-RA-Speed-0.3.1-Friends-Guide-4.zip). It works without an account, a server or a connection to the game. The [one-page hero sheet](../../output/pdf/CBA-Speed-Rush-Hero-Tiers-v0.3.1.pdf) covers all 12 bands.
+Players can open [the offline planner](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.2-speed-v0.3.2/CBA-Player-Guide.html) directly from the [extracted friends ZIP](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.2-speed-v0.3.2/CBA-RAM-0.14.2-and-RA-Speed-0.3.2-Friends-Guide-5.zip). It works without an account, a server or a connection to the game. The [one-page hero sheet](../../output/pdf/CBA-Speed-Rush-Hero-Tiers-v0.3.2.pdf) covers all 12 bands.
 
 - **Hero tiers** shows every kill band, birth interval and the base HP, attack and range of a new arrival including tier bonuses. Pick a row or enter a personal kill count to see the next threshold. Open **Compare one minute of new heroes** to see how many fit and how much damage their first hits can do against your chosen army. Try 19 and 20 free slots at 1,500 and 2,000 kills against Longbowmen.
 - **Castle armies** compares RAM and Speed for each civilization. Enter a Castle soldier target and the surviving Castle count. The planner starts with one commander and no new heroes. Open the army settings to change the number gathered, other military, free lobby slots and rate of new heroes. Add up to three allies under **Time a team push**. A blocked group gets an explanation and an optional smaller plan for the team. Only pressing the smaller targets button changes the requested counts.
@@ -40,7 +40,7 @@ python -m pytest releases/windows-setup/test_setup.py
 python releases/player-guide/build.py --bundle
 ```
 
-The ZIP ending in `-Friends-Guide-4.zip` in `dist/windows-setup` contains setup, the field guide, printable Speed tier sheet, start instructions and SHA-256 checksums. The build does not publish it or install into a player profile.
+The ZIP ending in `-Friends-Guide-5.zip` in `dist/windows-setup` contains setup, the field guide, printable Speed tier sheet, start instructions and SHA-256 checksums. The build does not publish it or install into a player profile.
 
 ## Check
 

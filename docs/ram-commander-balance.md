@@ -1,6 +1,6 @@
 # RAM starting commanders
 
-**RAM v0.14.1 is the current private beta.** Its Data Mod carries the commander changes tested in v0.13.2. Use the matching scenario and local Data Mod in Friends Guide 4. The earlier public RAM v0.13.0 and Friends Guide 3 use the previous commander definitions. Speed uses standard game data and its own starting Genghis Khan.
+**RAM v0.14.2 is the current private beta.** Its Data Mod carries the commander changes tested in v0.13.2. Use the matching scenario and local Data Mod in Friends Guide 5. The earlier public RAM v0.13.0 and Friends Guide 3 use the previous commander definitions. Speed uses standard game data and its own starting Genghis Khan.
 
 The [62-commander comparison](ram-commander-comparison.csv) lists each civilization's old and new values. The goal is to let players choose a civilization for its Castle army and team role. Picking an appearance should not grant a scouting or damage advantage.
 
@@ -23,7 +23,7 @@ The release time ends when the projectile leaves. The original projectile graphi
 
 ## What stays the same
 
-Each starting commander has 300 HP, 25 pierce attack, 2 melee and 2 pierce armour, 5 range, 1.4 movement speed and a 2-second reload. Names, voices, animations and projectile IDs are preserved. The placed commander still gains 5 HP and 3 pierce attack every eight game seconds through 8:00. The [later hero tiers](cba-specialists.md) use different units and do not inherit that growth.
+Each starting commander has 300 HP, 25 pierce attack, 2 melee and 2 pierce armour, 5 range, 1.4 movement speed and a 2-second reload. Names, voices, animations and projectile IDs are preserved. The placed commander still gains 5 HP and 3 pierce attack every eight game seconds while alive. The [later hero tiers](cba-specialists.md) use different units and do not inherit that growth.
 
 The v0.13.0 and v0.13.1 packages passed file-by-file checks against their 910-entry manifests. After removing custom object 2750 from each civilization and Gaia, the decoded datasets were byte-identical. The scenario bodies also matched after replacing the 11 version strings. The [Castle armies](cba-armies.md), hill rewards, rally controls and hero thresholds are unchanged. The written v0.13.1 scenario passed its strict audit with 6,557 triggers, 1,061 units, 233 variables and no errors or warnings.
 

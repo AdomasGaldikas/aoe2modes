@@ -6,6 +6,18 @@ Goal: audit the maintained RA source and serialized scenario, fix confirmed logi
 and map-design defects, validate the changes, and push a reproducible candidate.
 Automated checks cannot certify DE pathfinding or multiplayer scheduling.
 
+## 2026-12-18 RAM v0.14.2 and RA Speed v0.3.2 commander growth
+
+The old rule stopped growth at 480 game seconds. The original eight commanders
+now keep their native eight-second timer for the whole game. A later Khan
+does not inherit a dead commander's bonuses. Start a fresh match.
+
+- [x] Build with embedded XS validation and run strict audits of both written scenarios. Both passed with zero warnings and zero errors.
+- [x] Read back the native growth effects for each original unit. Each gets one HP and one base pierce addition. No trigger deactivates the loop. The expected unmodified values at 20:00 are 1,050 HP and 475 attack.
+- [x] Check both installer payloads, all 910 RAM files and the two standalone scenarios. Only the scenario and metadata changed inside the RAM package. Verify the three payload checksums in Friends Guide 5.
+- [ ] In a fresh match of each mode, compare maximum HP and pierce attack at 8:00 and 8:08. Expect 600 to 605 HP and 205 to 208 attack before upgrades. Check a later reinforcement separately.
+- [ ] Save and reload after minute eight. Confirm growth continues and check long-match balance in multiplayer.
+
 ## 2026-12-13 RAM v0.14.1 and RA Speed v0.3.1 private beta
 
 Use the new [installer](../releases/windows-setup/README.md) and the [computer player guide](cba-computer-players.md). This section supersedes the older test plans below. The multiplayer listings and the previous Friends Guide 3 ZIP have separate versions.

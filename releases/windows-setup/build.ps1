@@ -8,17 +8,17 @@ $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (-not (Test-Path -LiteralPath $compiler)) {
     $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe'
 }
-$ram = Join-Path $dist 'ram-mod\RAM-v0.14.1-mixed-content.zip'
-$speed = Join-Path $dist 'CBA Hero 4v4 RA Speed v0.3.1.aoe2scenario'
+$ram = Join-Path $dist 'ram-mod\RAM-v0.14.2-mixed-content.zip'
+$speed = Join-Path $dist 'CBA Hero 4v4 RA Speed v0.3.2.aoe2scenario'
 function Confirm-Payload([string]$Path, [string]$Hash) {
     if ((Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -ne $Hash) {
         throw "The payload differs from the expected release: $Path"
     }
 }
-Confirm-Payload $ram 'a9a345754066b57b202ef13dc449b725502bcec1d2507af29a5e1d86a6edc6b8'
-Confirm-Payload $speed 'd1b24e446e40cab26e931494576792e5ddba83d876d865b02ec3a5fd8fa06a5c'
+Confirm-Payload $ram '23e358ef456acfd986664ffa403f87e492157396d9c626e0e65f1071f83df889'
+Confirm-Payload $speed '8a7c4562dd4fba56398fded15ae4b9f03985650dea242c8b1e1099c4e9e86caa'
 $output = [IO.Directory]::CreateDirectory($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)).FullName
-$exe = Join-Path $output 'CBA-RAM-0.14.1-and-RA-Speed-0.3.1-Setup.exe'
+$exe = Join-Path $output 'CBA-RAM-0.14.2-and-RA-Speed-0.3.2-Setup.exe'
 $arguments = @(
     '/nologo', '/target:winexe', '/platform:anycpu', '/optimize+', '/warnaserror+',
     '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll', '/reference:System.IO.Compression.dll',

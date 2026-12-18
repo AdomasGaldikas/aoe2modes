@@ -1,11 +1,11 @@
 # The new beta uses the measured adjustments. Retain the earlier controls for paired tests.
 [ra_speed]
 control = "0.3.0"
-version = "0.3.1"
+version = "0.3.2"
 
 [ram]
 control = "0.14.0"
-version = "0.14.1"
+version = "0.14.2"
 
 [[adjustments]]
 civilization = 4

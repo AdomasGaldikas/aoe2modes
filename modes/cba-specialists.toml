@@ -1,5 +1,4 @@
 # Shared by RAM and Speed Rush. Times are game seconds.
-leader_growth_end = 480
 
 [hero_boosts.K2000]
 attack_bonus = 15

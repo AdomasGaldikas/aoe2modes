@@ -221,7 +221,7 @@ input[aria-invalid=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px v
     <tbody id="tier-rows"></tbody>
   </table>
   <details><summary>Commander growth and hero controls</summary>
-    <p>Only the starting commander gains 5 HP and 3 pierce attack every eight game seconds through 8:00. The starting unit is Genghis Khan in Speed and your civilization’s commander in RAM.</p>
+    <p>Only the starting commander gains 5 HP and 3 pierce attack every eight game seconds while alive. The starting unit is Genghis Khan in Speed and your civilization’s commander in RAM.</p>
     <p>In either mode, select your white King for your next wave, military space and kills to the next age and hero. Deselect for three game seconds and select again to refresh. The separate King on your island calls Scorpion Backup.</p>
     <p>Move the Penguin onto snow to pause heroes. Return it to the road to resume. Both modes show a private notice when you unlock a tier. A large jump shows the highest tier you reached.</p>
     <p>The final tier uses two separate pads. With enough population space, they produce up to 25 Elite Khans per game minute.</p>
@@ -382,7 +382,7 @@ const every = t => t.seconds.length === 0 ? "At the start" :
   t.seconds.length === 1 ? "Every " + t.seconds[0] + "s" : "Every " + t.seconds.join("s + every ") + "s";
 const rate = t => t.seconds.reduce((count,s) => count + Math.floor(60/s),0);
 const info = t => [every(t), t.bonus, t.kills ? "Up to " + rate(t) + " per game minute" :
-  "+5 HP and +3 attack every 8s through 8:00"].filter(Boolean).join(" · ");
+  "+5 HP and +3 attack every 8s while alive"].filter(Boolean).join(" · ");
 for (const army of guide.armies) {
   for (const id of ["hero-target","enemy"]) {
     el(id).add(new Option(army.civ + " · " + army.unit, army.id));

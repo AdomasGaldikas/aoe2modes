@@ -1,6 +1,8 @@
-# CBA Hero 4v4 RA Speed v0.3.1 private beta
+# CBA Hero 4v4 RA Speed v0.3.2 private beta
 
-Use the **Definitive Set** and v0.3.1 scenario with Full Tech Tree unchecked.
+The original commander gains 5 HP and 3 pierce attack every eight game seconds while alive. Later heroes keep their tier bonuses. Start a fresh match for this change.
+
+Use the **Definitive Set** and v0.3.2 scenario with Full Tech Tree unchecked.
 Choose the default AI for [computer players](../../docs/cba-computer-players.md).
 They gather several waves, push towards enemy Castles, defend teammates
 and build only at home. Rush shortens their wait before the next counterattack.

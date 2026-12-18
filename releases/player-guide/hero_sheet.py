@@ -108,7 +108,7 @@ def draw(destination, version, tiers):
     text(LEFT, 585, "Timing a team push", font=BOOK, size=24)
     notes = [
         ("Starting Khan", "Only your original commander gains 5 HP and 3 pierce attack every 8 seconds",
-         "through 8:00. Keep him alive while your Castle waves gather."),
+         "while alive. Keep him behind your Castle troops during a push."),
         ("At 2,000 kills", "Super Khans hit harder, but the timer slows from 3 to 5 seconds.",
          "Protect the group until your allies are ready to move."),
         ("At 5,000 kills", "One pad produces a hero every 4 seconds, the other every 6 seconds.",

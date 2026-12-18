@@ -32,8 +32,8 @@ RA SPEED RUSH
 RAM
    Data Mod      Local RAM v{ram}
    Scenario      CBA Hero 4v4 RAM v{ram}
-   Use the local match for this beta. The public RAM listing uses older
-   data. Keep the published pair together when playing that version online.
+   Use the matching RAM version for everyone. Older scenarios keep
+   their original rules. Your starting leader now grows throughout the match.
 
 COMPUTER TEAMMATES
 

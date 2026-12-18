@@ -155,7 +155,8 @@ def test_speed_preserves_ra_map_units_players_and_every_gameplay_trigger(candida
             release = {"string_id": -1, "message": f"cbaReleaseBackupP{match[2]}"}
             expected["effects"].append(["script_call", release])
         if normal["name"] == "ge kan":
-            expected["conditions"].append(["script_call", {"xs_function": "cbaLeaderCanGrow"}])
+            assert "cbaLeaderCanGrow" not in xs_source(candidates["ra_speed"])
+            assert "every 8 game seconds while alive" in candidates["ra_speed"].message_manager.instructions
             for factory, fields in expected["effects"]:
                 if factory == "change_object_attack":
                     fields["armour_attack_class"] = 3

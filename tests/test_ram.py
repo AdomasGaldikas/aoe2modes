@@ -155,11 +155,11 @@ def test_ram_starting_civilization_leaders_get_a_separate_instance_selection_gro
     # The leader that receives the growing HP/attack bonus remains the same unit.
     growth, = [t for t in scenario.trigger_manager.triggers if t.name == "ge kan"]
     assert growth.enabled and growth.looping
-    timer, cutoff = growth.conditions
-    assert cutoff.condition_type == ConditionId.SCRIPT_CALL and cutoff.xs_function == "cbaLeaderCanGrow"
+    timer, = growth.conditions
     assert timer.condition_type == ConditionId.TIMER and timer.timer == 8
     health = [effect for effect in growth.effects if effect.effect_type == EffectId.CHANGE_OBJECT_HP]
-    assert len(health) == 8 and all(effect.quantity == 5 for effect in health)
+    assert len(health) == 8 and all(e.quantity == 5 and e.operation == Operation.ADD for e in health)
+    assert {tuple(e.selected_object_ids) for e in health} == {(reference,) for reference in refs}
     assert {r for e in growth.effects for r in e.selected_object_ids} == refs
     assert refs == {109739, 109740, 109741, 109742, 98497, 98498, 98499, 98500}
     attacks = [e for e in growth.effects if e.effect_type == EffectId.CHANGE_OBJECT_ATTACK]
@@ -169,7 +169,8 @@ def test_ram_starting_civilization_leaders_get_a_separate_instance_selection_gro
                and effect.operation == Operation.ADD for effect in attacks)
     assert not any(effect.effect_type == EffectId.SCRIPT_CALL for effect in growth.effects)
     source = next(t for t in scenario.trigger_manager.triggers if t.name == "XS SCRIPT").effects[0].message
-    assert "return(xsGetGameTime() <= 480)" in source
+    assert "cbaLeaderCanGrow" not in source
+    assert "every 8 game seconds while alive" in scenario.message_manager.instructions
     assert 'if (civilization == 1) return("Robin Hood");' in source
     assert 'if (civilization == 35) return("Lithuanian Grand Duke");' in source
     assert "if (xsGetUnitOwner(reference) != owner) return;" in source

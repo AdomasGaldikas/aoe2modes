@@ -29,10 +29,8 @@ def configure_specialists(ctx):
 
     by_name = {trigger.name: trigger for trigger in ctx.tm.triggers}
     growth = by_name["ge kan"]
-    end = settings["leader_growth_end"]
-    growth.new_condition.script_call(xs_function="cbaLeaderCanGrow")
-    ctx.add_xs(f"bool cbaLeaderCanGrow() {{ return(xsGetGameTime() <= {end}); }}",
-               label="opening commander growth window")
+    # Keep the native looping timer as the only condition. The exact object
+    # references exclude later Khans even when they share the starter's unit ID.
     for effect in growth.effects:
         if effect.effect_type == EffectId.CHANGE_OBJECT_ATTACK:
             effect.armour_attack_class = DamageClass.BASE_PIERCE
@@ -65,7 +63,7 @@ def configure_specialists(ctx):
         r"3500 faster SGK250 \| 5000 dual SGK250\.",
         "2000 Super Khan | 2501 Veteran Khan | 3001 Elite Khan\r"
         "3500 faster Elite Khan | 5000 dual Elite Khans. "
-        f"Your starting commander gains +5 HP and +3 pierce attack every 8 seconds through {end // 60}:00.",
+        "Your starting commander gains +5 HP and +3 pierce attack every 8 game seconds while alive.",
         messages.instructions,
     )
     if count != 1:

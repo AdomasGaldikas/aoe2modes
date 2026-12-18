@@ -6,11 +6,11 @@ Built on top of [AoE2ScenarioParser](https://github.com/KSneijders/AoE2ScenarioP
 
 ## Play CBA with friends
 
-**[Download RAM v0.14.1 and RA Speed v0.3.1 for Windows](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.1-speed-v0.3.1/CBA-RAM-0.14.1-and-RA-Speed-0.3.1-Friends-Guide-4.zip)** · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.1-speed-v0.3.1) · [Printable hero tiers](output/pdf/CBA-Speed-Rush-Hero-Tiers-v0.3.1.pdf)
+**[Download RAM v0.14.2 and RA Speed v0.3.2 for Windows](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.2-speed-v0.3.2/CBA-RAM-0.14.2-and-RA-Speed-0.3.2-Friends-Guide-5.zip)** · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.2-speed-v0.3.2) · [Printable hero tiers](output/pdf/CBA-Speed-Rush-Hero-Tiers-v0.3.2.pdf)
 
-Extract the ZIP, close AoE II: DE and run the unsigned installer. Start a fresh Custom Scenario. Select **Definitive Set** for Speed or **local RAM v0.14.1** for RAM. Check that Full Tech Tree is off after choosing the scenario. Use the default AI for computer slots. Both maps include their own [computer player tactics](docs/cba-computer-players.md).
+Extract the ZIP, close AoE II: DE and run the unsigned installer. Start a fresh Custom Scenario. Select **Definitive Set** for Speed or **local RAM v0.14.2** for RAM. Check that Full Tech Tree is off after choosing the scenario. Use the default AI for computer slots. Both maps include their own [computer player tactics](docs/cba-computer-players.md).
 
-This beta was tested in private single-player skirmishes. Online play still needs verification. See the [installation guide](releases/windows-setup/README.md) before hosting.
+The starting leader now gains +5 HP and +3 pierce attack every eight game seconds for as long as they survive. This update still needs live testing. See the [installation guide](releases/windows-setup/README.md) before hosting.
 
 ## Build from source
 
@@ -39,9 +39,9 @@ The project includes blank, code-defined and decompiled scenarios.
 | [`cba_naval`](modes/cba_naval/) | code-defined | **Naval Admirals v0.5.1** — isolated harbors, automatic fleets, flagship progression, and kill-earned construction. |
 | [`cba_royale`](modes/cba_royale/) | code-defined | **Last Caravan v0.1.1 prototype** — 4v4 moving command wagons, randomized shrinking firestorm, teammate rescues, supply objectives and limited construction. [Playable download](releases/cba-royale/v0.1.1/); live DE acceptance and human balance pending. |
 | [`big_ytri`](modes/big_ytri/) | decompiled | Big_Ytri's Royal 4v4, decompiled to Python: 2993 triggers, 3314 conditions, 7814 effects, 1123 units, 20736 terrain tiles. `verify` compares 100,857 fields against the original. |
-| [`ram`](modes/ram/) | code-defined + Data Mod | **RAM v0.14.1 private beta**. Use the local v0.14.1 Data Mod and scenario together. Hold the hill with allies, bank reserve soldiers and use Outpost calls to coordinate with [computer teammates](docs/cba-computer-players.md). |
+| [`ram`](modes/ram/) | code-defined + Data Mod | **RAM v0.14.2 private beta**. Use the local v0.14.2 Data Mod and scenario together. Hold the hill with allies, bank reserve soldiers and use Outpost calls to coordinate with [computer teammates](docs/cba-computer-players.md). |
 | [`evolution_alpha`](modes/evolution_alpha/) | code-defined | **CBA Hero 4v4: RA v1.9** — normal RA: automatic Castle armies, eleven Hero tiers, protected team routes, free development, independent Sheep/Penguin controls, Scorpion Backup, center rewards, vote-kicks, cleanup/victory and a compact lowercase combat HUD. [Current work and release gates](docs/ra-audit-plan.md). |
-| [`ra_speed`](modes/ra_speed/) | code-defined | **RA Speed v0.3.1 private beta**. Follow eleven unlocks in chat and select your white King for a private army report. Double-click either villager to select your villagers together. After 15 game minutes a teammate loss gives survivors 2× movement and 1.8× attack rate for five minutes. Each team has its own active countdown. |
+| [`ra_speed`](modes/ra_speed/) | code-defined | **RA Speed v0.3.2 private beta**. Follow eleven unlocks in chat and select your white King for a private army report. Double-click either villager to select your villagers together. After 15 game minutes a teammate loss gives survivors 2× movement and 1.8× attack rate for five minutes. Each team has its own active countdown. |
 | [`chieftains_4v4`](modes/chieftains_4v4/) | decompiled | Big_Ytri's published Chieftains 2026 4v4 (workshop `469500`) — Royal 4v4 plus the Chieftains/Greece/Three Kingdoms DLC blocks and a team vote-kick. 3184 triggers, 1171 units; `verify` compares 117,824 fields. |
 | [`chieftains_ffa`](modes/chieftains_ffa/) | decompiled | The free-for-all cut of the same 2026 release (workshop `469501`): all-enemy diplomacy, no vote-kick. 3151 triggers, 1059 units; `verify` compares 115,299 fields. |
 

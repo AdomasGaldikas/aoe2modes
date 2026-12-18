@@ -1,8 +1,8 @@
 # CBA beta for Windows
 
-[Download Friends Guide 4](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.1-speed-v0.3.1/CBA-RAM-0.14.1-and-RA-Speed-0.3.1-Friends-Guide-4.zip) · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.1-speed-v0.3.1)
+[Download Friends Guide 5](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.2-speed-v0.3.2/CBA-RAM-0.14.2-and-RA-Speed-0.3.2-Friends-Guide-5.zip) · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.2-speed-v0.3.2)
 
-Friends Guide 4 pairs RAM v0.14.1 with RA Speed v0.3.1. The ZIP contains the installer, instructions, offline HTML planner, a one-page Speed hero reference and SHA-256 checksums. It leaves the previous public pair and earlier friend bundles intact. No separate AI files are needed.
+Friends Guide 5 pairs RAM v0.14.2 with RA Speed v0.3.2. The ZIP contains the installer, instructions, offline HTML planner, a one-page Speed hero reference and SHA-256 checksums. It leaves the previous public pair and earlier friend bundles intact. No separate AI files are needed.
 
 ## Playing
 
@@ -13,12 +13,12 @@ Friends Guide 4 pairs RAM v0.14.1 with RA Speed v0.3.1. The ZIP contains the ins
 
 | Mode | Data set | Scenario |
 |---|---|---|
-| RA Speed | Definitive Set | CBA Hero 4v4 RA Speed v0.3.1 |
-| RAM | Local RAM v0.14.1 | CBA Hero 4v4 RAM v0.14.1 |
+| RA Speed | Definitive Set | CBA Hero 4v4 RA Speed v0.3.2 |
+| RAM | Local RAM v0.14.2 | CBA Hero 4v4 RAM v0.14.2 |
 
-If several RAM entries look alike, hover over each Data Mod name to see the full version. Choose the local v0.14.1 entry and wait for the data to load. Check Full Tech Tree again after selecting the scenario because the game can turn it back on.
+If several RAM entries look alike, hover over each Data Mod name to see the full version. Choose the local v0.14.2 entry and wait for the data to load. Check Full Tech Tree again after selecting the scenario because the game can turn it back on.
 
-Use RAM in a local skirmish for this beta. The older public RAM listing has different game data. For a private Speed lobby, use the same build across the team. Network play still needs a separate check.
+Start a fresh match to keep gaining 5 HP and 3 pierce attack every eight game seconds while your starting commander survives. Older saves keep their original rules. For a private lobby, use the same build across the team. Network play still needs a separate check.
 
 Setup installs a scenario in the profile's `resources/_common/scenario` folder for each selected mode. RAM also adds its versioned folder under `mods/local`. Each payload is checked before installation. A different file at the same path stops the install. Running Setup again preserves identical files and the known game rewrite of RAM's metadata. To remove just this build, close the game and move only the matching versioned scenarios and local mod folder to a backup outside the game profile.
 

@@ -308,7 +308,7 @@ def friends_bundle(data, guide):
         scenario, = (f for f in package.namelist() if f.endswith(".aoe2scenario"))
         if package.read(scenario) != (DIST / Path(scenario).name).read_bytes():
             raise ValueError("RAM scenario differs from the multiplayer bundle")
-    destination = setup.with_name(f"{name}-Friends-Guide-4.zip")
+    destination = setup.with_name(f"{name}-Friends-Guide-5.zip")
     speed, tiers = read_guide(guide)
     if (speed, tiers) != (data["speed"], data["tiers"]):
         raise ValueError("Print the tiers from the matching guide")
