@@ -6,6 +6,33 @@ Goal: audit the maintained RA source and serialized scenario, fix confirmed logi
 and map-design defects, validate the changes, and push a reproducible candidate.
 Automated checks cannot certify DE pathfinding or multiplayer scheduling.
 
+## 2026-12-26 Spanish reinforcements in RAM v0.14.3 and RA Speed v0.3.3
+
+Spanish Castle waves now arrive every 11 game seconds, down from 12. The
+military threshold rises from 52 to 56 in RAM and from 48 to 52 in Speed.
+With four Castles, enough space and heroes paused, that gives 20 troops
+at 60 seconds and 36 at 100 seconds, up from 32 at 100 seconds.
+Twenty-four troops take 66 seconds instead of 72. Damage and HP are unchanged.
+
+- [x] Build with embedded XS validation and audit both saved files in strict mode.
+  RAM has 5,546 triggers and 1,061 objects. Speed has 3,829 triggers and 994
+  objects. Both audits passed without errors or warnings.
+- [x] Compare the decompressed files with the December 18 release. Only the
+  version labels and two Spanish numbers changed. The RAM archive matches
+  the previous 908 non-scenario, non-metadata files, including the DAT.
+- [x] Inspect both 144 by 144 maps. All eight bases have 285 home tiles
+  and open-gate routes to every opponent. Center distances are 44 or 45
+  grid steps to the single center tile. These are grid estimates.
+- [x] Exercise the serialized Spanish wave code at every second through 200,
+  in all eight colors with one through four Castles. Check the military limit,
+  insufficient population room and the loss of all original Castles.
+- [x] Compare 12,096 spawn cases with the offline guide and check the
+  [248 gathering plans](cba-gathering.csv). Only the four Spanish rows changed.
+  The [Castle attack table](cba-castle-attacks.csv) changes for Spain alone.
+- [ ] Live game checks were deferred. In fresh games verify movement through
+  gates, regrouping with heroes, reinforcement after losses and a Speed Rush
+  against a coordinated opponent.
+
 ## 2026-12-18 RAM v0.14.2 and RA Speed v0.3.2 commander growth
 
 The old rule stopped growth at 480 game seconds. The original eight commanders

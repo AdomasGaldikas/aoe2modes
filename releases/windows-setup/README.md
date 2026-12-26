@@ -1,8 +1,8 @@
 # CBA beta for Windows
 
-[Download Friends Guide 5](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.2-speed-v0.3.2/CBA-RAM-0.14.2-and-RA-Speed-0.3.2-Friends-Guide-5.zip) · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.2-speed-v0.3.2)
+[Download Friends Guide 6](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.3-speed-v0.3.3/CBA-RAM-0.14.3-and-RA-Speed-0.3.3-Friends-Guide-6.zip) · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.3-speed-v0.3.3)
 
-Friends Guide 5 pairs RAM v0.14.2 with RA Speed v0.3.2. The ZIP contains the installer, instructions, offline HTML planner, a one-page Speed hero reference and SHA-256 checksums. It leaves the previous public pair and earlier friend bundles intact. No separate AI files are needed.
+Friends Guide 6 pairs RAM v0.14.3 with RA Speed v0.3.3. The ZIP contains the installer, instructions, offline HTML planner, a one-page Speed hero reference and SHA-256 checksums. It leaves the previous public pair and earlier friend bundles intact. No separate AI files are needed.
 
 ## Playing
 
@@ -13,10 +13,10 @@ Friends Guide 5 pairs RAM v0.14.2 with RA Speed v0.3.2. The ZIP contains the ins
 
 | Mode | Data set | Scenario |
 |---|---|---|
-| RA Speed | Definitive Set | CBA Hero 4v4 RA Speed v0.3.2 |
-| RAM | Local RAM v0.14.2 | CBA Hero 4v4 RAM v0.14.2 |
+| RA Speed | Definitive Set | CBA Hero 4v4 RA Speed v0.3.3 |
+| RAM | Local RAM v0.14.3 | CBA Hero 4v4 RAM v0.14.3 |
 
-If several RAM entries look alike, hover over each Data Mod name to see the full version. Choose the local v0.14.2 entry and wait for the data to load. Check Full Tech Tree again after selecting the scenario because the game can turn it back on.
+If several RAM entries look alike, hover over each Data Mod name to see the full version. Choose the local v0.14.3 entry and wait for the data to load. Check Full Tech Tree again after selecting the scenario because the game can turn it back on.
 
 Start a fresh match to keep gaining 5 HP and 3 pierce attack every eight game seconds while your starting commander survives. Older saves keep their original rules. For a private lobby, use the same build across the team. Network play still needs a separate check.
 

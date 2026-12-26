@@ -1,8 +1,10 @@
-# CBA Hero 4v4 RAM v0.14.2 private beta
+# CBA Hero 4v4 RAM v0.14.3 private beta
+
+Spanish Conquistadors arrive every 11 game seconds. The military limit is 56 in RAM.
 
 The original commander gains 5 HP and 3 pierce attack every eight game seconds while alive. Later heroes keep their tier bonuses. Start a fresh match for this change.
 
-Choose the matching **local RAM v0.14.2 Data Mod** and v0.14.2 scenario
+Choose the matching **local RAM v0.14.3 Data Mod** and v0.14.3 scenario
 in a fresh skirmish. Leave Full Tech Tree unchecked. The older published
 multiplayer pair uses its own scenario and Data Mod. Keep them together.
 

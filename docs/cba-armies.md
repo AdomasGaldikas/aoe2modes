@@ -2,6 +2,24 @@
 
 Each row identifies the unit actually created at a living Castle. The names and base health were checked against the installed English DE dataset. The columns give the military threshold, seconds per wave and flat health bonus for the private beta. Malay also get +1 melee armour. For computer allies, see [computer players](cba-computer-players.md). Four living Castles can assemble 24 soldiers in six wave intervals when military and lobby limits and placement permit. With two Castles it takes twelve intervals. A military threshold also accounts for other military already on the field.
 
+### Spanish regrouping
+
+With all four Castles and room for every wave, the first 24 Conquistadors
+take 66 game seconds instead of 72. At one minute both versions have 20.
+At 100 seconds the new group has 36 instead of 32. Active heroes and support
+can reduce the available space. See the [gathering table](cba-gathering.csv).
+
+In a paired screen, we rotated the other 61 civilizations through three
+allied slots and four opposing slots, keeping each lineup fixed across the
+two Spanish settings. At 100 seconds, the average team kill margin changed
+from −5.61 to −2.13 in RAM and from −5.62 to −2.09 in Speed. The Spanish side
+had a positive margin in 31 of 61 lineups, up from 30. In a separate boosted
+three-against-four screen the count stayed at 29. These are 35-second
+simulations with mixed ranks, frontal contact, a commander slot reserved and
+no hero reinforcements. Multiplayer results will depend on movement and focus fire.
+
+### Castle roster
+
 | Civilization | Castle unit (ID) | RAM threshold / seconds / HP | Speed threshold / seconds / HP | Tactical review |
 |---|---|---:|---:|---|
 | Britons | Elite Longbowman (530) | 76 / 9 / +4 | 72 / 9 / +4 | Screen Longbows with melee and use their reach to force the enemy to leave cover. A smaller Longbow line limits the initial high-speed volley from outside the fight. |
@@ -17,7 +35,7 @@ Each row identifies the unit actually created at a living Castle. The names and 
 | Vikings | Elite Berserk (694) | 80 / 8 / +8 | 80 / 8 / +8 | Cycle injured Berserks home to regenerate and let the second rank take the next fight. |
 | Mongols | Elite Mangudai (561) | 60 / 9 / +0 | 56 / 9 / +0 | Use Mangudai mobility to pick off siege while allied infantry holds the main approach. Limit how many Mangudai can kite and focus siege during a Rush. |
 | Celts | Elite Woad Raider (534) | 76 / 8 / +6 | 76 / 8 / +6 | Use Woad Raiders to reach an exposed flank. Their fast replacement supports repeated small raids alongside the main push. |
-| Spanish | Conquistador (771) | 52 / 12 / +0 | 48 / 12 / +0 | Mass Conquistadors for a coordinated volley. Preserve the recent RAM field-limit adjustment for that opening push. Keep the previous 48 threshold in Speed because boosted gun volleys can concentrate quickly. |
+| Spanish | Conquistador (771) | 56 / 11 / +0 | 52 / 11 / +0 | Gather Conquistadors behind a screen. An extra wave of room and an eleven-second interval help replace losses between pushes. Regroup Conquistadors every eleven seconds. The limit stays four below RAM to account for concentrated fire during Rush. |
 | Aztecs | Elite Jaguar Warrior (726) | 80 / 9 / +0 | 80 / 9 / +0 | Keep Jaguars near allied archers when an enemy infantry mass is ready to commit. |
 | Maya | Elite Plumed Archer (765) | 72 / 9 / +0 | 72 / 9 / +0 | Kite with Plumed Archers along a clear retreat path. Let allies pin targets that can outrun a foot archer. |
 | Huns | Elite Tarkan (757) | 72 / 11 / +0 | 68 / 11 / +0 | Shorten Tarkan replacement. Breaking buildings has value only when a teammate can keep defenders occupied. Stagger the size of the Tarkan building dive during Rush. |
@@ -170,12 +188,16 @@ seconds gives 98, and extending it to twelve gives 246. Count each order once,
 including orders made before or after its match. These are nearby destinations.
 They do not show how long the formation lasted or whether the armies arrived together.
 
-Using the same civilizations in the current Speed comparison, Spanish, Maya,
-Khmer and Gurjaras faced Turks, Mongols, Burmese and Gurjaras. After 100 seconds
-of gathering, the model gave the former side 128 units against 148. Their team
-kill margin was +9.6 against loose ranks, +28.6 in the mixed case and +50.2
-against packed ranks. These are modeled 35-second engagements. The recorded
-game supplies only the roster for this comparison.
+In the recorded lineup, Spanish, Maya, Khmer and Gurjaras faced Turks, Mongols,
+Burmese and Gurjaras. In a 100-second gathering test with four Castles and
+heroes paused, the shorter Spanish interval raises the first team's count from
+128 to 132 against 148. The model estimates the following team kill margins
+over 35 seconds. The recording supplies only the lineup.
+
+| Spanish interval | Conquistadors | Loose ranks | Mixed ranks | Packed ranks |
+|---|---:|---:|---:|---:|
+| 12 seconds | 32 | +9.6 | +28.6 | +50.2 |
+| 11 seconds | 36 | +19.1 | +40.7 | +56.5 |
 
 For a team test, gather a smaller first push and then a larger second push.
 Time the departure for the slowest ally. Test whether the defender can

@@ -200,7 +200,13 @@ def test_trial_screen_isolates_individual_defence_changes(monkeypatch, mode):
     net, hp, _ = review.metrics(own, other, review.CASES[1])
     reverse_net, reverse_hp, _ = review.metrics(other, own, review.CASES[1])
     assert net == pytest.approx(-reverse_net) and hp == pytest.approx(-reverse_hp)
-    assert round(net, 1) == 28.6
+    # The same eight seats used to muster 32 Spanish troops at 100 seconds.
+    # Reproduce that reference before checking the faster wave in both modes.
+    assert own[0]["unit_id"] == 771
+    prior = dict(own[0], seconds=12, cap=52 if mode == "ram" else 48)
+    old_net, _, _ = review.metrics([prior, *own[1:]], other, review.CASES[1])
+    assert round(old_net, 1) == 28.6
+    assert round(net, 1) == 40.7
 
 
 def test_all_building_hits_use_native_castle_and_relevant_team_grants(monkeypatch):

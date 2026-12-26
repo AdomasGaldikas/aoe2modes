@@ -197,8 +197,8 @@ def test_ram_civilization_balance_is_embedded_in_the_delivered_xs(ram):
             assert source.count(expected) == 1
     assert "xsArraySetInt(gCbaCapByCiv, 35, 75);" in source
     assert "xsArraySetInt(gCbaIntervalByCiv, 35, 9);" in source
-    assert "xsArraySetInt(gCbaCapByCiv, 14, 52);" in source
-    assert "xsArraySetInt(gCbaIntervalByCiv, 14, 12);" in source
+    assert "xsArraySetInt(gCbaCapByCiv, 14, 56);" in source
+    assert "xsArraySetInt(gCbaIntervalByCiv, 14, 11);" in source
     assert "xsArraySetInt(gCbaCapByCiv, 9, 56);" in source
     assert "xsArraySetInt(gCbaIntervalByCiv, 9, 14);" in source
     assert "xsEffectAmount(cAddAttribute, 1236, 0, 18, worldPlayer);" in source
