@@ -314,16 +314,15 @@ The v0.3.0 installer also copied sound files to the game directory. The current
 [Windows installer](../../releases/windows-setup/README.md) keeps the sounds in
 the local RAM Data Mod under the selected profile.
 
-RAM is published as an **unlisted Data Mod** under Wiorius:
-[mod 551448](https://www.ageofempires.com/mods/details/551448/).
-Restart DE to refresh subscribed mods, select this published RAM Data Mod when
-creating the lobby, then select the RAM custom scenario. Joining players use
-DE's mod subscription/download prompt to obtain the scenario and sound assets.
-The normal scenario-file transfer alone does not carry external audio files.
-Publication and the final listing are verified; a second-client download and
-fresh multiplayer audio test remain unverified. See `publication.json` for the
-stable service ID and uploaded archive hash; update this listing for later releases.
-No active multiplayer match is interrupted for installation or testing.
+For subscribed games use [Wiorius's RAM listing 605347](https://www.ageofempires.com/mods/details/605347/).
+Restart DE to refresh subscribed mods and check its version before hosting.
+Select the Data Mod first, then its matching scenario. The scenario file
+alone does not carry the sound assets. For the v0.14.3 installer, select
+the local v0.14.3 Data Mod on every PC.
+
+The [older unlisted mod 551448](https://www.ageofempires.com/mods/details/551448/)
+and `publication.json` record the v0.13.0 release. A second-client download
+and fresh multiplayer audio test still need verification.
 
 `RAM-Sounds-v0.6.0.zip` contains the same scenario and speech as a normal resource
 mod, with no `.dat`. Players can unpack it into a folder under `mods/local`,

@@ -47,7 +47,7 @@ The project includes blank, code-defined and decompiled scenarios.
 | [`chieftains_4v4`](modes/chieftains_4v4/) | decompiled | Big_Ytri's published Chieftains 2026 4v4 (workshop `469500`) — Royal 4v4 plus the Chieftains/Greece/Three Kingdoms DLC blocks and a team vote-kick. 3184 triggers, 1171 units; `verify` compares 117,824 fields. |
 | [`chieftains_ffa`](modes/chieftains_ffa/) | decompiled | The free-for-all cut of the same 2026 release (workshop `469501`): all-enemy diplomacy, no vote-kick. 3151 triggers, 1059 units; `verify` compares 115,299 fields. |
 
-The [earlier GitHub playtest](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.13.0-speed-v0.2.0) and the in-game [RAM](https://www.ageofempires.com/mods/details/551448/) and [RA Speed](https://www.ageofempires.com/mods/details/605143/) listings have separate versions. Always pair the RAM scenario with its matching Data Mod.
+Check the versions on the in-game [RAM](https://www.ageofempires.com/mods/details/605347/) and [RA Speed](https://www.ageofempires.com/mods/details/605143/) listings before hosting. They can differ from the GitHub download. Always pair the RAM scenario with its matching Data Mod. [RAM v0.13.0](https://www.ageofempires.com/mods/details/551448/) belongs to the [older playtest](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.13.0-speed-v0.2.0).
 
 The [offline field guide and friend bundle](releases/player-guide/README.md) cover the starting commander, all eleven hero unlocks and a four-player Castle wave planner. Pick an enemy to compare one minute of hero arrivals, team volleys or support units. The [specialist review](docs/cba-specialists.md) explains the availability checks and single-hit estimates.
 
