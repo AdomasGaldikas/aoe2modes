@@ -283,7 +283,7 @@ def test_paired_frontlines_hold_support_fixed_and_boost_only_survivors(monkeypat
     normal = review.staged_roster(trial)
     fast = review.staged_roster(trial, {"movement_multiplier": 2, "fire_rate_multiplier": 1.8})
     for c, u in trial.items():
-        assert normal[c] == dict(u, cap=u["cap"] - 1)
+        assert normal[c] == dict(u, cap=u["cap"] - (0 if c == 14 else 1))
         assert fast[c] == dict(normal[c], speed=2 * u["speed"], reload=u["reload"] / 1.8)
     assert trial == old
 

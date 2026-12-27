@@ -109,6 +109,8 @@ def comparisons(scenario, mode):
                             4: (24, 0, 1, 500), 3: (40, 11, 4, 500),
                             2: (18, 5, 2, 12.5), 1: (8, 8 if kills == 0 else 2, 1, 8),
                         }[castles]
+                        if unit == 771 and castles == 4:
+                            target, gathered, other = 60, 0, 17
                         expected = run(match, civ, castles, target, gathered, other, free, pads,
                                        first, weighted)
                         yield [mode, unit, castles, target, gathered, other, free, kills, first, weighted,

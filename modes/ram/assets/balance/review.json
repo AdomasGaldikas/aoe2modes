@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.14.3",
+  "version": "0.14.4",
   "status": "Castle-army muster and team-combat candidate. Native human matches decide acceptance.",
   "civilization_count": 62,
   "changed_from_v0_10_0": 59,
@@ -243,10 +243,10 @@
       "civilization": 14,
       "name": "Spanish",
       "role": "mobile_gunpowder",
-      "army_cap": 56,
+      "army_cap": 60,
       "spawn_seconds": 11,
       "hit_points_bonus": 0,
-      "reason": "Gather Conquistadors behind a screen. An extra wave of room and an eleven-second interval help replace losses between pushes.",
+      "reason": "Gather up to 60 regular and Elite Conquistadors together. Heroes and support use lobby space separately.",
       "unit_id": 771,
       "unit_name": "CONQI",
       "previous": {

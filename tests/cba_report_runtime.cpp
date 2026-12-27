@@ -44,6 +44,15 @@ int xsGetGameTime(){ return now; }
 bool xsDoesUnitExist(int ref){ return living.count(ref)>0; }
 int xsGetUnitHitpoints(int ref){ return living.at(ref)==-1 ? 0 : 500; }
 int xsGetUnitOwner(int ref){ return living.at(ref); }
+std::map<int,int> unitTypes;
+int xsGetUnitObjectId(int ref) { return unitTypes.at(ref); }
+int xsGetPlayerUnitIds(int owner, int type, int handle) {
+    assert(owner == 8 && type == -1);
+    auto &refs = arrays.at(handle);
+    refs.clear();
+    for (auto [ref, id] : unitTypes) refs.push_back(ref);
+    return handle;
+}
 int xsUnsyncGetLocalPlayerId(){ return local; }
 vector<string> chat;
 void xsChatData(string text){ assert(text.size()<=115); chat.push_back(text); }
@@ -135,6 +144,27 @@ int main() {
         civ[8]=c;
         int lim=xsArrayGetInt(gCbaCapByCiv,c);
         int interval=xsArrayGetInt(gCbaIntervalByCiv,c);
+        if (c == 14) {
+            assert(lim==60 && interval==11);
+            resources[8][40]=109; // Includes heroes, support and other military.
+            for (int i=0;i<59;i++) {
+                unitTypes[200000+i] = i%2 ? 771 : 773;
+                living[200000+i]=8;
+            }
+            unitTypes[300000]=771; living[300000]=7;  // Converted.
+            unitTypes[300001]=773; living[300001]=-1; // Defeated.
+            unitTypes[300002]=771;                    // No longer present.
+            unitTypes[300003]=2750; living[300003]=8; // RAM commander.
+            unitTypes[300004]=731; living[300004]=8;  // Khan.
+            unitTypes[300005]=279; living[300005]=8;  // Backup.
+            chat.clear(); cbaReadReport(1);
+            assert(has(0,"Conquistadors 59/60") && has(0,"Next wave"));
+            unitTypes[200059]=773; living[200059]=8;
+            chat.clear(); cbaReadReport(1);
+            assert(has(0,"Conquistadors 60/60") && has(0,"Waves paused"));
+            living=initialLiving; unitTypes.clear();
+            continue;
+        }
         resources[8][40]=lim;
         chat.clear(); cbaReadReport(1);
         assert(chat.size()==2 && has(0,"Next wave") && has(0,"Castles / "+std::to_string(interval)+"s"));

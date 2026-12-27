@@ -6,6 +6,29 @@ Goal: audit the maintained RA source and serialized scenario, fix confirmed logi
 and map-design defects, validate the changes, and push a reproducible candidate.
 Automated checks cannot certify DE pathfinding or multiplayer scheduling.
 
+## 2026-12-27 Scorpion Backup and Spanish waves in RAM v0.14.4 and RA Speed v0.3.4
+
+Spain now checks its own living Conquistadors (771) and Elite Conquistadors
+(773) before each birth. They share 60 places. Commanders, heroes, support
+and allies leave those places free. The lobby population limit still applies.
+Four working Castles fill the group in 15 waves of 11 game seconds each.
+The King report, wave hints and offline calculator use the same rule.
+
+Only the six Scorpion Backup units get the [full-health floor](https://www.ageofempires.com/news/a-sneak-peek-at-new-content-coming-to-age-of-empires-ii-definitive-edition/)
+and 32,000 pierce attack. The [packed attack value](https://ugc.aoe2.rocks/general/xs/tricks/)
+uses an existing damage class, raised to 125 and doubled eight times. This
+keeps the amount in each operation within one byte. A blocked pad preserves
+the charge. The 50-second timer and elimination remove only the six saved IDs.
+
+Both 144 by 144 maps passed the strict offline audit without errors or warnings.
+RAM has 5,546 triggers and 1,061 placed objects. Speed has 3,829 triggers and
+994 placed objects. Checks covered all eight seats, a full Spanish group,
+mixed regular and Elite replacement, the lobby limit, Scorpion claims,
+expiration, elimination and unaffected ordinary Scorpions. The portable
+guide matched 12,096 simulations. RAM's DAT and 893 sound files match v0.14.3.
+Damage tests use simulated engine calls. Live DE combat, pathfinding and
+multiplayer timing remain unverified.
+
 ## 2026-12-26 Spanish reinforcements in RAM v0.14.3 and RA Speed v0.3.3
 
 Spanish Castle waves now arrive every 11 game seconds, down from 12. The

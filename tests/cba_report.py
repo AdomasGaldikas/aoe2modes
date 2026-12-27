@@ -87,8 +87,9 @@ def check_report(scenario, tmp_path):
     functions = [
         re.search(r"(?:int|bool|float) " + name + r"\([^}]+\}", source)[0]
         for name in ("cbaWorldPlayerForColor", "cbaPopulationRoom", "cbaPopulationCost",
-                     "cbaHasPopulationRoom", "cbaArmyHasRoom")
+                     "cbaHasPopulationRoom")
     ]
+    functions.append(source.split("// CBA_ADMISSION_BEGIN", 1)[1].split("// CBA_ADMISSION_END", 1)[0])
     ages = source.split("// CBA_PROGRESSION_BEGIN", 1)[1].split("// CBA_PROGRESSION_END", 1)[0]
     functions.append(re.sub(r"for \((\w+) = (\d+); <= (\d+)\)",
                             r"for (int \1 = \2; \1 <= \3; ++\1)", ages))

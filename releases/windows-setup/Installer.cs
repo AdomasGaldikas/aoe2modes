@@ -11,14 +11,14 @@ namespace CbaSetup
 {
     internal static class Installer
     {
-        internal const string RamScenario = "CBA Hero 4v4 RAM v0.14.3.aoe2scenario";
-        internal const string SpeedScenario = "CBA Hero 4v4 RA Speed v0.3.3.aoe2scenario";
-        internal const string RamZipHash = "6e1870f0e281ea169bc1bf7992e53934ca3004e68fb2dc7d97803ad5da703364";
-        internal const string SpeedHash = "be4e06396c984ea4aeb51bf69f1b7545dab4847e8344e3805feb45a451495dc1";
-        private const string RamModDir = @"mods\local\RAM-v0.14.3";
-        // DE rewrites local RAM 0.14.3 info.json with Author "Unpublished" and CacheStatus 0.
+        internal const string RamScenario = "CBA Hero 4v4 RAM v0.14.4.aoe2scenario";
+        internal const string SpeedScenario = "CBA Hero 4v4 RA Speed v0.3.4.aoe2scenario";
+        internal const string RamZipHash = "fbc5b0209373f7b6d58cf8fc29c0805fe82a4c4dca053577e350bffa420936fd";
+        internal const string SpeedHash = "023a05f03b4d73b8d220ca21421c7744f87fe7d1b96369cbd7df0442e66bd87b";
+        private const string RamModDir = @"mods\local\RAM-v0.14.4";
+        // DE rewrites local RAM 0.14.4 info.json with Author "Unpublished" and CacheStatus 0.
         // Accept only that exact second version and leave it in place on upgrades.
-        private const string CachedRamInfoHash = "2f6774ae33ae46799b06a19b7b5bc47f7d20f8e2c6f2d07b198bc242a4e38f57";
+        private const string CachedRamInfoHash = "ae87b3de3eefbb0911e386cf33ca49493d75287c925a1b826bcb74b3de6475c0";
 
         private static string ExtendedPath(string path)
         {
@@ -95,7 +95,7 @@ namespace CbaSetup
             {
                 if (ram)
                 {
-                    report("Checking and unpacking RAM v0.14.3...");
+                    report("Checking and unpacking RAM v0.14.4...");
                     using (var stream = OpenPayload("ram.zip", RamZipHash))
                     using (var archive = new ZipArchive(stream, ZipArchiveMode.Read))
                     {
@@ -116,7 +116,7 @@ namespace CbaSetup
                 }
                 if (speed)
                 {
-                    report("Checking RA Speed v0.3.3...");
+                    report("Checking RA Speed v0.3.4...");
                     var output = Path.Combine(scenarioDir, SpeedScenario);
                     using (var content = OpenPayload("speed.aoe2scenario", SpeedHash))
                         StageFile(stage.FullName, output, content);

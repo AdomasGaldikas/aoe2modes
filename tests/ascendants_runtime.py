@@ -149,12 +149,14 @@ def compiled_births(xs):
     names = (r"cba(?:WorldPlayerForColor|OrderBirth|OrderArmyBirth|CreateHeroBirth|"
              r"CreateBuilderBirth|DeliverBuilderBirth|CommitBuilderPair(?:[1-8]W[1-8])?|"
              r"BuilderPopulationCost|CreateWave|BirthHero\d+|BirthBuilder\d+|PopulationCost|"
-             r"PopulationRoom|HasPopulationRoom|PopulationGate\d+|ArmyHasRoom|SpawnColor)")
+             r"PopulationRoom|HasPopulationRoom|PopulationGate\d+|ArmyOccupied|ArmyHasRoom|SpawnColor)")
     lines = []
     for match in re.finditer(r"(?:void|int|bool|float) (" + names + r")\((.*?)\) \{", xs, re.S):
         name, parameters = match.groups()
         args = re.findall(r"(?:int|bool|vector|float) (\w+)\s*=", parameters)
         lines.append(f"def {name}({', '.join(args)}):")
+        if name == "cbaArmyOccupied":
+            lines.append("    global gCbaArmyRefs")
         start = match.end()
         depth, end = 1, start
         while depth:
@@ -175,7 +177,9 @@ def compiled_births(xs):
             token = token.replace("&&", "and").replace("||", "or")
             token = re.sub(r"\bfalse\b", "False", token)
             token = re.sub(r"\btrue\b", "True", token)
-            if token.startswith("else if (") and token.endswith(")"):
+            if token == "while (position < total)":
+                token = "while position < total:"
+            elif token.startswith("else if (") and token.endswith(")"):
                 token = f"elif {token[9:-1]}:"
             elif token.startswith("if ("):
                 depth, close = 1, 4
@@ -187,6 +191,7 @@ def compiled_births(xs):
             else:
                 token = re.sub(r"^(int|bool|float|vector) ", "", token)
                 assert token.startswith((
+                    "total =", "gCbaArmyRefs =",
                     "return", "worldPlayer =", "level =", "unitRef =", "created =",
                     "owner =", "used =", "cost =", "candidate =", "position =", "x =", "y =",
                     "room =", "delivered =", "pending =", "occupied =", "limit =", "civ =",

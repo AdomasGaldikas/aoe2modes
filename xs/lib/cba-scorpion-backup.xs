@@ -26,6 +26,20 @@ void cbaReleaseBackup(int color = 0) {
     xsArraySetInt(gBackupReady, color, 0);
 }
 
+// DE attribute 129 floors combat HP at a fraction of this individual unit's
+// maximum. The Scorpion stays selectable and can still be removed on expiry.
+void cbaArmBackup(int owner = 0, int ref = -1) {
+    xsEffectAmount(cSetUnitAttribute, ref, 129, 1.0, owner);
+    // The packed attack operand only has one byte for the amount. Normalize
+    // the existing pierce class, then double eight times (200 means 200%).
+    // 125 * 256 = 32000, below the signed 16-bit ceiling.
+    float basePierce = xsGetUnitAttribute(ref, cAttack, cDamageClassPierce);
+    xsEffectAmount(cAddUnitAttribute, ref, cAttack, 256.0 * cDamageClassPierce + 125 - basePierce, owner);
+    for (step = 0; < 8) {
+        xsEffectAmount(cMulUnitAttribute, ref, cAttack, 256 * cDamageClassPierce + 200, owner);
+    }
+}
+
 void cbaPrepareBackup(int color = 0) {
     if (xsTriggerVariable(47 + color) == 1) return;
     int owner = cbaWorldPlayerForColor(color);
@@ -45,9 +59,10 @@ void cbaPrepareBackup(int color = 0) {
             return;
         }
         xsArraySetInt(gBackupRefs, position, ref);
-        xsEffectAmount(cAddUnitAttribute, ref, cHitpoints, 100, owner);
-        xsSetUnitHitpoints(ref, xsGetUnitAttribute(ref, cHitpoints, -1));
-        xsEffectAmount(cAddUnitAttribute, ref, cAttack, 256 * cDamageClassPierce + 8, owner);
+    }
+    // Only arm a complete group. The six references belong to this color.
+    for (index = 0; < 6) {
+        cbaArmBackup(owner, xsArrayGetInt(gBackupRefs, start + index));
     }
     xsArraySetInt(gBackupReady, color, 1);
 }

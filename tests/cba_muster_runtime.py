@@ -7,6 +7,8 @@ from AoE2ScenarioParser.datasets.buildings import BuildingInfo
 
 from ascendants_runtime import birth_runtime, xs_source
 
+SPANISH_BUFFER = 70003
+
 
 class Muster:
     """Run the real spawn and order functions. Mock the clock, room, map and references."""
@@ -27,16 +29,18 @@ class Muster:
         self.runtime = birth_runtime(
             scenario, **tables, cAttributeMilitaryPopulation=40,
             gCbaNextSpawnByColor=defaultdict(int), gCbaBirthOrderUnit={},
-            xsArrayGetInt=lambda array, i: array[i],
+            xsArrayGetInt=lambda array, i: self.refs[i] if array == SPANISH_BUFFER else array[i],
             xsArraySetInt=lambda array, i, value: array.__setitem__(i, value),
-            xsArrayGetSize=lambda array: len(array) + 1,
+            xsArrayGetSize=lambda array: len(self.refs) if array == SPANISH_BUFFER else len(array) + 1,
+            gCbaArmyRefs=-1, xsArrayCreateInt=lambda *_args: SPANISH_BUFFER,
+            xsGetPlayerUnitIds=self.unit_ids, xsGetUnitObjectId=lambda ref: self.objects[ref],
             xsGetGameTime=lambda: self.now,
             xsGetPlayerCivilization=lambda owner: self.civ if owner == self.owner else 0,
             # DE returned -1 even for the half-population Elite Karambit.
             xsGetObjectAttribute=lambda owner, unit, attr: -1,
             xsPlayerAttribute=self.attribute, xsCreateUnit=self.create,
-            xsDoesUnitExist=lambda ref: ref in self.live or ref in self.births,
-            xsGetUnitHitpoints=lambda ref: 1000 if ref in self.live else 0,
+            xsDoesUnitExist=lambda ref: ref in self.live or ref in self.objects,
+            xsGetUnitHitpoints=lambda ref: 1000 if ref in self.live or ref in self.objects else 0,
             xsGetUnitOwner=lambda ref: self.owner, xsTriggerVariable=lambda i: self.vars[i],
             xsSetTriggerVariable=lambda i, value: self.vars.__setitem__(i, value),
             xsVectorSet=lambda *xyz: xyz, vector=lambda *xyz: xyz,
@@ -49,6 +53,8 @@ class Muster:
         self.limit = self.tables["gCbaCapByCiv"][civ]
         self.interval = self.tables["gCbaIntervalByCiv"][civ]
         self.live = set(self.castles[color][:castles])
+        self.objects = {-(i + 1): self.unit for i in range(gathered)}
+        self.objects.update({100_000 + i: 731 for i in range(other)})
         self.births, self.orders, self.destinations, self.now = {}, [], {}, 0
         self.weighted = weighted
         self.free = free
@@ -58,6 +64,12 @@ class Muster:
         self.runtime["gCbaNextSpawnByColor"].clear()
         self.runtime["cbaSpawnColor"](color)
         assert not self.births
+
+    def unit_ids(self, owner, unit_id, array):
+        assert self.civ == 14 and owner == self.owner and unit_id == -1
+        assert array == SPANISH_BUFFER
+        self.refs = list(self.objects)
+        return array
 
     def attribute(self, owner, resource):
         assert owner == self.owner
@@ -77,6 +89,7 @@ class Muster:
         assert owner == self.owner and self.free >= self.cost(unit)
         ref = 1_000_000 + len(self.births)
         self.births[ref] = (self.now, unit)
+        self.objects[ref] = unit
         self.free -= self.cost(unit)
         self.population += self.cost(unit)
         assert self.population <= self.lobby
@@ -160,6 +173,9 @@ def check_muster(scenario):
             match.population -= 1
             match.tick(3 * match.interval, heroes=(731, 731))
             assert len(match.births) == (3 if civ == 29 else 2)
+        if civ == 14:
+            check_spanish(match)
+            continue
         for color in range(1, 9):
             for castles in range(1, 5):
                 # The existing commander and support leave one partial wave.
@@ -191,3 +207,47 @@ def check_muster(scenario):
         match.vars[112 + match.color] = 0
         match.tick(match.interval, heroes=(731,))
         assert not match.births
+
+
+def check_spanish(match):
+    """Recheck the actual live Conquistador count after every birth, even mid-wave."""
+    for color in range(1, 9):
+        for castles in range(1, 5):
+            match.start(14, color, castles, other=13)
+            assert (match.unit, match.limit, match.interval) == (771, 60, 11)
+            for wave in range(1, 60 // castles + 1):
+                match.tick(wave * 11, heroes=(731,))
+                assert sum(unit == 771 for _, unit in match.births.values()) == wave * castles
+            full = wave * 11
+            if castles == 4:
+                assert full == 165
+            match.tick(full + 11, heroes=(731,))
+            assert sum(unit == 771 for _, unit in match.births.values()) == 60
+            # Upgrading does not vacate a slot. A real loss does.
+            refs = [r for r, unit in match.objects.items() if unit == 771]
+            for ref in refs[:30]:
+                match.objects[ref] = 773
+            match.tick(full + 12)
+            assert sum(unit in (771, 773) for unit in match.objects.values()) == 60
+            del match.objects[refs[0]]
+            match.military -= 1
+            match.tick(full + 13)
+            assert sum(unit in (771, 773) for unit in match.objects.values()) == 60
+            assert sum(unit == 771 for _, unit in match.births.values()) == 61
+            match.start(14, color, castles, gathered=59, other=31, free=1)
+            match.tick(11)
+            assert list(match.births.values()) == [(11, 771)]
+            match.start(14, color, castles, gathered=59, other=31, free=1)
+            match.tick(11, heroes=(731,))
+            assert list(match.births.values()) == [(11, 731)]
+            # A paused Penguin stops heroes only. Vacant or eliminated players
+            # must not get Castle soldiers, even with empty Conquistador slots.
+            match.start(14, color, castles, other=75)
+            match.vars[112 + color] = 0
+            match.tick(11, heroes=(731,))
+            assert [u for _, u in match.births.values()] == [771] * castles
+            for variable, value in ((47 + color, 1), (120 + color, 0)):
+                match.start(14, color, castles)
+                match.vars[variable] = value
+                match.tick(11)
+                assert not match.births

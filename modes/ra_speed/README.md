@@ -1,10 +1,10 @@
-# CBA Hero 4v4 RA Speed v0.3.3 private beta
+# CBA Hero 4v4 RA Speed v0.3.4 private beta
 
-Spanish Conquistadors arrive every 11 game seconds. The military limit is 52 in Speed.
+Spain can gather 60 Conquistadors, including Elites. The commander, heroes and support use only lobby space. Waves arrive every 11 game seconds. Scorpion Backup calls six invincible Scorpions for 50 seconds. Their bolts can destroy a Castle in one hit.
 
 The original commander gains 5 HP and 3 pierce attack every eight game seconds while alive. Later heroes keep their tier bonuses. Start a fresh match for this change.
 
-Use the **Definitive Set** and v0.3.3 scenario with Full Tech Tree unchecked.
+Use the **Definitive Set** and v0.3.4 scenario with Full Tech Tree unchecked.
 Choose the default AI for [computer players](../../docs/cba-computer-players.md).
 They gather several waves, push towards enemy Castles, defend teammates
 and build only at home. Rush shortens their wait before the next counterattack.
@@ -16,8 +16,8 @@ second shows your kills, hero production and progress to the next age and hero.
 Deselect for three seconds before checking again. Your Backup King remains separate.
 
 If a wave is at least six game seconds overdue because the army or lobby
-is full, a private reminder appears once per match. Your commander, other
-heroes and support can reduce the room left for Castle soldiers. Move the
+is full, a private reminder appears once per match. In Spain, the white King reports regular and Elite Conquistadors together.
+For other civilizations, heroes and support share the military limit. Move the
 Penguin onto snow to pause new heroes while gathering troops. Put it back
 on the road to resume. See the [group planning examples](../../docs/cba-armies.md#planning-a-mixed-army).
 

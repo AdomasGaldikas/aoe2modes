@@ -1,7 +1,7 @@
 [mode]
 id = "ram"
 name = "CBA Hero 4v4: RAM"
-version = "0.14.3"
+version = "0.14.4"
 description = "4v4 arena battles with center control, reinforcements, hero progression and custom voice announcements, including private team signals."
 authors = []
 tags = ["cba", "hero", "arena", "4v4"]
@@ -240,9 +240,9 @@ reason = "Use Woad Raiders to reach an exposed flank. Their fast replacement sup
 
 [[civilization_balance.adjustments]]
 civilization = 14
-army_cap = 56
+army_cap = 60
 spawn_seconds = 11
-reason = "Gather Conquistadors behind a screen. An extra wave of room and an eleven-second interval help replace losses between pushes."
+reason = "Gather up to 60 regular and Elite Conquistadors together. Heroes and support use lobby space separately."
 
 [[civilization_balance.adjustments]]
 civilization = 15

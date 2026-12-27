@@ -72,5 +72,7 @@ def configure_scorpion_group(ctx):
                label="six exact-reference backup Scorpions")
     ctx.message_manager.instructions += (
         "\rBackup waits for all six pads and six free population slots. Keep the King on its mark. "
-        "On delivery, six Scorpions gain +100 HP and +8 pierce attack for 50 seconds."
+        "For 50 seconds the six Scorpions are invincible and kill ordinary units and buildings in one hit."
+        "\rSpanish Castles support 60 Conquistadors, including Elites. "
+        "Heroes and support only use lobby space."
     )

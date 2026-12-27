@@ -197,7 +197,7 @@ def test_ram_civilization_balance_is_embedded_in_the_delivered_xs(ram):
             assert source.count(expected) == 1
     assert "xsArraySetInt(gCbaCapByCiv, 35, 75);" in source
     assert "xsArraySetInt(gCbaIntervalByCiv, 35, 9);" in source
-    assert "xsArraySetInt(gCbaCapByCiv, 14, 56);" in source
+    assert "xsArraySetInt(gCbaCapByCiv, 14, 60);" in source
     assert "xsArraySetInt(gCbaIntervalByCiv, 14, 11);" in source
     assert "xsArraySetInt(gCbaCapByCiv, 9, 56);" in source
     assert "xsArraySetInt(gCbaIntervalByCiv, 9, 14);" in source
@@ -364,7 +364,7 @@ def test_ram_center_emitted_runtime(ram, tmp_path):
         r"for \((\w+) = ([^;]+); (<|<=) ((?:[^()]|\([^()]*\))+)\)",
         r"for (int \1 = \2; \1 \3 \4; ++\1)", center,
     )
-    admission = re.search(r"bool cbaArmyHasRoom\([^}]+\}", source).group(0)
+    admission = source.split("// CBA_ADMISSION_BEGIN", 1)[1].split("// CBA_ADMISSION_END", 1)[0]
     center = admission + "\n" + center
     # Execute the guards too, including both bounds of each Hero band.
     center += "\n" + "\n".join(re.findall(r"bool ramHeroCredit\d+\(\) \{[^\n]+", source))

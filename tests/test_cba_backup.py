@@ -1,6 +1,7 @@
 """Run the shared six-slot delivery and expiry code against independent object state."""
 
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -9,7 +10,7 @@ from pathlib import Path
 def test_backup_group_refunds_partial_placement_and_expires_only_its_own_references(tmp_path):
     root = Path(__file__).resolve().parents[1]
     xs = (root / "xs/lib/cba-scorpion-backup.xs").read_text()
-    xs = xs.replace("for (slot = 0; < 6)", "for (int slot = 0; slot < 6; ++slot)")
+    xs = re.sub(r"for \((\w+) = 0; < (\d+)\)", r"for (int \1 = 0; \1 < \2; ++\1)", xs)
     pads = "\n".join(f"xsArraySetVector(gBackupPads, {slot}, vector({slot}, 0, 0));" for slot in range(48))
     harness = (root / "tests/cba_backup_runtime.cpp").read_text()
     source = tmp_path / "backup.cpp"

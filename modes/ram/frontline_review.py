@@ -69,11 +69,11 @@ def paired_teams(units, matchup, short):
 
 
 def staged_roster(units, rush=None):
-    """The commander stays home and occupies one military slot. Only survivors receive Rush."""
+    """The commander uses a wave slot except in Spain. Only survivors receive Rush."""
     speed = rush["movement_multiplier"] if rush else 1
     rate = rush["fire_rate_multiplier"] if rush else 1
     return {
-        c: dict(u, cap=u["cap"] - 1, speed=u["speed"] * speed, reload=u["reload"] / rate)
+        c: dict(u, cap=u["cap"] - (0 if c == 14 else 1), speed=u["speed"] * speed, reload=u["reload"] / rate)
         for c, u in units.items()
     }
 

@@ -1,9 +1,9 @@
-# Offline CBA field guide for RAM v0.14.3 and Speed v0.3.3
+# Offline CBA field guide for RAM v0.14.4 and Speed v0.3.4
 
-Players can open [the offline planner](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.3-speed-v0.3.3/CBA-Player-Guide.html) directly from the [extracted friends ZIP](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.3-speed-v0.3.3/CBA-RAM-0.14.3-and-RA-Speed-0.3.3-Friends-Guide-6.zip). It works without an account, a server or a connection to the game. The [one-page hero sheet](../../output/pdf/CBA-Speed-Rush-Hero-Tiers-v0.3.3.pdf) covers all 12 bands.
+Players can open [the offline planner](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.4-speed-v0.3.4/CBA-Player-Guide.html) directly from the [extracted friends ZIP](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.4-speed-v0.3.4/CBA-RAM-0.14.4-and-RA-Speed-0.3.4-Friends-Guide-7.zip). It works without an account, a server or a connection to the game. The [one-page hero sheet](../../output/pdf/CBA-Speed-Rush-Hero-Tiers-v0.3.4.pdf) covers all 12 bands.
 
 - **Hero tiers** shows every kill band, birth interval and the base HP, attack and range of a new arrival including tier bonuses. Pick a row or enter a personal kill count to see the next threshold. Open **Compare one minute of new heroes** to see how many fit and how much damage their first hits can do against your chosen army. Try 19 and 20 free slots at 1,500 and 2,000 kills against Longbowmen.
-- **Castle armies** compares RAM and Speed for each civilization. Enter a Castle soldier target and the surviving Castle count. The planner starts with one commander and no new heroes. Open the army settings to change the number gathered, other military, free lobby slots and rate of new heroes. Add up to three allies under **Time a team push**. A blocked group gets an explanation and an optional smaller plan for the team. Only pressing the smaller targets button changes the requested counts.
+- **Castle armies** compares RAM and Speed for each civilization. Enter a Castle soldier target and the surviving Castle count. The planner starts with one commander and no new heroes. Spain has a separate pool of 60 regular and Elite Conquistadors. Other units still need free lobby slots. Open the army settings to change the number gathered, other military, free lobby slots and rate of new heroes. Add up to three allies under **Time a team push**. A blocked group gets an explanation and an optional smaller plan for the team. Only pressing the smaller targets button changes the requested counts.
 - **Gathering time** starts from fresh timers with no losses, extra training, travel, blocked pads or hill rewards. Check the military count and next wave on your white King in both modes. A simultaneous hero and Castle wave can compete for the last slot. For Malay the guide tests both one and half a military point per soldier. Each Karambit takes half a lobby slot.
 - **Arrive together** uses the length of each army's route to a meeting point and the remaining team Rush time. Check the game clock and send slower groups first. The planner shows how far apart you would arrive by leaving together. See the [worked example](../../docs/cba-approaches.md).
 - **Volleys before contact** compares a stationary shooter with one moving back up to twelve tiles between attacks. Pick the team with Rush in the separate matchup menu. The estimate assumes the boost lasts until contact. Only ranged against melee pairs have this comparison.
@@ -40,7 +40,7 @@ python -m pytest releases/windows-setup/test_setup.py
 python releases/player-guide/build.py --bundle
 ```
 
-The ZIP ending in `-Friends-Guide-6.zip` in `dist/windows-setup` contains setup, the field guide, printable Speed tier sheet, start instructions and SHA-256 checksums. The build does not publish it or install into a player profile.
+The ZIP ending in `-Friends-Guide-7.zip` in `dist/windows-setup` contains setup, the field guide, printable Speed tier sheet, start instructions and SHA-256 checksums. The build does not publish it or install into a player profile.
 
 ## Check
 

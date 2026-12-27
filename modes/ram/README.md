@@ -1,10 +1,10 @@
-# CBA Hero 4v4 RAM v0.14.3 private beta
+# CBA Hero 4v4 RAM v0.14.4 private beta
 
-Spanish Conquistadors arrive every 11 game seconds. The military limit is 56 in RAM.
+Spain can gather 60 Conquistadors, including Elites. The commander, heroes and support use only lobby space. Waves arrive every 11 game seconds. Scorpion Backup calls six invincible Scorpions for 50 seconds. Their bolts can destroy a Castle in one hit.
 
 The original commander gains 5 HP and 3 pierce attack every eight game seconds while alive. Later heroes keep their tier bonuses. Start a fresh match for this change.
 
-Choose the matching **local RAM v0.14.3 Data Mod** and v0.14.3 scenario
+Choose the matching **local RAM v0.14.4 Data Mod** and v0.14.4 scenario
 in a fresh skirmish. Leave Full Tech Tree unchecked. The older published
 multiplayer pair uses its own scenario and Data Mod. Keep them together.
 
@@ -26,8 +26,8 @@ second shows your kills, hero production and progress to the next age and hero.
 Deselect for three seconds before checking again. Your Backup King remains separate.
 
 If a wave is at least six game seconds overdue because the army or lobby
-is full, a private reminder appears once per match. Your commander, other
-heroes and support can reduce the room left for Castle soldiers. Move the
+is full, a private reminder appears once per match. In Spain, the white King reports regular and Elite Conquistadors together.
+For other civilizations, heroes and support share the military limit. Move the
 Penguin onto snow to pause new heroes while gathering troops. Put it back
 on the road to resume. See the [group planning examples](../../docs/cba-armies.md#planning-a-mixed-army).
 
@@ -317,8 +317,8 @@ the local RAM Data Mod under the selected profile.
 For subscribed games use [Wiorius's RAM listing 605347](https://www.ageofempires.com/mods/details/605347/).
 Restart DE to refresh subscribed mods and check its version before hosting.
 Select the Data Mod first, then its matching scenario. The scenario file
-alone does not carry the sound assets. For the v0.14.3 installer, select
-the local v0.14.3 Data Mod on every PC.
+alone does not carry the sound assets. For the v0.14.4 installer, select
+the local v0.14.4 Data Mod on every PC.
 
 The [older unlisted mod 551448](https://www.ageofempires.com/mods/details/551448/)
 and `publication.json` record the v0.13.0 release. A second-client download

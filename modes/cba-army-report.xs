@@ -54,7 +54,7 @@ string cbaReportArmy(int color = 0, int owner = 0) {
     if (total == 0) return("<YELLOW>No surviving Castles.");
     int interval = xsArrayGetInt(gCbaIntervalByCiv, civ);
     int limit = xsArrayGetInt(gCbaCapByCiv, civ);
-    float occupied = xsPlayerAttribute(owner, cAttributeMilitaryPopulation) - 1;
+    float occupied = cbaArmyOccupied(owner, civ);
     if (occupied < 0) occupied = 0;
     int used = xsCeilToInt(occupied);
     float gap = 1.0 * used - occupied;
@@ -64,7 +64,9 @@ string cbaReportArmy(int color = 0, int owner = 0) {
     else line = line + "Route " + level;
     if (total == 1) line = line + " | 1 Castle";
     else line = line + " | " + total + " Castles";
-    line = line + " / " + interval + "s | Military ";
+    line = line + " / " + interval + "s | ";
+    if (civ == 14) line = line + "Conquistadors ";
+    else line = line + "Military ";
     if (gap == 0.0) line = line + used;
     else if (gap == 0.5) line = line + (used - 1) + ".5";
     else line = line + occupied;
@@ -119,6 +121,7 @@ void cbaWaveHint(int color = 0) {
     xsArraySetInt(gCbaWaveHintSeen, color, 1);
     if (owner == xsUnsyncGetLocalPlayerId()) {
         if (blocked == 1) xsChatData("<YELLOW>Castle waves need population space. Select your white King for details.");
+        else if (civ == 14) xsChatData("<YELLOW>Conquistador limit reached. Heroes and support use separate space.");
         else xsChatData("<YELLOW>Waves paused. Heroes and trained troops count. Check your white King.");
     }
 }

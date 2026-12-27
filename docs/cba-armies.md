@@ -1,22 +1,19 @@
 # Castle armies in RAM and Speed Rush
 
-Each row identifies the unit actually created at a living Castle. The names and base health were checked against the installed English DE dataset. The columns give the military threshold, seconds per wave and flat health bonus for the private beta. Malay also get +1 melee armour. For computer allies, see [computer players](cba-computer-players.md). Four living Castles can assemble 24 soldiers in six wave intervals when military and lobby limits and placement permit. With two Castles it takes twelve intervals. A military threshold also accounts for other military already on the field.
+Each row identifies the unit actually created at a living Castle. The names and base health were checked against the installed English DE dataset. The columns give the military threshold, seconds per wave and flat health bonus for the private beta. Malay also get +1 melee armour. For computer allies, see [computer players](cba-computer-players.md). Four living Castles can assemble 24 soldiers in six wave intervals when military and lobby limits and placement permit. With two Castles it takes twelve intervals. Except for Spain, the military threshold includes the other military already on the field.
 
 ### Spanish regrouping
 
-With all four Castles and room for every wave, the first 24 Conquistadors
-take 66 game seconds instead of 72. At one minute both versions have 20.
-At 100 seconds the new group has 36 instead of 32. Active heroes and support
-can reduce the available space. See the [gathering table](cba-gathering.csv).
+Spain can have 60 regular and Elite Conquistadors combined. All surviving
+Conquistadors count, including troops away from the group and RAM reserves
+already on the field. Your commander, heroes, Backup and other support only
+use lobby population. Select the white King to see the live count.
 
-In a paired screen, we rotated the other 61 civilizations through three
-allied slots and four opposing slots, keeping each lineup fixed across the
-two Spanish settings. At 100 seconds, the average team kill margin changed
-from −5.61 to −2.13 in RAM and from −5.62 to −2.09 in Speed. The Spanish side
-had a positive margin in 31 of 61 lineups, up from 30. In a separate boosted
-three-against-four screen the count stayed at 29. These are 35-second
-simulations with mixed ranks, frontal contact, a commander slot reserved and
-no hero reinforcements. Multiplayer results will depend on movement and focus fire.
+Each Castle provides one soldier every 11 game seconds. With all four
+Castles, enough lobby space and clear exits, 24 soldiers take 66 seconds
+and 60 take 165 seconds (2 minutes 45 seconds). At 59, only one arrives.
+Upgrading a soldier keeps the slot occupied. Losing one frees a slot for a
+replacement. See the [gathering table](cba-gathering.csv).
 
 ### Castle roster
 
@@ -35,7 +32,7 @@ no hero reinforcements. Multiplayer results will depend on movement and focus fi
 | Vikings | Elite Berserk (694) | 80 / 8 / +8 | 80 / 8 / +8 | Cycle injured Berserks home to regenerate and let the second rank take the next fight. |
 | Mongols | Elite Mangudai (561) | 60 / 9 / +0 | 56 / 9 / +0 | Use Mangudai mobility to pick off siege while allied infantry holds the main approach. Limit how many Mangudai can kite and focus siege during a Rush. |
 | Celts | Elite Woad Raider (534) | 76 / 8 / +6 | 76 / 8 / +6 | Use Woad Raiders to reach an exposed flank. Their fast replacement supports repeated small raids alongside the main push. |
-| Spanish | Conquistador (771) | 56 / 11 / +0 | 52 / 11 / +0 | Gather Conquistadors behind a screen. An extra wave of room and an eleven-second interval help replace losses between pushes. Regroup Conquistadors every eleven seconds. The limit stays four below RAM to account for concentrated fire during Rush. |
+| Spanish | Conquistador (771) | 60 / 11 / +0 | 60 / 11 / +0 | Count regular and Elite Conquistadors together. Let heroes screen the gun line while you gather a full group. |
 | Aztecs | Elite Jaguar Warrior (726) | 80 / 9 / +0 | 80 / 9 / +0 | Keep Jaguars near allied archers when an enemy infantry mass is ready to commit. |
 | Maya | Elite Plumed Archer (765) | 72 / 9 / +0 | 72 / 9 / +0 | Kite with Plumed Archers along a clear retreat path. Let allies pin targets that can outrun a foot archer. |
 | Huns | Elite Tarkan (757) | 72 / 11 / +0 | 68 / 11 / +0 | Shorten Tarkan replacement. Breaking buildings has value only when a teammate can keep defenders occupied. Stagger the size of the Tarkan building dive during Rush. |
@@ -89,9 +86,9 @@ no hero reinforcements. Multiplayer results will depend on movement and focus fi
 
 The [approach comparison](cba-approaches.md) covers travel and the opening volleys for every ranged and melee pairing. For 24 Teutonic Knights and 24 Karambits travelling 54 tiles, the slower group can leave 17 seconds earlier to arrive at about the same time.
 
-The [100-second gathering table](cba-gathering.csv) covers RAM v0.14.1 and Speed v0.3.1. Each row starts with four Castles, a living commander, zero or six other soldiers and ample free lobby space. The cells count new Castle soldiers. The hero intervals follow the [personal kill ladder](cba-specialists.md). Both timers start fresh. No troops die or get stuck in this test.
+The [100-second gathering table](cba-gathering.csv) covers RAM v0.14.4 and Speed v0.3.4. Each row starts with four Castles, a living commander, zero or six other soldiers and ample free lobby space. The cells count new Castle soldiers. The hero intervals follow the [personal kill ladder](cba-specialists.md). Both timers start fresh. No troops die or get stuck in this test.
 
-Castle births check the current military count before **each soldier**. The Penguin is excluded. Heroes still need free lobby slots and can raise the military count above the Castle threshold. A wave can stop halfway. If the first soldier cannot fit, the wave stays due and retries when there is room. Moving your Penguin onto snow pauses future heroes. Existing units still count.
+Castle births check the relevant limit before **each soldier**. Spain checks only living Conquistadors and Elites. The Penguin is excluded. Heroes still need free lobby slots and can raise the military count above the Castle threshold. A wave can stop halfway. If the first soldier cannot fit, the wave stays due and retries when there is room. Moving your Penguin onto snow pauses future heroes. Existing units still count.
 
 The following counts show how many of the 62 civilizations can gather at least 24 Castle soldiers in 100 game seconds. Ranges account for arrivals on the same tick and a comparison using half a military point per Karambit. The observed rule uses one military point and half a lobby slot. Use the lower value when planning. The 24-soldier group represents six full waves. Choose the group size that suits your allies.
 
@@ -99,9 +96,9 @@ The following counts show how many of the 62 civilizations can gather at least 2
 |---|---:|---:|---:|---:|
 | Paused | 61 | 61 | 62 | 61 |
 | Every 5s | 57 | 56 | 57 | 56 |
-| Every 4s | 57 | 55–56 | 57 | 56 |
-| Every 3s | 54–56 | 48–52 | 56 | 50–52 |
-| Every 4s and every 6s | 52 | 46–47 | 52 | 47 |
+| Every 4s | 57 | 56 | 57 | 56 |
+| Every 3s | 55–56 | 49–53 | 56 | 51–53 |
+| Every 4s and every 6s | 53 | 47–48 | 53 | 48 |
 
 - **Persians** can gather 24 War Elephants in 84 seconds with heroes paused and only their commander already on the field. Five-second heroes leave space for 20. Consider sending that mixed group or pausing heroes before the next build-up.
 - **Khmer** in Speed have a 24-point Castle limit. With their commander alive, 23 Ballista Elephants fit when heroes are paused. Three-second heroes leave room for eight or nine. A teammate can supply the frontline while these elephants gather behind it.

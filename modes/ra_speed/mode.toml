@@ -1,7 +1,7 @@
 [mode]
 id = "ra_speed"
 name = "CBA Hero 4v4: RA Speed"
-version = "0.3.3"
+version = "0.3.4"
 description = "Gather Castle armies at home and coordinate team attacks. After minute 15, losing a teammate gives survivors double movement and 1.8x attack rate for five game minutes."
 authors = []
 tags = ["cba", "hero", "arena", "4v4", "speed"]
@@ -139,9 +139,9 @@ reason = "Use Woad Raiders to reach an exposed flank. Their fast replacement sup
 
 [[civilization_balance.adjustments]]
 civilization = 14
-army_cap = 52
+army_cap = 60
 spawn_seconds = 11
-reason = "Regroup Conquistadors every eleven seconds. The limit stays four below RAM to account for concentrated fire during Rush."
+reason = "Keep the same 60 Conquistador limit during Rush. Heroes and support use lobby space separately."
 
 [[civilization_balance.adjustments]]
 civilization = 15

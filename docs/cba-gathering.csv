@@ -25,8 +25,8 @@ Speed,Mongols,Elite Mangudai,561,56,9,0,44,37 to 38,35,31 to 32,28
 Speed,Mongols,Elite Mangudai,561,56,9,6,44,33,31 to 32,28,24
 Speed,Celts,Elite Woad Raider,534,76,8,0,48,48,48,44,40
 Speed,Celts,Elite Woad Raider,534,76,8,6,48,48,45 to 46,40,36 to 37
-Speed,Spanish,Conquistador,771,52,11,0,36,32,29 to 30,26,24
-Speed,Spanish,Conquistador,771,52,11,6,36,28,26,23 to 24,20
+Speed,Spanish,Conquistador,771,60,11,0,36,36,36,36,36
+Speed,Spanish,Conquistador,771,60,11,6,36,36,36,36,36
 Speed,Aztecs,Elite Jaguar Warrior,726,80,9,0,44,44,44,44,40
 Speed,Aztecs,Elite Jaguar Warrior,726,80,9,6,44,44,44,40 to 41,36 to 37
 Speed,Maya,Elite Plumed Archer,765,72,9,0,44,44,44,40,36
@@ -149,8 +149,8 @@ RAM,Mongols,Elite Mangudai,561,60,9,0,44,40,37,32 to 33,29 to 31
 RAM,Mongols,Elite Mangudai,561,60,9,6,44,36,33,29 to 30,28
 RAM,Celts,Elite Woad Raider,534,76,8,0,48,48,48,44,40
 RAM,Celts,Elite Woad Raider,534,76,8,6,48,48,45 to 46,40,36 to 37
-RAM,Spanish,Conquistador,771,56,11,0,36,36,32,28,24
-RAM,Spanish,Conquistador,771,56,11,6,36,32,28,24,22 to 23
+RAM,Spanish,Conquistador,771,60,11,0,36,36,36,36,36
+RAM,Spanish,Conquistador,771,60,11,6,36,36,36,36,36
 RAM,Aztecs,Elite Jaguar Warrior,726,80,9,0,44,44,44,44,40
 RAM,Aztecs,Elite Jaguar Warrior,726,80,9,6,44,44,44,40 to 41,36 to 37
 RAM,Maya,Elite Plumed Archer,765,72,9,0,44,44,44,40,36

@@ -244,7 +244,7 @@ input[aria-invalid=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px v
         <label>Free lobby slots<input class="free" type="number" min="0" max="500" placeholder="No limit" step="0.5" inputmode="decimal"></label>
         <label class="wide">New heroes by kill tier<select class="production"><option value="0">No new heroes</option></select></label>
       </div>
-      <p>Count your commander, existing heroes, support and any troops away from the group under Other military. Exclude the Penguin. Enter only the lobby slots still free, or leave blank for unlimited space.</p>
+      <p>Count your commander, heroes and support under Other military. Exclude the Penguin. For Spain, enter all living Conquistadors and Elites under Already gathered. Only they count toward 60. Enter the remaining lobby slots or leave blank for unlimited space.</p>
     </details>
   </template>
   <div id="your-force"></div>
@@ -253,9 +253,9 @@ input[aria-invalid=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px v
     <div><span class="label" id="gather-label">Time to gather</span><div class="big" id="waves"></div><p id="calculation"></p></div>
   </div>
   <div class="label">Team tactic</div><p id="tactic"></p>
-  <table id="compare" aria-label="Castle rules by mode"><thead><tr><th>Mode</th><th>Wave</th><th>Military limit</th><th>HP bonus</th></tr></thead><tbody id="modes"></tbody></table>
+  <table id="compare" aria-label="Castle rules by mode"><thead><tr><th>Mode</th><th>Wave</th><th id="army-limit-title">Military limit</th><th>HP bonus</th></tr></thead><tbody id="modes"></tbody></table>
   <p class="hint">Time starts when waves begin, a few seconds into a fresh match. Estimates assume clear spawns and exclude travel, losses, hill rewards and new training. Rush keeps the same wave interval. Select your white King to check the timer and military count.</p>
-  <p class="hint">The military limit pauses Castle waves. Heroes and trained support can take you over it until you lose troops. A Karambit uses one military slot and half a lobby slot. Split groups larger than 60 and keep a fast commander behind your front line.</p>
+  <p class="hint">Spain has room for 60 regular and Elite Conquistadors combined. Heroes and support still need lobby slots. Other civilizations share their military limit with heroes and support. A Karambit uses one military slot and half a lobby slot. Split groups larger than 60 and keep a fast commander behind your front line.</p>
   <details id="team">
     <summary>Time a team push</summary>
     <p>Use the army above for your own timing. Add up to three allies with their own targets. Open the settings under each ally to change troops already on the field, free slots and new heroes.</p>
@@ -324,7 +324,7 @@ input[aria-invalid=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px v
   <details open><summary>Gather and reinforce</summary>
     <p>Your Sheep starts on HOLD. Gather several waves at home, agree on a lane and send them together. Move the Sheep to redirect later waves. Each raze after the first builder reward earns another pair of villagers.</p>
     <p>To gather heroes alongside Castle troops on HOLD, move the Penguin to the first road position. The starting position sends heroes 13 tiles farther forward. Snow pauses hero production.</p>
-    <p>For backup, keep the Backup King on its mark and leave six population slots. Six Scorpions arrive together for 50 seconds with 100 extra HP and 8 extra pierce attack each.</p>
+    <p>Keep the Backup King on its mark and leave six population slots. Once per match, six invincible Scorpions arrive together for 50 seconds. One hit can destroy a Castle. Ordinary Scorpions keep their normal stats.</p>
   </details>
   <details id="computer-players"><summary>Play with computer teammates</summary>
     <p>Choose the default AI in the lobby. Both maps include the tactics. Computers gather several waves, look for an opening at a gate and focus on Castles. They keep fighting while a Castle stands. Leave space inside their bases for production buildings.</p>
@@ -470,7 +470,8 @@ function simulate(army,mode,castles,target,force,heroFirst,weighted) {
   const cost = army.id === 1125 ? 0.5 : 1;
   const militaryCost = weighted ? cost : 1;
   let {gathered,other,free,seconds} = force;
-  let occupied = other + gathered * militaryCost;
+  const spanish = army.id === 771;
+  let occupied = spanish ? gathered : other + gathered * militaryCost;
   let time = 0, waves = 0, heroes = 0;
   while (gathered < target) {
     time += interval;
@@ -479,7 +480,7 @@ function simulate(army,mode,castles,target,force,heroFirst,weighted) {
     const arrivals = Math.min(due - heroes, Math.floor(free));
     heroes += arrivals;
     free -= arrivals;
-    occupied += arrivals;
+    if (!spanish) occupied += arrivals;
     waves++;
     for (let i = 0; i < castles; i++) {
       if (free < cost || occupied >= limit) {
@@ -556,7 +557,7 @@ function muster(army,castles,input,settings) {
         count + " soldiers possible. " + (min ? "Aim for " + min + " to allow for either outcome." : "Leave an extra slot.");
   } else {
     const population = scenarios.every(s => s.reason === "population");
-    result.label = population ? "Lobby population" : "Military limit";
+    result.label = population ? "Lobby population" : army.id === 771 ? "Conquistador limit" : "Military limit";
     result.title = population ? "Need more space" : "Above the limit";
     const paused = simulate(army,mode,castles,target,{...force,seconds:[]},true,false);
     result.detail = "Can gather " + count + " of " + target + ". " +
@@ -565,6 +566,7 @@ function muster(army,castles,input,settings) {
          force.seconds.length && paused.gathered > max ?
            "Pausing heroes lets you gather " + paused.gathered + ". Lower the target or make room." :
          population ? "Free up population or choose a smaller group." :
+         army.id === 771 ? "Spain can keep 60 regular and Elite Conquistadors combined." :
          "Heroes, support and your commander share the military limit.");
   }
   return result;
@@ -841,6 +843,7 @@ function updateArmy() {
   const own = muster(army,castles,el("count"),el("your-force"));
   show("army-civ",army.civ + " · " + (mode === "ram" ? "RAM" : "Speed"));
   show("army-unit",army.unit);
+  show("army-limit-title",army.id === 771 ? "Conquistador limit" : "Military limit");
   show("builders","First builder pair at " + plural(army.razes,"raze") +
        " · Castle Age at " + army.castleKills + " kills · Imperial at " + army.imperialKills);
   show("tactic",army.note);
