@@ -32,6 +32,32 @@ Choose the enemy Castle army in the [offline guide](../releases/player-guide/REA
 
 These examples came from 18 suggested lineups. For each opposing civilization the script started at a different point in the list and kept a lineup that finished ahead across all eight cases. The counter table therefore shows selected examples. It does not measure the chance of winning. A different randomized team can perform much worse, especially when a three-player Persian side is in Rush.
 
+## When both armies are full
+
+If you usually wait at home until the Castle waves stop, use the [full-army picks for all 62 opponents](cba-full-armies.csv). Once both sides have reached their limits, a slower wave timer only matters when replacing losses. The test keeps those replacements at home.
+
+Against four **Goths**, keep **Teutons and Slavs** between the Huskarls and your **Malians and Gurjaras**. The two back lines deal melee damage at range, so the Huskarls’ high pierce armour offers little protection. This lineup also finished ahead against three Goth players with Rush active. Against **Persians**, bring **Teutons, Italians, Saracens and Varangians** instead.
+
+The original guide lineups stayed ahead in every full-army case against 49 opponents. For the other 13, try these combinations if you expect a long buildup. Each of these teams also passed the original eight timed cases.
+
+| Repeated opponent | Four allies to try |
+|---|---|
+| Teutons | Byzantines, Lithuanians, Chinese, Persians |
+| Aztecs | Byzantines, Persians, Chinese, Armenians |
+| Huns | Teutons, Slavs, Malians, Gurjaras |
+| Italians | Teutons, Persians, Malians, Varangians |
+| Malians | Romans, Slavs, Turks, Varangians |
+| Lithuanians | Inca, Danes, Italians, Saracens |
+| Romans | Japanese, Muisca, Malians, Armenians |
+| Athenians | Romans, Slavs, Turks, Varangians |
+| Jurchens | Teutons, Slavs, Malians, Gurjaras |
+| Khitans | Teutons, Slavs, Malians, Gurjaras |
+| Macedonians | Teutons, Italians, Saracens, Varangians |
+| Saxons | Aztecs, Teutons, Franks, Berbers |
+| Varangians | Sicilians, Vikings, Saracens, Wu |
+
+Each suggested team faced the same opponent under 18 conditions. RAM, Speed and three surviving players with Rush were each tested with two approach widths and three target formations. The Rush group could already be full when the bonus started. We used the original 35-second engagement, commander at home and ordinary Castle troops only. The simulation tracks the percentage of each side’s original HP remaining. A positive margin favours the mixed team. We chose lineups that held up across these cases, so the results show possible counters, with no guarantee against human players. The CSV gives the original example’s count of positive cases and the margins for the recommended team.
+
 ## All 62 civilizations
 
 The [complete comparison](cba-team-balance.csv) has 496 rows. We changed 27 armies and kept the other 35 base profiles. The delay for matching teammates applies to all 62. A slash separates RAM and Speed where they differ. A dash means the setting stayed the same.
@@ -100,6 +126,7 @@ python modes/ram/team_review.py ram dist/team-ram.csv
 python modes/ram/team_review.py ra_speed dist/team-speed.csv
 python modes/ram/team_review.py ra_speed dist/team-rush.csv --gather 100 180 --rush
 python modes/ram/counter_teams.py
+python modes/ram/full_army_review.py
 \`\`\`
 
 These offline comparisons prioritize playtests. Actual targeting, kiting, Castle fire, terrain, native abilities, unit upgrades, hero management and player coordination can change the result. No live match was run for these builds.

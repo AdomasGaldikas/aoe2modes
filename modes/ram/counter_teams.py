@@ -31,14 +31,14 @@ LINEUPS = (
 FOCUS = {3: 0, 8: 1, 4: 2, 5: 3}
 
 
-def counter_margin(units, rush, enemy, lineup, seconds):
+def counter_margin(units, rush, enemy, lineup, seconds, formation="mixed", wide=False):
     attacker = units[enemy]
     copies = 3 if rush else 4
     repeated = dict(attacker, seconds=attacker["seconds"] + (3 if rush else 6))
     if rush:
         repeated.update(speed=attacker["speed"] * rush["movement_multiplier"],
                         reload=attacker["reload"] / rush["fire_rate_multiplier"])
-    return fight([units[k] for k in lineup], [repeated] * copies, seconds, "mixed", False)
+    return fight([units[k] for k in lineup], [repeated] * copies, seconds, formation, wide)
 
 
 def responses():
