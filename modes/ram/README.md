@@ -2,10 +2,10 @@
 
 [Play the new Backup call](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.7-speed-v0.3.6/RAM-Scorpion-Backup.mp3) · [Download for Windows](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.7-speed-v0.3.6/CBA-RAM-0.14.7-Speed-0.3.6-No-EXE.zip)
 
-One RAM package contains the scenario, Data Mod and audio. Select the matching
-pair in a fresh lobby. No extra sound pack is needed. The [current listing](https://www.ageofempires.com/mods/details/605347/)
-and the [unlisted archive](https://www.ageofempires.com/mods/details/551448/) are independent
-subscriptions. Check the version on the current listing before playing.
+[Subscribe to RAM v0.14.7](https://www.ageofempires.com/mods/details/605347/) once for the scenario, Data Mod and all sounds.
+Select **RAM v0.14.7** first, then **CBA Hero 4v4 RAM v0.14.7** under Custom Scenario.
+The old v0.13.0 entry remains unlisted. If that is your only subscription,
+use the link above to get the current package.
 
 When a call succeeds, a horn opens the announcement, the existing announcer names
 the player and a six-shot volley closes it. The audible volley is a signal and
@@ -338,9 +338,9 @@ Select the Data Mod first, then its matching scenario. The scenario file
 alone does not carry the sound assets. For the v0.14.7 File Explorer ZIP, select
 the local v0.14.7 Data Mod on every PC.
 
-The [older unlisted mod 551448](https://www.ageofempires.com/mods/details/551448/)
-and `publication.json` record the v0.13.0 release. A second-client download
-and fresh multiplayer audio test still need verification.
+The [publication record](../../docs/ra-audit-plan.md#2026-12-28-aoe-mods) lists the current uploads.
+The historical [v0.13.0 record](publication.json) belongs to unlisted entry 551448.
+A second-client download and fresh multiplayer audio test still need verification.
 
 `RAM-Sounds-v0.6.0.zip` is historical. It contains the same scenario and speech as a normal resource
 mod, with no `.dat`. Players can unpack it into a folder under `mods/local`,

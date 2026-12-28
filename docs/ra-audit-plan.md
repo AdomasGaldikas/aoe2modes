@@ -6,6 +6,28 @@ Goal: audit the maintained RA source and serialized scenario, fix confirmed logi
 and map-design defects, validate the changes, and push a reproducible candidate.
 Automated checks cannot certify DE pathfinding or multiplayer scheduling.
 
+## 2026-12-28 AoE Mods
+
+Both existing Wiorius listings were updated in place. The Age of Empires
+search returned these two results. The service labels both uploads version 1.2.
+Players should match the scenario version in the title.
+
+| Public listing | Uploaded archive | Bytes | Size on AoE | Contents |
+| --- | --- | ---: | ---: | --- |
+| [RAM v0.14.7](https://www.ageofempires.com/mods/details/605347/) | RAM-v0.14.7-mixed-content.zip | 117,051,333 | 111.63 MB | Scenario, Data Mod, sounds and speech |
+| [RA Speed v0.3.6](https://www.ageofempires.com/mods/details/605143/) | RA-Speed-v0.3.6-scenario.zip | 131,129 | 128.06 KB | Scenario |
+
+Keep [archive 551448](../modes/ram/publication.json) unlisted. It belongs to RAM
+v0.13.0. Its subscribers need to opt into the current RAM listing separately.
+
+[GitHub release](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.7-speed-v0.3.6) · [SHA-256 checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.7-speed-v0.3.6/SHA256SUMS)
+
+The two local upload archives matched the release checksums. All ten GitHub
+downloads were verified without signing in. The Windows copy test matched 912
+game files. The offline suite passed 194 tests and skipped the symbolic link
+test because the Windows account could not create links. A second PC still
+needs to confirm the subscription download and in-game audio.
+
 ## 2026-12-28 RAM v0.14.7 Scorpion Backup audio
 
 The eight v4 WAV files combine the original Piper player announcements with

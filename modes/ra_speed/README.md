@@ -1,4 +1,4 @@
-# CBA Hero 4v4 RA Speed v0.3.6 private beta
+# CBA Hero 4v4 RA Speed v0.3.6
 
 [Team balance across 62 civilizations](../../docs/cba-team-balance.md) · Goths now have a 72 military limit, ten-second waves and native Huskarl HP. On either team, two, three or four players choosing the same civilization add 1, 3 or 6 seconds to their own Castle intervals. The white King reports the adjusted time.
 
@@ -42,8 +42,9 @@ one group. Military units and heroes still select by exact unit type.
 
 The [offline guide](../../releases/player-guide/README.md) includes the
 matching printable tier sheet. Share the same build with your team and
-start a fresh match. The public [Age Mods listing](https://www.ageofempires.com/mods/details/605143/)
-is separate from this private beta.
+start a fresh match. [Subscribe to RA Speed v0.3.6](https://www.ageofempires.com/mods/details/605143/)
+for the scenario. Choose **Definitive Set** in the lobby. The Scorpion Backup
+horn and volley belong to RAM.
 
 Castle armies begin on HOLD. The Penguin starts on road position 3. To gather
 heroes with the troops by your Castles, move the Penguin to the first road
