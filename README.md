@@ -14,9 +14,11 @@ Spain can gather 60 Conquistadors, including Elites. The commander, heroes and s
 - **Builders** — Each new pair moves one tile to the two flags behind your Castles. Select your white King for the living builder count. Use Go to Idle Villager to cycle through available workers.
 - **Rear passages** — Use the shortcuts between allied bases, even after a teammate falls. All troops can cross friendly Castle rows, including Trebuchets. The six shortcuts check for enemy intruders once a second and remove them. Attack through the arena.
 
-**[Download RAM v0.14.6 and RA Speed v0.3.6 for Windows](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.6-speed-v0.3.6/CBA-RAM-0.14.6-and-RA-Speed-0.3.6-Friends-Guide-9.zip)** · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.6-speed-v0.3.6) · [Printable hero tiers](output/pdf/CBA-Speed-Rush-Hero-Tiers-v0.3.6.pdf)
+**[Download RAM v0.14.6 and RA Speed v0.3.6 for Windows without an installer](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.6-speed-v0.3.6/CBA-RAM-0.14.6-Speed-0.3.6-No-EXE.zip)** · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.6-speed-v0.3.6) · [Printable hero tiers](output/pdf/CBA-Speed-Rush-Hero-Tiers-v0.3.6.pdf)
 
-Extract the ZIP, close AoE II: DE and run the unsigned installer. Start a fresh Custom Scenario. Select **Definitive Set** for Speed or **local RAM v0.14.6** for RAM. Check that Full Tech Tree is off after choosing the scenario. Use the default AI for computer slots. Both maps include their own [computer player tactics](docs/cba-computer-players.md).
+Close the game and extract the ZIP. Copy the two folders `mods` and `resources` into your numbered profile under `%USERPROFILE%\Games\Age of Empires 2 DE`. Leave your Windows security settings in place. [Full instructions and optional setup](releases/windows-setup/README.md) are available.
+
+Start a fresh Custom Scenario. Select **Definitive Set** for Speed or **local RAM v0.14.6** for RAM. Check that Full Tech Tree is off after choosing the scenario. Use the default AI for computer slots. Both maps include their own [computer player tactics](docs/cba-computer-players.md).
 
 The starting leader gains +5 HP and +3 pierce attack every eight game seconds for as long as they survive. This update still needs live testing. See the [installation guide](releases/windows-setup/README.md) before hosting.
 

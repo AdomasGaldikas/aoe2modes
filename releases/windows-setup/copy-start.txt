@@ -1,0 +1,62 @@
+CBA HERO 4v4    RAM v{ram} + RA Speed v{speed}
+Age of Empires II Definitive Edition for Windows
+
+INSTALL WITH FILE EXPLORER
+
+1. If this is a new PC, open the game once to create a profile.
+   Close the game. Right-click the downloaded ZIP and choose Extract All.
+
+2. In the extracted folder, select BOTH folders named mods and resources.
+   Press Ctrl+C.
+
+3. In File Explorer, paste this into the address bar and press Enter.
+
+   %USERPROFILE%\Games\Age of Empires 2 DE
+
+   Open the numbered folder for the account you play on. You should
+   see a profile, mods or resources folder inside. If you play on
+   several accounts, check which one you want before pasting.
+
+4. Press Ctrl+V inside that numbered folder. Let Windows merge the folders.
+   Keep other mods, maps and saves in place. If prompted to replace a file,
+   skip it and check for a previous copy of this same version first.
+
+5. Start a fresh Custom Scenario. Choose the default AI for computer players.
+   Check that Full Tech Tree is off after choosing your map.
+
+   RA Speed     Use Definitive Set
+                CBA Hero 4v4 RA Speed v{speed}
+
+   RAM          Use the local RAM v{ram} Data Mod
+                CBA Hero 4v4 RAM v{ram}
+
+   Use the same versions on every PC in the lobby.
+
+CHECK THE FOLDER LAYOUT
+
+Inside the numbered folder you should have these paths.
+
+  mods\local\RAM-v{ram}\info.json
+  resources\_common\scenario\CBA Hero 4v4 RAM v{ram}.aoe2scenario
+  resources\_common\scenario\CBA Hero 4v4 RA Speed v{speed}.aoe2scenario
+
+If you see another folder named CBA between the number and those paths,
+move just the two extracted folders into the numbered folder. Leave the
+Steam game installation and its original data file alone.
+
+FIRST MATCH
+
+Gather several waves with the Sheep on HOLD. The white King reports
+wave timing, living builders, army space and milestones. Look for pairs
+of villagers at the two flags behind your Castles.
+
+To use Scorpion Backup, move the separate island King to the mark. Wait
+for the prompt, then return that King to snow within 12 game seconds.
+Let the prompt expire to cancel. Leave six free population slots.
+
+Friendly rear passages connect your team. Enemy shortcuts remove intruders.
+Attack through the arena.
+
+To remove only this version, close the game and move the two scenario
+files listed above and the RAM-v{ram} folder out of the profile.
+Leave the main mods and resources folders in place.
