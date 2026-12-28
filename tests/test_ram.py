@@ -195,13 +195,16 @@ def test_ram_civilization_balance_is_embedded_in_the_delivered_xs(ram):
                 f"{row['hit_points_bonus']}, worldPlayer);"
             )
             assert source.count(expected) == 1
-    assert "xsArraySetInt(gCbaCapByCiv, 35, 75);" in source
-    assert "xsArraySetInt(gCbaIntervalByCiv, 35, 9);" in source
+    assert "xsArraySetInt(gCbaCapByCiv, 3, 72);" in source
+    assert "xsArraySetInt(gCbaIntervalByCiv, 3, 10);" in source
+    assert "xsEffectAmount(cAddAttribute, 761, 0," not in source
+    assert "xsArraySetInt(gCbaCapByCiv, 35, 68);" in source
+    assert "xsArraySetInt(gCbaIntervalByCiv, 35, 10);" in source
     assert "xsArraySetInt(gCbaCapByCiv, 14, 60);" in source
     assert "xsArraySetInt(gCbaIntervalByCiv, 14, 11);" in source
     assert "xsArraySetInt(gCbaCapByCiv, 9, 56);" in source
     assert "xsArraySetInt(gCbaIntervalByCiv, 9, 14);" in source
-    assert "xsEffectAmount(cAddAttribute, 1236, 0, 18, worldPlayer);" in source
+    assert "xsEffectAmount(cAddAttribute, 1236, 0, 8, worldPlayer);" in source
 
 
 def test_ram_audio_targets_every_color_once(ram):

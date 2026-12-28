@@ -26,7 +26,7 @@ int owners[9]={0,7,3,6,1,8,2,5,4};
 int selectors[9]={0,6,8,4,7,1,5,3,2};
 int nativeToWorld(int n){for(int c=1;c<=8;c++)if(selectors[c]==n)return owners[c];return 0;}
 bool connected[9]={false,true,true,true,true,true,true,true,true};
-int seconds=0,nextRef=200000,gCbaUnitByCiv=-1,gCbaCapByCiv=-1;
+int seconds=0,nextRef=200000,gCbaUnitByCiv=-1,gCbaCapByCiv=-1,gCbaIntervalByCiv=-1;
 bool obstructed=false;
 const int cHeroStatus=40,cAttributeMilitaryPopulation=40,cAttributeKills=20,cSetUnitAttribute=10;
 int xsArrayCreateInt(int n,int v,const char*){arrays.emplace_back(n,v);return arrays.size()-1;}
@@ -104,6 +104,7 @@ void reset(){
     gRamTeamOneBank=0;gRamTeamTwoBank=0;gRamVoiceState=4;
     gCbaUnitByCiv=xsArrayCreateInt(9,4,"army");
     gCbaCapByCiv=xsArrayCreateInt(9,72,"civilization cap");
+    gCbaIntervalByCiv=xsArrayCreateInt(9,10,"civilization interval");
     variables[56]=1;
     for(int c=1;c<=8;c++){
         variables[137+c-1]=1000+owners[c];variables[32+c-1]=1;variables[40+c-1]=selectors[c];

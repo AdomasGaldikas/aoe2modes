@@ -6,6 +6,21 @@ Goal: audit the maintained RA source and serialized scenario, fix confirmed logi
 and map-design defects, validate the changes, and push a reproducible candidate.
 Automated checks cannot certify DE pathfinding or multiplayer scheduling.
 
+## 2026-12-28 Team picks in RAM v0.14.5 and RA Speed v0.3.5
+
+The [team comparison](cba-team-balance.md) covers 62 civilizations, 27 revised
+profiles and the original 35. The field limit for Goths goes from 84 to 72,
+the base interval from nine to ten seconds, and the four extra HP are removed.
+Only players with an identical active ally receive extra time between Castle
+waves. Two, three and four matching picks add one, three and six seconds.
+Vacancies, opposite colors and eliminated allies do not contribute.
+
+Offline checks exercise both sides, all colors, remapped owners, mixed teams,
+blocked births, a teammate falling mid-wave and refresh of the King report.
+Check actual player micro, pathfinding, native special attacks and the 3v4
+comeback in fresh multiplayer matches when the game is available. The
+simulation is especially sensitive to formation, cavalry flanks and kiting.
+
 ## 2026-12-27 Scorpion Backup and Spanish waves in RAM v0.14.4 and RA Speed v0.3.4
 
 Spain now checks its own living Conquistadors (771) and Elite Conquistadors

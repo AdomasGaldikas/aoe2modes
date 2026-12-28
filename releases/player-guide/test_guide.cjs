@@ -102,6 +102,28 @@ async function checkTravel(page,measured) {
   await page.locator("#team > summary").click();
   await page.locator("#matchup > summary").click();
   await checkCastle(page,measured);
+  await page.selectOption("#civ","Goths");
+  await page.fill("#count","24");
+  for(const mode of ["ram","speed"]) {
+    await page.selectOption("#mode",mode);
+    for(const [i,expected] of ["1:00","1:06","1:18","1:36"].entries()) {
+      if (i) {
+        await page.locator("#add-ally").click();
+        await page.locator(".ally > label:first-child select").last().selectOption("Goths");
+        const outputs = await page.locator(".ally output").allTextContents();
+        assert.deepEqual(outputs,Array(i).fill(expected));
+        assert.match(await page.textContent("#team-picks"),new RegExp("Goths × "+(i+1)));
+      }
+      assert.equal(await page.textContent("#waves"),expected + " · 6 waves");
+    }
+    const picks = page.locator(".ally > label:first-child select");
+    await picks.first().selectOption("Spanish");
+    await picks.nth(1).selectOption("Spanish");
+    assert.equal(await page.textContent("#waves"),"1:06 · 6 waves");
+    assert.deepEqual(await page.locator(".ally output").allTextContents(),["1:12","1:12","1:06"]);
+    for(let i=0;i<3;i++) await page.locator(".ally button").last().click();
+    assert.equal(await page.textContent("#waves"),"1:00 · 6 waves");
+  }
   await page.selectOption("#civ","Britons");
   const text = id => page.locator("#" + id).textContent();
   const lane = () => page.locator("#lane-rows tr").first().locator("td").allTextContents();
@@ -121,18 +143,18 @@ async function checkTravel(page,measured) {
   assert.equal(await page.locator("#lane-rows tr").count(),2);
   await page.locator("#sync-arrival").check();
   assert.equal(await routes.count(),2);
-  assert.equal(await text("rally-call"),"Meet in 1:56. Leave Teutons +0:54, Malay +1:11. 48 soldiers.");
+  assert.equal(await text("rally-call"),"Meet in 2:02. Leave Teutons +1:00, Malay +1:17. 48 soldiers.");
   assert.match(await text("arrival-gap"),/16 seconds/);
   await page.fill("#match-clock","15:00");
-  assert.equal(await text("rally-call"),"Meet at 16:56. Leave Teutons 15:54, Malay 16:11. 48 soldiers.");
+  assert.equal(await text("rally-call"),"Meet at 17:02. Leave Teutons 16:00, Malay 16:17. 48 soldiers.");
   await page.fill("#rush-left","300");
-  assert.equal(await text("rally-call"),"Meet at 16:25. Leave Teutons 15:54, Malay 16:02. 48 soldiers.");
+  assert.equal(await text("rally-call"),"Meet at 16:31. Leave Teutons 16:00, Malay 16:08. 48 soldiers.");
   assert.match(await text("march-note"),/lasts through/);
   assert.match(await text("arrival-gap"),/8 seconds/);
   await page.fill("#match-clock","18:50");
   await page.fill("#rush-left","70");
   assert.match(await text("march-note"),/on the way/);
-  assert.equal(await text("rally-call"),"Meet at 20:30. Leave Teutons 19:44, Malay 19:52. 48 soldiers.");
+  assert.equal(await text("rally-call"),"Meet at 20:42. Leave Teutons 19:50, Malay 19:58. 48 soldiers.");
   await page.fill("#rush-left","20");
   assert.match(await text("march-note"),/before travel/);
   await page.fill("#match-clock","14:59");
@@ -145,7 +167,7 @@ async function checkTravel(page,measured) {
   assert.deepEqual(await lane(),["4","11"]);
   assert.equal(await page.locator("#lane-controls").isVisible(),false);
   assert.equal(await page.locator("#rush-field").isVisible(),false);
-  assert.match(await text("rally-call"),/Meet at 61:55/);
+  assert.match(await text("rally-call"),/Meet at 62:01/);
   await routes.first().fill("0");
   assert.match(await text("rally-call"),/Meet at 61:20.*Teutons 61:20/);
   for (const bad of ["-1","3.5","501",""]) {
@@ -323,6 +345,26 @@ async function check(page) {
     return checked;
   }, lines.map(line => Array.from(line)));
   assert.equal(checks,496);
+  const counters = await page.evaluate(() => {
+    const enemy = document.getElementById("enemy");
+    const initial = enemy.value;
+    const choices = new Set(Array.from(document.getElementById("civ").options,o=>o.value));
+    let seen = 0;
+    for(const opt of enemy.options) {
+      enemy.value = opt.value;
+      enemy.dispatchEvent(new Event("input"));
+      const picks = document.getElementById("counter-team").textContent.split(" · ");
+      if (picks.length !== 4 || new Set(picks).size !== 4 || picks.some(s=>!choices.has(s)))
+        throw Error("Counter example for " + opt.value);
+      if (opt.value === "761" && picks.join("/") !== "Teutons/Slavs/Malians/Gurjaras") throw Error("Goths");
+      if (opt.value === "239" && picks.join("/") !== "Teutons/Italians/Saracens/Varangians") throw Error("Persians");
+      seen++;
+    }
+    enemy.value = initial;
+    enemy.dispatchEvent(new Event("input"));
+    return seen;
+  });
+  assert.equal(counters,62);
   await page.locator("#matchup summary").click();
   const measured = JSON.parse(fs.readFileSync(path.join(root,"modes/ram/assets/balance/screen-inputs.json"),"utf8"));
   // The frozen combat snapshot precedes the per-player melee grant in both scenarios.
@@ -429,21 +471,21 @@ async function check(page) {
   await other.fill("1");
   await page.selectOption("#civ","Persians");
   await page.fill("#count","24");
-  assert.equal(await text("waves"),"1:24 · 6 waves");
+  assert.equal(await text("waves"),"1:36 · 6 waves");
   await production.selectOption("2000");
-  assert.match(await text("calculation"),/20 of 24.*Pause heroes.*1:24/);
+  assert.match(await text("calculation"),/16 of 24.*Pause heroes.*1:36/);
   await production.selectOption("1500");
-  assert.match(await text("calculation"),/16 of 24/);
+  assert.match(await text("calculation"),/12 of 24/);
   await production.selectOption("5000");
   assert.match(await text("calculation"),/Pause heroes/);
   await production.selectOption("0");
   await gathered.fill("11");
-  assert.equal(await text("waves"),"0:56 · 4 waves");
+  assert.equal(await text("waves"),"1:04 · 4 waves");
   await free.fill("12.5");
   assert.equal(await text("waves"),"Need more space");
   assert.match(await text("calculation"),/23 of 24/);
   await free.fill("13");
-  assert.equal(await text("waves"),"0:56 · 4 waves");
+  assert.equal(await text("waves"),"1:04 · 4 waves");
   await gathered.fill("24");
   assert.equal(await text("waves"),"Ready now");
   await free.fill("0");

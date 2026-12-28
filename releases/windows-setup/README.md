@@ -1,8 +1,12 @@
 # CBA beta for Windows
 
-[Download Friends Guide 7](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.4-speed-v0.3.4/CBA-RAM-0.14.4-and-RA-Speed-0.3.4-Friends-Guide-7.zip) · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.4-speed-v0.3.4)
+[Download Friends Guide 8](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.5-speed-v0.3.5/CBA-RAM-0.14.5-and-RA-Speed-0.3.5-Friends-Guide-8.zip) · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.5-speed-v0.3.5)
 
-Friends Guide 7 pairs RAM v0.14.4 with RA Speed v0.3.4. The ZIP contains the installer, instructions, offline HTML planner, a one-page Speed hero reference and SHA-256 checksums. It leaves the previous public pair and earlier friend bundles intact. No separate AI files are needed.
+Friends Guide 8 pairs RAM v0.14.5 with RA Speed v0.3.5. The ZIP contains the installer, instructions, offline HTML planner, a one-page Speed hero reference and SHA-256 checksums. It leaves the previous public pair and earlier friend bundles intact. No separate AI files are needed.
+
+## Picking a team
+
+Different civilizations keep the fastest wave timing. Players sharing a civilization on one side add one, three or six seconds to their own waves for two, three or four matching picks. Check the white King for the current interval or try the [team guide](../../docs/cba-team-balance.md).
 
 ## Playing
 
@@ -13,10 +17,10 @@ Friends Guide 7 pairs RAM v0.14.4 with RA Speed v0.3.4. The ZIP contains the ins
 
 | Mode | Data set | Scenario |
 |---|---|---|
-| RA Speed | Definitive Set | CBA Hero 4v4 RA Speed v0.3.4 |
-| RAM | Local RAM v0.14.4 | CBA Hero 4v4 RAM v0.14.4 |
+| RA Speed | Definitive Set | CBA Hero 4v4 RA Speed v0.3.5 |
+| RAM | Local RAM v0.14.5 | CBA Hero 4v4 RAM v0.14.5 |
 
-If several RAM entries look alike, hover over each Data Mod name to see the full version. Choose the local v0.14.4 entry and wait for the data to load. Check Full Tech Tree again after selecting the scenario because the game can turn it back on.
+If several RAM entries look alike, hover over each Data Mod name to see the full version. Choose the local v0.14.5 entry and wait for the data to load. Check Full Tech Tree again after selecting the scenario because the game can turn it back on.
 
 Start a fresh match to keep gaining 5 HP and 3 pierce attack every eight game seconds while your starting commander survives. Older saves keep their original rules. For a private lobby, use the same build across the team. Network play still needs a separate check.
 

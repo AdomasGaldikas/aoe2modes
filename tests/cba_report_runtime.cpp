@@ -76,6 +76,17 @@ int main() {
         resources[owner]={{4,200},{40,1},{20,0},{11,1},{32,200}};
         xsArraySetInt(gCbaNextSpawnByColor,color,105);
     }
+    // Four Goths on each side. Their own three allies count once each.
+    for(int color=1;color<=8;color++){ vars[120+color]=1; civ[9-color]=3; }
+    for(int color=1;color<=8;color++){
+        local=9-color; chat.clear(); cbaReadReport(color);
+        assert(has(0,"Castles / 16s (+6s team)") && has(0,"Military 0/72"));
+        int ally=(color==1 || color==5) ? color+1 : color-1;
+        vars[47+ally]=1; chat.clear(); cbaReadReport(color);
+        assert(has(0,"13s (+3s team)"));
+        vars[47+ally]=0;
+    }
+    for(int color=1;color<=8;color++){ vars[120+color]=0; civ[9-color]=1; }
     auto initialLiving=living;
     const auto initialArrays=arrays;
     const auto initialVars=vars;

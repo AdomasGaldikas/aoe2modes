@@ -172,13 +172,15 @@ def test_release_reports_are_applied_without_changing_native_unit_identity():
     assert rules[14] == (771, 60, 11)
     speed = SimpleNamespace(mode_dir=root / "modes/ra_speed")
     assert b.balanced_spawn_rules(speed, baseline)[14] == (771, 60, 11)
-    assert rules[35] == (1236, 75, 9)
-    assert rules[42] == (1743, 36, 13)
-    assert rules[43] == (1792, 56, 10)
-    assert rules[61] == (2709, 64, 10)
+    assert rules[3] == (761, 72, 10)
+    assert b.balanced_spawn_rules(speed, baseline)[3] == (761, 72, 10)
+    assert rules[35] == (1236, 68, 10)
+    assert rules[42] == (1743, 36, 12)
+    assert rules[43] == (1792, 52, 10)
+    assert rules[61] == (2709, 60, 10)
     assert all(rules[civ][0] == baseline[civ][0] for civ in baseline)
     source = b.render_civilization_balance(ctx, baseline)
-    assert "cAddAttribute, 1236, 0, 18, worldPlayer" in source
+    assert "cAddAttribute, 1236, 0, 8, worldPlayer" in source
     import tomllib
 
     rows = tomllib.loads((ctx.mode_dir / "mode.toml").read_text())["civilization_balance"]["adjustments"]

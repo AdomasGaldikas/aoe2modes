@@ -35,6 +35,17 @@ RAM
    Use the matching RAM version for everyone. Older scenarios keep
    their original rules. Your starting leader now grows throughout the match.
 
+PICK A TEAM
+
+   Different civilizations keep their usual Castle wave times. Only the
+   players sharing a pick get a delay. Two get +1 second, three get +3
+   and four get +6. The next timer adjusts when a teammate falls.
+
+   For example, send Goths around the archers, let Slavs hold the gate,
+   cover them with Spanish Conquistadors and send Huns to the Castle.
+   Select your white King to check your current timing. For a counter
+   suggestion, choose an enemy Castle army in the offline guide.
+
 COMPUTER TEAMMATES
 
    Computers gather waves, protect their homes, attack enemy Castles

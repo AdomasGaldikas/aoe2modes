@@ -275,12 +275,30 @@ def matchup_rows(armies, tiers, ram, speed):
     return result
 
 
+def add_counter_examples(armies):
+    """Match tactical examples to real unit IDs. Use the same names as the planner menus."""
+    with (ROOT / "docs/cba-counter-teams.csv").open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    counters = {int(r["Unit ID"]): r for r in rows}
+    names = {r["Enemy"]: uid for uid, r in counters.items()}
+    labels = {a["id"]: a["civ"] for a in armies}
+    if len(names) != len(rows) or labels.keys() != counters.keys():
+        raise ValueError("Counter examples must cover each Castle army once")
+    for army in armies:
+        row = counters[army["id"]]
+        team = [names[n] for n in row["Four allies"].split(", ")]
+        if len(team) != 4 or len(set(team)) != 4 or army["id"] in team or float(row["Smallest margin"]) <= 0:
+            raise ValueError(f"Check the response to {army['civ']}")
+        army["counter"] = [labels[i] for i in team]
+
+
 def build():
     toolchain.configure()
     ram_version, ram, ram_instructions = load_mode("ram")
     speed_version, speed, instructions = load_mode("ra_speed")
     guide = (ROOT / "docs/cba-armies.md").read_text(encoding="utf-8")
     armies = army_rows(ram, speed, guide)
+    add_counter_examples(armies)
     tiers = hero_tiers(instructions)
     if tiers != hero_tiers(ram_instructions):
         raise ValueError("Review the differences between the two hero ladders")
@@ -308,7 +326,7 @@ def friends_bundle(data, guide):
         scenario, = (f for f in package.namelist() if f.endswith(".aoe2scenario"))
         if package.read(scenario) != (DIST / Path(scenario).name).read_bytes():
             raise ValueError("RAM scenario differs from the multiplayer bundle")
-    destination = setup.with_name(f"{name}-Friends-Guide-7.zip")
+    destination = setup.with_name(f"{name}-Friends-Guide-8.zip")
     speed, tiers = read_guide(guide)
     if (speed, tiers) != (data["speed"], data["tiers"]):
         raise ValueError("Print the tiers from the matching guide")

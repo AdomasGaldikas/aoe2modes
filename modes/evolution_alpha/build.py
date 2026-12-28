@@ -2083,6 +2083,10 @@ def _render_color_spawn_xs(
         "cbaArmyHasRoom(worldPlayer, unitId)" if cap_castle_births
         else "cbaHasPopulationRoom(worldPlayer, unitId, 1)"
     )
+    wave_interval = (
+        "cbaTeamInterval(scenarioPlayer, civilization)" if cap_castle_births
+        else "xsArrayGetInt(gCbaIntervalByCiv, civilization)"
+    )
     wave_admission = admission if cap_castle_births else (
         "(xsPlayerAttribute(worldPlayer, cAttributeMilitaryPopulation) - 1) < populationCap"
     )
@@ -2184,7 +2188,7 @@ void cbaSpawnColor(int scenarioPlayer = 0) {{
     }}
     int unitId = xsArrayGetInt(gCbaUnitByCiv, civilization);
     int populationCap = xsArrayGetInt(gCbaCapByCiv, civilization);
-    int interval = xsArrayGetInt(gCbaIntervalByCiv, civilization);
+    int interval = {wave_interval};
     if (unitId < 0 || populationCap < 1 || interval < 1) {{
         return;
     }}

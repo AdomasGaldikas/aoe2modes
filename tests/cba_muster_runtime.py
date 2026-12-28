@@ -35,7 +35,8 @@ class Muster:
             gCbaArmyRefs=-1, xsArrayCreateInt=lambda *_args: SPANISH_BUFFER,
             xsGetPlayerUnitIds=self.unit_ids, xsGetUnitObjectId=lambda ref: self.objects[ref],
             xsGetGameTime=lambda: self.now,
-            xsGetPlayerCivilization=lambda owner: self.civ if owner == self.owner else 0,
+            xsGetPlayerCivilization=lambda owner: self.civs[owner],
+            xsGetPlayerInGame=lambda owner: owner in self.civs,
             # DE returned -1 even for the half-population Elite Karambit.
             xsGetObjectAttribute=lambda owner, unit, attr: -1,
             xsPlayerAttribute=self.attribute, xsCreateUnit=self.create,
@@ -47,7 +48,8 @@ class Muster:
             xsTaskUnits=self.task,
         )
 
-    def start(self, civ, color=1, castles=4, *, gathered=0, other=0, free=500, weighted=False):
+    def start(self, civ, color=1, castles=4, *, gathered=0, other=0, free=500, weighted=False,
+              allies=(), foes=()):
         self.civ, self.color, self.owner = civ, color, 9 - color
         self.unit = self.tables["gCbaUnitByCiv"][civ]
         self.limit = self.tables["gCbaCapByCiv"][civ]
@@ -61,6 +63,14 @@ class Muster:
         self.population, self.lobby = 0, 500
         self.military = 1 + other + gathered * (self.cost(self.unit) if weighted else 1)
         self.vars = defaultdict(int, {136 + color: 1000 + self.owner, 120 + color: 1, 112 + color: 1})
+        self.civs = {self.owner: self.civ}
+        friends = [c for c in range(1, 9) if c != color and (c <= 4) == (color <= 4)]
+        enemies = [c for c in range(1, 9) if (c <= 4) != (color <= 4)]
+        self.allies = friends[:len(allies)]
+        for seat, pick in [*zip(friends, allies, strict=False), *zip(enemies, foes, strict=False)]:
+            self.vars[136 + seat] = 1000 + 9 - seat
+            self.vars[120 + seat] = 1
+            self.civs[9 - seat] = pick
         self.runtime["gCbaNextSpawnByColor"].clear()
         self.runtime["cbaSpawnColor"](color)
         assert not self.births
@@ -157,9 +167,47 @@ def check_castle_losses(match):
             assert len(match.births) == 10
 
 
+def check_team_intervals(match):
+    """Check both sides with reversed lobby IDs, identical opponents and a mixed home team."""
+    for civ in range(1, 63):
+        for color in range(1, 9):
+            for copies in range(4):
+                allies = [civ] * copies + [civ % 62 + 1] * (3 - copies)
+                match.start(civ, color, allies=allies, foes=[civ] * 4)
+                base = match.interval
+                due = base + (0, 1, 3, 6)[copies]
+                assert match.runtime["gCbaNextSpawnByColor"][color] == due
+                assert match.runtime["cbaTeamInterval"](color, civ) == due
+                match.tick(due - 1)
+                assert not match.births
+                if copies:
+                    # An eliminated partner drops out at the next scheduling boundary.
+                    match.vars[47 + match.allies[0]] = 1
+                match.tick(due)
+                assert len(match.births) == 4
+                assert match.runtime["gCbaNextSpawnByColor"][color] == due + base + (0, 0, 1, 3)[copies]
+            # A vacant color, missing mapping or departed player cannot slow its ally.
+            a, b, c = match.allies
+            match.vars[47 + a] = 0
+            match.vars[120 + a] = 0
+            match.vars[136 + b] = 0
+            del match.civs[9 - c]
+            assert match.runtime["cbaTeamInterval"](color, civ) == base
+    match.start(3, other=1, allies=[3] * 3)
+    assert (match.limit, match.interval) == (72, 10)
+    for n in range(1, 22):
+        match.tick(16 * n)
+        assert len(match.births) == min(71, 4 * n)
+    match.start(14, other=35, allies=[14] * 3)
+    for n in range(1, 17):
+        match.tick(17 * n)
+        assert len(match.births) == min(60, 4 * n)
+
+
 def check_muster(scenario):
     match = Muster(scenario)
     check_castle_losses(match)
+    check_team_intervals(match)
     check_routes(match)
     for civ in range(1, 63):
         for cap in (25, 75, 200, 500):

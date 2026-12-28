@@ -93,5 +93,9 @@ def configure_army_report(ctx, *, active_base, world_base, ready, army_base, her
     ctx.message_manager.instructions += (
         "\r\rARMY REPORT\rSelect your white King for a private report on Castle waves, military space "
         "and kills to your next age and hero. Deselect for 3 seconds to refresh. Heroes and trained troops "
-        "count toward Castle production. Move the Penguin onto snow to pause new heroes."
+        "share the military limit except in Spain. Move the Penguin onto snow to pause new heroes."
+        "\r\rTEAM PICKS\rChoose different civilizations for full Castle speed. Two, three or four active "
+        "players of one civilization on your team add 1, 3 or 6 seconds to their own waves. "
+        "Goths wait 10, 11, 13 or 16 seconds. The next timer adjusts when an ally falls. "
+        "Enemy picks never count."
     )

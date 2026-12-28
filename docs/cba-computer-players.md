@@ -1,6 +1,6 @@
 # Playing with computer teammates
 
-Choose the default AI in each computer slot and start a fresh match. RAM v0.14.4 and RA Speed v0.3.4 include the AI in the scenario. Use the local RAM Data Mod with its matching scenario, or the Definitive Set for Speed. Leave Full Tech Tree unchecked. A custom AI selected separately can issue its own orders.
+Choose the default AI in each computer slot and start a fresh match. RAM v0.14.5 and RA Speed v0.3.5 include the AI in the scenario. Use the local RAM Data Mod with its matching scenario, or the Definitive Set for Speed. Leave Full Tech Tree unchecked. A custom AI selected separately can issue its own orders.
 
 ## Plan the first push
 

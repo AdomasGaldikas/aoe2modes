@@ -470,6 +470,8 @@ def test_speed_embeds_every_reviewed_castle_army_and_leaves_normal_ra_independen
     base = _load_build_module(registry.get("evolution_alpha", repo)).CIV_SPAWN_RULES
     normal = xs_source(candidates["evolution_alpha"])
     speed = xs_source(candidates["ra_speed"])
+    assert "cbaTeamInterval(" in speed and "cbaTeamInterval(" not in normal
+    assert "xsEffectAmount(cAddAttribute, 761, 0," not in speed
     config = tomllib.loads((repo.root / "modes/ra_speed/mode.toml").read_text())
     rows = config["civilization_balance"]["adjustments"]
     assert {row["civilization"] for row in rows} == set(base)

@@ -149,7 +149,7 @@ def compiled_births(xs):
     names = (r"cba(?:WorldPlayerForColor|OrderBirth|OrderArmyBirth|CreateHeroBirth|"
              r"CreateBuilderBirth|DeliverBuilderBirth|CommitBuilderPair(?:[1-8]W[1-8])?|"
              r"BuilderPopulationCost|CreateWave|BirthHero\d+|BirthBuilder\d+|PopulationCost|"
-             r"PopulationRoom|HasPopulationRoom|PopulationGate\d+|ArmyOccupied|ArmyHasRoom|SpawnColor)")
+             r"PopulationRoom|HasPopulationRoom|PopulationGate\d+|ArmyOccupied|ArmyHasRoom|TeamInterval|SpawnColor)")
     lines = []
     for match in re.finditer(r"(?:void|int|bool|float) (" + names + r")\((.*?)\) \{", xs, re.S):
         name, parameters = match.groups()
@@ -191,7 +191,7 @@ def compiled_births(xs):
             else:
                 token = re.sub(r"^(int|bool|float|vector) ", "", token)
                 assert token.startswith((
-                    "total =", "gCbaArmyRefs =",
+                    "total =", "extra =", "gCbaArmyRefs =",
                     "return", "worldPlayer =", "level =", "unitRef =", "created =",
                     "owner =", "used =", "cost =", "candidate =", "position =", "x =", "y =",
                     "room =", "delivered =", "pending =", "occupied =", "limit =", "civ =",

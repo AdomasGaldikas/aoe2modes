@@ -71,6 +71,9 @@ tbody tr[aria-current=true] th:first-child{box-shadow:inset 4px 0 var(--green)}
 #matchup-table .muted{display:block;font-size:13px;font-weight:400}
 #matchup-table .boost{color:var(--green);font-size:14px;display:block}
 #matchup-stat{font-weight:600}
+.counter{border-left:3px solid var(--green);padding:5px 14px;margin:14px 0 18px;background:rgba(118,155,134,.09)}
+.counter p{font-weight:600;margin:5px 0}
+.counter small{display:block;line-height:1.45}
 #matchup-note{margin-top:12px}
 #castle-table{table-layout:fixed}
 #castle-table th:first-child{width:40%;overflow-wrap:anywhere}
@@ -254,11 +257,13 @@ input[aria-invalid=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px v
   </div>
   <div class="label">Team tactic</div><p id="tactic"></p>
   <table id="compare" aria-label="Castle rules by mode"><thead><tr><th>Mode</th><th>Wave</th><th id="army-limit-title">Military limit</th><th>HP bonus</th></tr></thead><tbody id="modes"></tbody></table>
-  <p class="hint">Time starts when waves begin, a few seconds into a fresh match. Estimates assume clear spawns and exclude travel, losses, hill rewards and new training. Rush keeps the same wave interval. Select your white King to check the timer and military count.</p>
+  <p class="hint">The wave times include the teammates entered below. Time starts when waves begin, a few seconds into a fresh match. Estimates assume clear spawns and exclude travel, losses, hill rewards and new training. Rush keeps the same wave interval. Select your white King to check the timer and military count.</p>
   <p class="hint">Spain has room for 60 regular and Elite Conquistadors combined. Heroes and support still need lobby slots. Other civilizations share their military limit with heroes and support. A Karambit uses one military slot and half a lobby slot. Split groups larger than 60 and keep a fast commander behind your front line.</p>
   <details id="team">
     <summary>Time a team push</summary>
     <p>Use the army above for your own timing. Add up to three allies with their own targets. Open the settings under each ally to change troops already on the field, free slots and new heroes.</p>
+    <p class="hint">Pick different civilizations for the fastest waves. If two, three or four active teammates share a civilization, only their own Castle timers increase by 1, 3 or 6 seconds. Enter all active teammates here. Remove eliminated players to plan the next wave.</p>
+    <p id="team-picks" aria-live="polite"></p>
     <div id="allies"></div>
     <button id="add-ally">+ Add teammate</button>
     <div id="team-result" tabindex="-1" aria-live="polite"></div>
@@ -285,6 +290,11 @@ input[aria-invalid=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px v
     </div>
     <div aria-live="polite">
       <p id="matchup-stat"></p>
+      <aside class="counter">
+        <strong id="counter-title"></strong>
+        <p id="counter-team"></p>
+        <small>One mixed team that held up against repeated picks in offline tests. These fights model Castle troops in a direct clash. Terrain, movement and heroes can change the outcome.</small>
+      </aside>
       <table id="matchup-table" aria-label="Damage with all shots landing on enemies of the selected type">
         <thead><tr><th>Planned group</th><th>First hit</th><th>All hits</th><th>Group</th></tr></thead>
         <tbody id="matchup-rows"></tbody>
@@ -639,6 +649,8 @@ function updateMatchups(plans) {
                  num(target.pierce) + " pierce armour"];
   if (target.resistance) stats.push(target.resistance + "% less bonus damage");
   show("matchup-stat",stats.join(" · "));
+  show("counter-title","Facing several " + army.civ + " players?");
+  show("counter-team",army.counter.join(" · "));
   el("matchup-rows").replaceChildren();
   const notes = new Set();
   const gains = new Map();
@@ -752,13 +764,30 @@ function updateMarch(plans,now,total) {
     "Leaving together gets everyone there within a second.");
   show("rally-call","Meet " + at(meet) + ". Leave " + calls.join(", ") + ". " + total + " soldiers.");
 }
-function updateTeam(own) {
+// Read every pick first, so a repeat affects the original player as well as the new one.
+function teamIntervals() {
+  const picks = [el("civ"), ...el("allies").querySelectorAll(".ally > label:first-child select")];
+  const counts = new Map();
+  for (const {value} of picks) counts.set(value, (counts.get(value) || 0) + 1);
+  const notes = [];
+  for (const [name,number] of counts) {
+    if (number > 1) notes.push(name + " × " + number + " · +" + [0,0,1,3,6][number] + "s per wave");
+  }
+  show("team-picks",notes.length ? notes.join(" / ") : picks.length > 1 ? "Different picks · full Castle speed" : "");
+  return army => {
+    const extra = [0,0,1,3,6][counts.get(army.civ) || 1];
+    if (!extra) return army;
+    const delayed = ([cap,time,hp]) => [cap,time + extra,hp];
+    return {...army,speed:delayed(army.speed),ram:delayed(army.ram)};
+  };
+}
+function updateTeam(own,withTeam) {
   const allies = Array.from(el("allies").children);
   el("add-ally").hidden = allies.length >= 3;
   const plans = [own];
   for (const box of allies) {
     const [civ,castles,count] = box.querySelectorAll(":scope > label > select,:scope > label > input");
-    const army = guide.armies[civ.selectedIndex];
+    const army = withTeam(guide.armies[civ.selectedIndex]);
     const plan = muster(army, Number(castles.value), count, box.querySelector(".force"));
     plans.push(plan);
     box.querySelector("output").textContent = plan.time !== null ? clock(plan.time) : plan.title;
@@ -837,7 +866,8 @@ el("add-ally").addEventListener("click", () => {
   civ.focus();
 });
 function updateArmy() {
-  const army = guide.armies[el("civ").selectedIndex];
+  const withTeam = teamIntervals();
+  const army = withTeam(guide.armies[el("civ").selectedIndex]);
   const castles = Number(el("castles").value);
   const mode = el("mode").value;
   const own = muster(army,castles,el("count"),el("your-force"));
@@ -858,7 +888,7 @@ function updateArmy() {
                node("td",cap),node("td","+" + hp));
     el("modes").append(row);
   }
-  updateTeam(own);
+  updateTeam(own,withTeam);
 }
 addForce(el("your-force"));
 for (const id of ["civ","mode","castles","count","enemy","castle-defender","match-clock","sync-arrival","rush-left","lane-rush"]) {
