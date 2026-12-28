@@ -322,6 +322,38 @@ void onlyOwnCourtyard() {
     }
 }
 
+void backupAndWorkerSafety() {
+    for(int c=1;c<=8;++c) {
+        reset(); occupy(c); int foe=c>4?1:8; occupy(foe,false);
+        int owner=9-c;
+        seats[owner].location={{12,83},{49,83},{87,83},{101,83}};
+        seats[owner].civ=3; seats[owner].age=2;
+        int builder=create(c,83,904,tacPoint(c,11));
+        int sheltered=create(c,293,904,tacPoint(c,-8));
+        create(c,83,904,tacPoint(c,22));
+        assert(!tacWorkerAtHome(c,tacPoint(c,22)));
+        tick(88);
+        assert(builds.size()==1 && builds.back().action==49 && builds.back().ids.size()==2);
+        now+=3;
+        int ram=create(foe,1258,913,tacPoint(c,15));
+        tick();
+        assert(backup.empty() && tasks.size()==1 && tasks.back().ids==std::vector<int>{builder});
+        assert(tasks.back().action==1 && tacDistance(tasks.back().point,tacPoint(c,-8))==0);
+        assert(units[sheltered].owner==owner);
+        units.erase(ram); tick(); assert(backup.empty());
+        create(foe,1258,913,tacPoint(c,24)); tick(); tick();
+        assert(backup.empty()); // A ram passing outside an undamaged gate.
+        seats[owner].age=3; tacSet(c,tNextPlot,0);
+        tick(25);
+        assert(builds.back().action==12);
+        int hostile=create(foe,1258,913,tacPoint(c,16)); tick(); assert(backup.empty());
+        units[hostile].hp=0; tick(); assert(backup.empty());
+        units[hostile].hp=10; tick(); assert(backup.empty());
+        tick(); assert(backup.count(c) && tacGet(c,tCalls)==1);
+        tick(); assert(tacGet(c,tCalls)==1);
+    }
+}
+
 void noEarlyBackupAndLastStand() {
     reset(); occupy(6); occupy(2,false);
     army(6,20);
@@ -548,6 +580,7 @@ int main() {
     noHumanOrAbsentOrders();
     allSeatAssignments();
     onlyOwnCourtyard();
+    backupAndWorkerSafety();
     noEarlyBackupAndLastStand();
     lostCastlesChangeTheMuster();
     musterCohortsAndFinish();

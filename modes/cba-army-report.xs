@@ -1,6 +1,24 @@
 // CBA_ARMY_REPORT_BEGIN
 int gCbaWaveHintSeen = -1;
 int gCbaReportLastSeen = -1;
+int gCbaReportBuilders = -1;
+
+// Requested on the white King only. Include male, female and working villagers.
+int cbaCountBuilders(int owner = 0) {
+    if (gCbaReportBuilders < 0) gCbaReportBuilders = xsArrayCreateInt(0, -1, "cbaReportBuilders");
+    gCbaReportBuilders = xsGetPlayerUnitIds(owner, 904, gCbaReportBuilders);
+    int i = 0;
+    int total = 0;
+    int count = xsArrayGetSize(gCbaReportBuilders);
+    while (i < count) {
+        int ref = xsArrayGetInt(gCbaReportBuilders, i);
+        i = i + 1;
+        if (xsDoesUnitExist(ref) == false) continue;
+        if (xsGetUnitOwner(ref) != owner || xsGetUnitHitpoints(ref) <= 0) continue;
+        if (xsGetUnitClass(ref) == 904) total = total + 1;
+    }
+    return(total);
+}
 
 bool cbaReportCastle(int refId = -1, int owner = 0) {
     if (xsDoesUnitExist(refId) == false) return(false);
@@ -89,10 +107,14 @@ void cbaReadReport(int color = 0) {
     if (owner < 1) return;
     string army = cbaReportArmy(color, owner);
     string heroes = cbaReportHeroes(color, owner);
+    int workers = cbaCountBuilders(owner);
     // Resolve on every client. Only the final presentation is local.
     if (owner == xsUnsyncGetLocalPlayerId()) {
         xsChatData(army);
         xsChatData(heroes);
+        if (workers > 0) {
+            xsChatData("<GREEN>Builders alive " + workers + " | New pairs at rear flags | Go to Idle Villager to cycle.");
+        }
     }
 }
 

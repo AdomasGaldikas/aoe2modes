@@ -6,6 +6,34 @@ Goal: audit the maintained RA source and serialized scenario, fix confirmed logi
 and map-design defects, validate the changes, and push a reproducible candidate.
 Automated checks cannot certify DE pathfinding or multiplayer scheduling.
 
+## 2026-12-28 Rear routes, builders and Scorpion Backup in RAM v0.14.6 and Speed v0.3.6
+
+Removed 64 legacy Trebuchet kills around Castle rows. The guard now checks
+the attacking color and its native selector against the independent XS owner
+token. The protected endpoint can be closed or defeated. Only hostile objects
+in the other side's three passages are removed on each one-second check.
+Allegiance follows the map's fixed sides, P1–P4 and P5–P8.
+
+The [serialized checks](../tests/cba_safety_checks.py) cover every tile of all
+64 guard variants. With every gate, wall and building ignored, the cheapest
+eight-direction route crosses 36 guarded tiles at each corner and 14 on each
+bridge. Allies cross zero. The old row and column 24 gap scores zero in the
+same check. With the 24 front gates shut and the 20 internal and side gates
+open, each team has a separate 3,231-tile region. Both builder positions in
+all four bases are connected without touching any friendly removal zone.
+The compiled owner guard covers 512 color, native selector and XS player
+combinations in each saved map. This tests terrain and trigger coverage. Native movement
+and actual engine scheduling still need a fresh game.
+
+Check that the Backup King can stand on the mark without firing. Walk back
+to snow within 12 game seconds of the prompt, then check six arrivals and
+50-second cleanup. Test a full population, a blocked pad and a late return.
+Look for both new villagers beside the rear flags and try Go to Idle Villager.
+The private report uses the [DE XS unit API](https://www.forgottenempires.net/age-of-empires-ii-definitive-edition/xs-scripting-in-age-of-empires-ii-definitive-edition)
+to count living, owner-matched villagers including working roles. Confirm
+the report and controls with shuffled slots, a vacant ally, an eliminated ally
+and Rush active. Check AI retreats as enemies cross a gate.
+
 ## 2026-12-28 Team picks in RAM v0.14.5 and RA Speed v0.3.5
 
 The [team comparison](cba-team-balance.md) covers 62 civilizations, 27 revised

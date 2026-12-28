@@ -121,13 +121,14 @@ int tacCourt(vector p = vector(0,0,0)) {
 // Builders born behind the Castle row walk around either end to the
 // courtyard. Include these short passages without admitting an ally's yard.
 bool tacWorkerAtHome(int color = 0, vector p = vector(0,0,0)) {
-    if (tacCourt(p) == color) return(true);
     vector home = xsArrayGetVector(gTacBase, color);
     vector facing = xsArrayGetVector(gTacFacing, color);
     float dx = xsVectorGetX(p) - xsVectorGetX(home);
     float dy = xsVectorGetY(p) - xsVectorGetY(home);
     float depth = dx * xsVectorGetX(facing) + dy * xsVectorGetY(facing);
     float offset = dy * xsVectorGetX(facing) - dx * xsVectorGetY(facing);
+    if (depth > 20.0) return(false);
+    if (tacCourt(p) == color) return(true);
     if (depth < -14.0 || depth > 5.0) return(false);
     if (offset < -10.0 || offset > 10.0) return(false);
     return(true);
@@ -156,6 +157,7 @@ void tacReset(int color = 0) {
     tacSet(color, tMounted, 0);
     tacSet(color, tShooters, 0);
     tacSet(color, tSiege, 0);
+    tacSet(color, tSiegeInside, 0);
     tacSet(color, tSiegeCount, 0);
     tacSet(color, tHome, 0);
     tacSet(color, tCount, 0);
@@ -223,6 +225,7 @@ void tacThreat(int place = 0, int color = 0, int ref = -1, int kind = 0, vector 
     if (kind == 912 || kind == 936 || kind == 923 || kind == 924 || kind == 926) tacAdd(place, tMounted);
     if (xsGetUnitAttribute(ref, cMaxRange, -1) >= 3) tacAdd(place, tShooters);
     if (tacRam(xsGetUnitObjectId(ref)) || xsGetUnitObjectId(ref) == 42) {
+        if (score == 4) tacAdd(place, tSiegeInside);
         score = score + 8;
         tacAdd(place, tSiege);
     }
@@ -374,8 +377,30 @@ bool tacInsidePlot(int color = 0, vector point = vector(0,0,0)) {
 // The engine resolves whether a foundation can be placed at those coordinates.
 void tacBuild(int color = 0) {
     int now = xsGetGameTime();
-    if (tacGet(color, tBuilders) < 1 || now < tacGet(color, tBuildAt)) return;
+    if (tacGet(color, tBuilders) < 1 || tacComputer(color) == false) return;
     int owner = tacGet(color, tOwner);
+    // Do not send workers through a breach to repair the very gate under attack.
+    // Withdraw exposed home workers only. Leave those behind the Castle row alone.
+    if (tacGet(color, tInside) > 0) {
+        if (now < tacGet(color, tShelterAt)) return;
+        tacClear();
+        int workerCount = tacGet(color, tBuilders);
+        for (w = 0; < workerCount) {
+            int worker = xsArrayGetInt(gTacWorkers, color * 8 + w);
+            if (tacOwns(owner, worker) == false || xsGetUnitClass(worker) != 904) continue;
+            if (xsGetUnitProperty(worker, 5, -1) >= 0) continue;
+            vector location = xsGetUnitPosition(worker);
+            if (tacWorkerAtHome(color, location) == false) continue;
+            if (tacDistance(location, tacPoint(color, -8.0)) <= 16.0) continue;
+            tacQueue(worker);
+        }
+        if (xsArrayGetSize(gTacBatch) > 0) {
+            xsTaskUnits(gTacBatch, 1, tacPoint(color, -8.0), -1, false, false, false, -1);
+            tacSet(color, tShelterAt, now + 8);
+        }
+        return;
+    }
+    if (now < tacGet(color, tBuildAt)) return;
     int repair = tacGet(color, tDamaged);
     if (repair < 0) repair = tacGet(color, tFoundation);
     if (repair >= 0) {
@@ -387,11 +412,15 @@ void tacBuild(int color = 0) {
         tacSet(color, tBuildAt, now + 12);
         return;
     }
-    if (tacGet(color, tInside) > 0) return;
+    // Goth Barracks are removed by the scenario until Imperial Age.
+    bool canBarracks = true;
+    if (xsGetPlayerCivilization(owner) == 3 && xsPlayerAttribute(owner, cAttributeCurrentAge) < 3) {
+        canBarracks = false;
+    }
     int building = -1;
     int plot = tacGet(color, tNextPlot);
     for (attempt = 0; < 4) {
-        if (plot == 0 && tacGet(color, tBarracks) < 0 && tacAvailable(owner, 12)) building = 12;
+        if (plot == 0 && canBarracks && tacGet(color, tBarracks) < 0 && tacAvailable(owner, 12)) building = 12;
         if (plot == 1 && tacGet(color, tWorkshop) < 0 && tacAvailable(owner, 49)) building = 49;
         if (plot == 2 && tacGet(color, tRange) < 0 && tacAvailable(owner, 87)) building = 87;
         if (plot == 3 && tacGet(color, tStable) < 0 && tacAvailable(owner, 101)) building = 101;
@@ -528,16 +557,27 @@ void tacTrain(int color = 0) {
 // A physical King can flee by itself. A computer uses the same one-time,
 // six-slot transaction only under an actual incursion or siege.
 void tacBackup(int color = 0) {
-    if (xsTriggerVariable(144 + color) != 1 || cbaHasBackup(color)) return;
+    int now = xsGetGameTime();
+    int prior = tacGet(color, tAlarmAt);
+    tacSet(color, tAlarmAt, 0);
+    if (tacComputer(color) == false || xsTriggerVariable(144 + color) != 1 || cbaHasBackup(color)) return;
     int owner = tacGet(color, tOwner);
     if (tacOwns(owner, tacGet(color, tKing)) == false) return;
     int danger = tacGet(color, tThreat);
     int inside = tacGet(color, tInside);
     int home = tacGet(color, tHome);
-    if (danger == 0) return;
-    if (inside < 4 && danger < 12 && tacGet(color, tSiege) == 0) return;
-    if (inside < 4 && danger < home && tacGet(color, tSiege) == 0) return;
-    if (xsGetGameTime() < 75 && inside < 4) return;
+    bool damaged = (now < tacGet(color, tGateDamage));
+    bool siege = (tacGet(color, tSiege) > 0);
+    bool breach = (inside >= 6 && (danger >= home || damaged));
+    bool pressure = (danger >= 12 && danger >= home && damaged);
+    if (now < 75 && damaged == false) return;
+    if (breach == false && pressure == false && tacGet(color, tSiegeInside) == 0) {
+        if (siege == false || damaged == false) return;
+    }
+    // Two consecutive surveys are required. A single passing raid cannot spend it.
+    tacSet(color, tAlarmAt, now);
+    int age = now - prior;
+    if (prior == 0 || age < 4 || age > 8) return;
     cbaPrepareBackup(color);
     if (cbaHasBackup(color)) tacAdd(color, tCalls);
 }

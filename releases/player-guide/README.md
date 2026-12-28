@@ -1,9 +1,12 @@
-# Offline CBA field guide for RAM v0.14.5 and Speed v0.3.5
+# Offline CBA field guide for RAM v0.14.6 and Speed v0.3.6
 
-The team planner includes 1, 3 or 6 extra seconds per wave for two, three or four active players sharing a civilization. Add all current teammates for accurate timing. Choose an enemy Castle army to see a tested mixed response to repeated picks. The [comparison](../../docs/cba-team-balance.md) explains the limits of these examples.
+The team planner includes 1, 3 or 6 extra seconds per wave for two, three or four active players sharing a civilization. Add all current teammates for accurate timing. Choose an enemy Castle army to see a mixed response to repeated picks from the [full-army review](../../docs/cba-full-armies.csv). All 62 examples passed eight timed and 18 full-strength tests with simulated Castle troops. The [comparison](../../docs/cba-team-balance.md) explains the limits of these examples.
 
-Players can open [the offline planner](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.5-speed-v0.3.5/CBA-Player-Guide.html) directly from the [extracted friends ZIP](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.5-speed-v0.3.5/CBA-RAM-0.14.5-and-RA-Speed-0.3.5-Friends-Guide-8.zip). It works without an account, a server or a connection to the game. The [one-page hero sheet](../../output/pdf/CBA-Speed-Rush-Hero-Tiers-v0.3.5.pdf) covers all 12 bands.
+Players can open [the offline planner](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.6-speed-v0.3.6/CBA-Player-Guide.html) directly from the [extracted friends ZIP](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.6-speed-v0.3.6/CBA-RAM-0.14.6-and-RA-Speed-0.3.6-Friends-Guide-9.zip). It works without an account, a server or a connection to the game. The [one-page hero sheet](../../output/pdf/CBA-Speed-Rush-Hero-Tiers-v0.3.6.pdf) covers all 12 bands.
 
+- **Scorpion Backup** — Move the Backup King to the mark. Wait for your private prompt, then return that King to the snow within 12 game seconds. Let the prompt expire to cancel. A blocked landing or fewer than six free slots saves the call for a fresh attempt.
+- **Builders** — Each new pair moves one tile to the two flags behind your Castles. Select your white King for the living builder count. Use Go to Idle Villager to cycle through available workers.
+- **Rear passages** — Use the shortcuts between allied bases, even after a teammate falls. All troops can cross friendly Castle rows, including Trebuchets. The six shortcuts check for enemy intruders once a second and remove them. Attack through the arena.
 - **Hero tiers** shows every kill band, birth interval and the base HP, attack and range of a new arrival including tier bonuses. Pick a row or enter a personal kill count to see the next threshold. Open **Compare one minute of new heroes** to see how many fit and how much damage their first hits can do against your chosen army. Try 19 and 20 free slots at 1,500 and 2,000 kills against Longbowmen.
 - **Castle armies** compares RAM and Speed for each civilization. Enter a Castle soldier target and the surviving Castle count. The planner starts with one commander and no new heroes. Spain has a separate pool of 60 regular and Elite Conquistadors. Other units still need free lobby slots. Open the army settings to change the number gathered, other military, free lobby slots and rate of new heroes. Add up to three allies under **Time a team push**. A blocked group gets an explanation and an optional smaller plan for the team. Only pressing the smaller targets button changes the requested counts.
 - **Gathering time** starts from fresh timers with no losses, extra training, travel, blocked pads or hill rewards. Check the military count and next wave on your white King in both modes. A simultaneous hero and Castle wave can compete for the last slot. For Malay the guide tests both one and half a military point per soldier. Each Karambit takes half a lobby slot.
@@ -42,7 +45,7 @@ python -m pytest releases/windows-setup/test_setup.py
 python releases/player-guide/build.py --bundle
 ```
 
-The ZIP ending in `-Friends-Guide-8.zip` in `dist/windows-setup` contains setup, the field guide, printable Speed tier sheet, start instructions and SHA-256 checksums. The build does not publish it or install into a player profile.
+The ZIP ending in `-Friends-Guide-9.zip` in `dist/windows-setup` contains setup, the field guide, printable Speed tier sheet, start instructions and SHA-256 checksums. The build does not publish it or install into a player profile.
 
 ## Check
 

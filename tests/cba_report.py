@@ -84,9 +84,12 @@ def check_report(scenario, tmp_path):
     body, rule = report.split("rule cbaWaveHints")
     assert rule.split() == ["active", "minInterval", "1", "{", "cbaWaveHintTick();", "}"]
     body = re.sub(r"for \((\w+) = (\d+); <= (\d+)\)", r"for (int \1 = \2; \1 <= \3; ++\1)", body)
+    # XS concatenates a string literal and an integer. C++ needs an owned
+    # string on the left to avoid treating the integer as a pointer offset.
+    body = re.sub(r'xsChatData\(("[^"]*") \+ ', r"xsChatData(string(\1) + ", body)
     functions = [
         re.search(r"(?:int|bool|float) " + name + r"\([^}]+\}", source)[0]
-        for name in ("cbaWorldPlayerForColor", "cbaPopulationRoom", "cbaPopulationCost",
+        for name in ("cbaWorldPlayerForColor", "cbaValidRearOwner", "cbaPopulationRoom", "cbaPopulationCost",
                      "cbaHasPopulationRoom")
     ]
     functions.append(source.split("// CBA_ADMISSION_BEGIN", 1)[1].split("// CBA_ADMISSION_END", 1)[0])

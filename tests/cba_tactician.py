@@ -36,7 +36,9 @@ def check_tactician(scenario, tmp_path, ram):
         assert t.effects[-1].effect_type == EffectId.SCRIPT_CALL and t.effects[-1].message == "tacHearSignal"
     source = xs_source(scenario)
     assert "PRIVATE_CBA_QA" not in source and "qaArmy(" not in source
-    assert source.count("xsGetPlayerType(owner) != cPlayerTypeComputer) cbaPrepareBackup(") == 8
+    assert source.count(") { cbaMarkBackup(") == 8
+    assert source.count(") { cbaConfirmBackup(") == 8
+    assert "xsGetPlayerType(owner) != cPlayerTypeHuman" in source
     run_tactician(source, tmp_path, ram)
 
 

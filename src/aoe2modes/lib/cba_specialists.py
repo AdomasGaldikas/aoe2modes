@@ -14,7 +14,7 @@ from aoe2modes.lib.cba_backup import configure_scorpion_group
 REGIONAL_BANNED_PRODUCERS = (1806, 2119, 2172)  # Fortified Church, Shipyard, Port
 
 
-def configure_specialists(ctx):
+def configure_specialists(ctx, transform):
     with (ctx.mode_dir / "mode.toml").open("rb") as handle:
         if not tomllib.load(handle)["specialist_balance"]["enabled"]:
             return
@@ -68,4 +68,4 @@ def configure_specialists(ctx):
     )
     if count != 1:
         raise ValueError("CBA hero progression instructions no longer match the inherited ladder")
-    configure_scorpion_group(ctx)
+    configure_scorpion_group(ctx, transform)

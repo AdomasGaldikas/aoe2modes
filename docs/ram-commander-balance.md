@@ -1,6 +1,6 @@
 # RAM starting commanders
 
-**RAM v0.14.5 is the current private beta.** Its Data Mod carries the commander changes tested in v0.13.2. Use the matching scenario and local Data Mod in Friends Guide 6. The earlier public RAM v0.13.0 and Friends Guide 3 use the previous commander definitions. Speed uses standard game data and its own starting Genghis Khan.
+**RAM v0.14.6 is the current private beta.** Its Data Mod carries the commander changes tested in v0.13.2. Use the matching scenario and local Data Mod in Friends Guide 9. The earlier public RAM v0.13.0 and Friends Guide 3 use the previous commander definitions. Speed uses standard game data and its own starting Genghis Khan.
 
 The [62-commander comparison](ram-commander-comparison.csv) lists each civilization's old and new values. The goal is to let players choose a civilization for its Castle army and team role. Picking an appearance should not grant a scouting or damage advantage.
 

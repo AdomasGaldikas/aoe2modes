@@ -53,6 +53,7 @@ from aoe2modes.lib.cba_ai import configure_ai
 from aoe2modes.lib.cba_army_report import army_briefing, configure_army_report
 from aoe2modes.lib.cba_hero_notices import configure_hero_notices
 from aoe2modes.lib.cba_progression import configure_progression
+from aoe2modes.lib.cba_safety import builder_parking
 from aoe2modes.lib.cba_specialists import configure_specialists
 from aoe2modes.lib.civilization_balance import balanced_spawn_rules, render_civilization_balance
 from aoe2modes.lib.decompile import (
@@ -2142,11 +2143,15 @@ def _render_color_spawn_xs(ctx: BuildContext, population_xs: str = "") -> str:
         f"    xsSetPlayerAttribute(worldPlayer, {int(attribute)}, 0);"
         for attribute in SCORE_NEUTRAL_ATTRIBUTES
     )
+    paired = settings["specialist_balance"]["enabled"]
     birth_orders_xs = render_birth_orders(
         players=PLAYERS, transform=v2_cell_for_player,
         army_destinations=SOURCE_ARMY_RANGE_DESTINATIONS,
         hero_destinations=SOURCE_HERO_RANGE_DESTINATIONS,
-        builder_destinations=BUILDER_DESTINATION_POINTS,
+        builder_destinations=(
+            builder_parking(ctx, v2_cell_for_player) if paired else BUILDER_DESTINATION_POINTS
+        ),
+        patrol_handle=-1 if paired else 0,
         army_range_base=ARMY_RANGE_VARIABLE_BASE, hero_range_base=HERO_RANGE_VARIABLE_BASE,
         eliminated_base=COLOR_ELIMINATED_VARIABLE_BASE, occupied_base=COLOR_OCCUPIED_VARIABLE_BASE,
         pending_base=PENDING_BUILDER_VARIABLE_BASE, builder_notice_base=BUILDER_MOVE_PENDING_VARIABLE_BASE,
@@ -5741,7 +5746,7 @@ def build(ctx: BuildContext) -> None:
     configure_team_signals(ctx)
     configure_civilization_leaders(ctx)
     configure_leader_selection(ctx)
-    configure_specialists(ctx)
+    configure_specialists(ctx, v2_cell_for_player)
     configure_progression(ctx, roster=CIV_SPAWN_RULES, active_base=COLOR_ACTIVE_VARIABLE_BASE,
                           world_base=COLOR_WORLD_VARIABLE_BASE, ready=MATCH_READY_VARIABLE_ID)
     configure_hero_notices(ctx, ready=MATCH_READY_VARIABLE_ID, hero_base=HERO_RANGE_VARIABLE_BASE,

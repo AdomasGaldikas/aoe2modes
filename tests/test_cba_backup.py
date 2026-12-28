@@ -12,6 +12,7 @@ def test_backup_group_refunds_partial_placement_and_expires_only_its_own_referen
     xs = (root / "xs/lib/cba-scorpion-backup.xs").read_text()
     xs = re.sub(r"for \((\w+) = 0; < (\d+)\)", r"for (int \1 = 0; \1 < \2; ++\1)", xs)
     pads = "\n".join(f"xsArraySetVector(gBackupPads, {slot}, vector({slot}, 0, 0));" for slot in range(48))
+    xs += "\n" + (root / "xs/lib/cba-confirm-backup.xs").read_text()
     harness = (root / "tests/cba_backup_runtime.cpp").read_text()
     source = tmp_path / "backup.cpp"
     source.write_text(harness.replace("// BACKUP_XS", xs.replace("/* PADS */", pads)))

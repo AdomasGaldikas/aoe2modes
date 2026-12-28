@@ -1,5 +1,7 @@
 # Team balance in RAM v0.14.5 and RA Speed v0.3.5
 
+The same balance rules apply to RAM v0.14.6 and RA Speed v0.3.6. Friends Guide 9 recommends the lineups checked at full strength as well as during buildup.
+
 ## Picking together
 
 All 62 civilizations remain available. Each living teammate who picks something different keeps their usual Castle timing. If a civilization appears more than once on **your side**, only the players sharing it wait longer. The count uses map colors 1–4 and 5–8 and their actual lobby owners. Vacant slots, eliminated players and matching opponents do not count. The next timer uses the new lineup. No existing soldiers disappear.
@@ -21,7 +23,7 @@ Attack an exposed bow line while an ally keeps the defenders busy. For example, 
 
 ## Counter examples
 
-Choose the enemy Castle army in the [offline guide](../releases/player-guide/README.md) to see a possible response to repeated picks. The [full list](cba-counter-teams.csv) includes one four-civilization example against each opponent.
+Choose the enemy Castle army in the [offline guide](../releases/player-guide/README.md) to see a possible response to repeated picks. The [original timed examples](cba-counter-teams.csv) and [current guide picks](cba-full-armies.csv) cover every opponent.
 
 | Repeated pick | Try these four together | What to do |
 |---|---|---|

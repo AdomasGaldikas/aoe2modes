@@ -284,10 +284,16 @@ def add_counter_examples(armies):
     labels = {a["id"]: a["civ"] for a in armies}
     if len(names) != len(rows) or labels.keys() != counters.keys():
         raise ValueError("Counter examples must cover each Castle army once")
+    with (ROOT / "docs/cba-full-armies.csv").open(encoding="utf-8", newline="") as f:
+        full = list(csv.DictReader(f))
+    responses = {row["Opponent"]: row for row in full}
+    if len(full) != len(names) or responses.keys() != names.keys():
+        raise ValueError("Expected a full-army response for every civilization")
     for army in armies:
-        row = counters[army["id"]]
+        row = responses[counters[army["id"]]["Enemy"]]
         team = [names[n] for n in row["Four allies"].split(", ")]
-        if len(team) != 4 or len(set(team)) != 4 or army["id"] in team or float(row["Smallest margin"]) <= 0:
+        margin = min(float(row[key]) for key in ("Lowest timed margin", "Lowest full margin"))
+        if len(team) != 4 or len(set(team)) != 4 or army["id"] in team or margin <= 0:
             raise ValueError(f"Check the response to {army['civ']}")
         army["counter"] = [labels[i] for i in team]
 
@@ -326,7 +332,7 @@ def friends_bundle(data, guide):
         scenario, = (f for f in package.namelist() if f.endswith(".aoe2scenario"))
         if package.read(scenario) != (DIST / Path(scenario).name).read_bytes():
             raise ValueError("RAM scenario differs from the multiplayer bundle")
-    destination = setup.with_name(f"{name}-Friends-Guide-8.zip")
+    destination = setup.with_name(f"{name}-Friends-Guide-9.zip")
     speed, tiers = read_guide(guide)
     if (speed, tiers) != (data["speed"], data["tiers"]):
         raise ValueError("Print the tiers from the matching guide")

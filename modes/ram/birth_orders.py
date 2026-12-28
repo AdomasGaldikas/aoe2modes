@@ -83,7 +83,7 @@ def configure_birth_orders(ctx, *, identity_base, identity_tag):
 
 
 def render_birth_orders(*, players, transform, army_destinations, hero_destinations,
-                        builder_destinations, army_range_base, hero_range_base,
+                        builder_destinations, army_range_base, hero_range_base, patrol_handle,
                         eliminated_base, occupied_base, pending_base, builder_notice_base):
     def branches(destinations, *, slot=False):
         lines = []
@@ -119,7 +119,7 @@ int gCbaBirthOrderUnit = -1;
 void cbaOrderBirth(int unitRef = -1, vector destination = vector(-1, -1, -1)) {{
     if (unitRef < 0 || xsDoesUnitExist(unitRef) == false) return;
     xsArraySetInt(gCbaBirthOrderUnit, 0, unitRef);
-    xsTaskUnits(gCbaBirthOrderUnit, 1, destination, -1, false, false, false, 0);
+    xsTaskUnits(gCbaBirthOrderUnit, 1, destination, -1, false, false, false, {patrol_handle});
 }}
 
 void cbaOrderArmyBirth(int scenarioPlayer = 0, int slot = 0, int unitRef = -1) {{

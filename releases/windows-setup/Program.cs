@@ -4,9 +4,9 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("CBA RAM and RA Speed Setup")]
 [assembly: AssemblyProduct("CBA Hero 4v4")]
-[assembly: AssemblyDescription("Installs RAM v0.14.5 and RA Speed v0.3.5 for Age of Empires II: Definitive Edition")]
-[assembly: AssemblyVersion("0.14.5.1")]
-[assembly: AssemblyFileVersion("0.14.5.1")]
+[assembly: AssemblyDescription("Installs RAM v0.14.6 and RA Speed v0.3.6 for Age of Empires II: Definitive Edition")]
+[assembly: AssemblyVersion("0.14.6.1")]
+[assembly: AssemblyFileVersion("0.14.6.1")]
 
 namespace CbaSetup
 {

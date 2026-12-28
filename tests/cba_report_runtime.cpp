@@ -29,6 +29,8 @@ int xsArrayGetSize(int h) { return int(arrays.at(h).size()); }
 std::array<int,256> vars;
 std::array<int,9> civ;
 std::array<bool,9> playing;
+std::array<int,9> mappedOwner;
+int xsGetWorldPlayerId(int selector) { return mappedOwner.at(selector); }
 std::array<std::map<int,float>,9> resources;
 std::map<int,int> living;
 int xsTriggerVariable(int key) { return vars.at(key); }
@@ -46,7 +48,14 @@ int xsGetUnitHitpoints(int ref){ return living.at(ref)==-1 ? 0 : 500; }
 int xsGetUnitOwner(int ref){ return living.at(ref); }
 std::map<int,int> unitTypes;
 int xsGetUnitObjectId(int ref) { return unitTypes.at(ref); }
+std::vector<int> builders;
+int xsGetUnitClass(int ref) {return ref==930 ? 906 : 904;}
 int xsGetPlayerUnitIds(int owner, int type, int handle) {
+    if (type==904) {
+        assert(owner>=1 && owner<=8);
+        arrays.at(handle)=builders;
+        return handle;
+    }
     assert(owner == 8 && type == -1);
     auto &refs = arrays.at(handle);
     refs.clear();
@@ -65,6 +74,32 @@ void (*report[])(void)={nullptr,cbaReadReportP1,cbaReadReportP2,cbaReadReportP3,
 
 int main() {
     initTables();
+    // Vary native selectors, XS owners and colors independently. No protected
+    // endpoint needs to be occupied, alive or in the original lobby order.
+    assert(!cbaValidRearOwner(0) && !cbaValidRearOwner(9));
+    for (int color=1;color<=8;color++) {
+        for (int selector=1;selector<=8;selector++) {
+            for (int owner=1;owner<=8;owner++) {
+                vars.fill(0); playing.fill(false); mappedOwner.fill(0);
+                vars[39+color]=selector; vars[136+color]=1000+owner;
+                mappedOwner[selector]=owner; playing[owner]=true;
+                assert(!cbaValidRearOwner(color));
+                vars[120+color]=1;
+                assert(cbaValidRearOwner(color));
+                vars[47+color]=1;
+                assert(!cbaValidRearOwner(color));
+                vars[47+color]=0; playing[owner]=false;
+                assert(!cbaValidRearOwner(color));
+                playing[owner]=true; mappedOwner[selector]=owner%8+1;
+                assert(!cbaValidRearOwner(color));
+                mappedOwner[selector]=owner; vars[39+color]=9;
+                assert(!cbaValidRearOwner(color));
+                vars[39+color]=selector; vars[136+color]=0;
+                assert(!cbaValidRearOwner(color));
+            }
+        }
+    }
+    vars.fill(0); playing.fill(false); mappedOwner.fill(0);
     vars[56]=1;
     for(int color=1;color<=8;color++) {
         int owner=9-color;
@@ -87,6 +122,14 @@ int main() {
         vars[47+ally]=0;
     }
     for(int color=1;color<=8;color++){ vars[120+color]=0; civ[9-color]=1; }
+    // Idle, working, dead, missing, foreign and non-civilian references.
+    builders={901,902,903,904,905,930};
+    living[901]=8; living[902]=8; living[903]=-1; living[905]=7; living[930]=8;
+    local=8; chat.clear(); cbaReadReport(1);
+    assert(chat.size()==3 && has(2,"Builders alive 2") && has(2,"Idle Villager"));
+    local=7; chat.clear(); cbaReadReport(1); assert(chat.empty());
+    for(int r:builders) living.erase(r);
+    builders.clear(); cbaReadReport(1);
     auto initialLiving=living;
     const auto initialArrays=arrays;
     const auto initialVars=vars;

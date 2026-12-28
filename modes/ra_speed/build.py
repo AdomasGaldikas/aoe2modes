@@ -26,7 +26,7 @@ def build(ctx):
         army_roster=balanced_spawn_rules(ctx, shared.CIV_SPAWN_RULES),
         army_hp_xs=render_civilization_balance(ctx, shared.CIV_SPAWN_RULES),
     )
-    configure_specialists(ctx)
+    configure_specialists(ctx, shared.v2_cell_for_player)
     configure_progression(ctx, roster=shared.CIV_SPAWN_RULES, active_base=shared.COLOR_ACTIVE_VARIABLE_BASE,
                           world_base=shared.COLOR_WORLD_VARIABLE_BASE, ready=shared.MATCH_READY_VARIABLE_ID)
     units = {unit for row in shared.CIV_SPAWN_RULES.values()

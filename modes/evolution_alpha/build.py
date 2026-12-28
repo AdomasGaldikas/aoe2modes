@@ -49,6 +49,7 @@ from AoE2ScenarioParser.objects.managers.unit_manager import create_id_generator
 
 from aoe2modes.context import BuildContext
 from aoe2modes.lib.cba_army_report import army_briefing
+from aoe2modes.lib.cba_safety import builder_parking
 from aoe2modes.lib.cba_selection import render_villager_selection
 from aoe2modes.lib.decompile import (
     CONDITION_PARAMS,
@@ -2130,11 +2131,15 @@ def _render_color_spawn_xs(
         f"    xsSetPlayerAttribute(worldPlayer, {int(attribute)}, 0);"
         for attribute in SCORE_NEUTRAL_ATTRIBUTES
     )
+    paired = ctx.spec.id == "ra_speed"
     birth_orders_xs = render_birth_orders(
         players=PLAYERS, transform=v2_cell_for_player,
         army_destinations=SOURCE_ARMY_RANGE_DESTINATIONS,
         hero_destinations=SOURCE_HERO_RANGE_DESTINATIONS,
-        builder_destinations=BUILDER_DESTINATION_POINTS,
+        builder_destinations=(
+            builder_parking(ctx, v2_cell_for_player) if paired else BUILDER_DESTINATION_POINTS
+        ),
+        patrol_handle=-1 if paired else 0,
         army_range_base=ARMY_RANGE_VARIABLE_BASE, hero_range_base=HERO_RANGE_VARIABLE_BASE,
         eliminated_base=COLOR_ELIMINATED_VARIABLE_BASE, occupied_base=COLOR_OCCUPIED_VARIABLE_BASE,
         pending_base=PENDING_BUILDER_VARIABLE_BASE, builder_notice_base=BUILDER_MOVE_PENDING_VARIABLE_BASE,

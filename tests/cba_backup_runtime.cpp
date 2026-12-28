@@ -1,7 +1,9 @@
 #include <algorithm>
 #include <cassert>
 #include <map>
+#include <string>
 #include <vector>
+using std::string;
 
 struct vector {
     int x, y, z;
@@ -26,7 +28,22 @@ void xsArraySetInt(int handle, int i, int val) { ints.at(handle).at(i) = val; }
 int xsArrayCreateVector(int size, vector fill, const char*) { points.emplace_back(size, fill); return points.size()-1; }
 vector xsArrayGetVector(int h, int i) { return points.at(h).at(i); }
 void xsArraySetVector(int h, int i, vector v) { points.at(h).at(i) = v; }
-int xsTriggerVariable(int i) { assert(i >= 48 && i <= 55); return eliminated; }
+int now=100, localPlayer=7, status=1, currentType=1;
+bool live=true;
+const int cPlayerTypeHuman=1;
+int xsTriggerVariable(int i) {
+    if (i==56 || (i>=32 && i<=39)) return 1;
+    if (i>=145 && i<=152) return status;
+    assert(i >= 48 && i <= 55); return eliminated;
+}
+int xsGetUnitOwner(int ref) { return units.at(ref).owner; }
+int xsGetUnitHitpoints(int ref) { return units.at(ref).hp; }
+int xsGetGameTime() {return now;}
+bool xsGetPlayerInGame(int) {return live;}
+int xsGetPlayerType(int) {return currentType;}
+int xsUnsyncGetLocalPlayerId() {return localPlayer;}
+std::vector<string> hints;
+void xsChatData(string hint) { assert(hint.size()<=115); hints.push_back(hint); }
 int cbaWorldPlayerForColor(int color) { return color == 3 ? 7 : 2; }
 bool cbaHasPopulationRoom(int owner, int type, int count) {
     assert((owner == 7 || owner == 2) && type == 279 && count == 6); return room >= count;
@@ -63,6 +80,47 @@ int xsGetUnitAttribute(int id, int attr, int damageClass) {
 }
 
 // BACKUP_XS
+
+void confirmedCalls() {
+    units[12]=Unit{7,434}; units[13]=Unit{2,838};
+    int before=nextId;
+    room=12;
+    cbaConfirmBackup(3,12); // Sitting at home or on snow cannot activate the call.
+    cbaMarkBackup(3,12); cbaMarkBackup(3,12); ++now; cbaConfirmBackup(3,12);
+    assert(hints.empty() && nextId==before); // Brush past the marker for one tick.
+    cbaMarkBackup(3,12); ++now; cbaMarkBackup(3,12);
+    assert(hints.size()==1 && hints.back().find("12s")!=string::npos);
+    for (int i=0;i<90;++i) {++now; cbaMarkBackup(3,12);}
+    assert(hints.size()==2 && nextId==before); // No auto-fire or repeated re-arm.
+    cbaConfirmBackup(3,12); assert(nextId==before);
+    auto mark=[&]() {++now; cbaMarkBackup(3,12); ++now; cbaMarkBackup(3,12);};
+    mark(); now+=13; cbaConfirmBackup(3,12);
+    mark(); cbaConfirmBackup(3,12);
+    assert(nextId==before); // Expired, or two contradictory landings in the same tick.
+    currentType=2; mark(); currentType=1; ++now; cbaConfirmBackup(3,12);
+    mark(); ++now; currentType=2; cbaConfirmBackup(3,12); currentType=1;
+    mark(); ++now; eliminated=true; cbaConfirmBackup(3,12); eliminated=false;
+    mark(); ++now; live=false; cbaConfirmBackup(3,12); live=true;
+    mark(); ++now; units[12].owner=2; cbaConfirmBackup(3,12); units[12].owner=7;
+    mark(); ++now; units[12].hp=0; cbaConfirmBackup(3,12); units[12].hp=40;
+    for (int state : {0,2}) {
+        mark(); ++now; status=state; cbaConfirmBackup(3,12); status=1;
+    }
+    mark(); room=5; ++now; cbaConfirmBackup(3,12); room=12;
+    ++now; cbaConfirmBackup(3,12); assert(nextId==before);
+    mark(); blockedPad=14; ++now; cbaConfirmBackup(3,12); blockedPad=-1;
+    ++now; cbaConfirmBackup(3,12);
+    assert(!cbaHasBackup(3) && room==12 && units.size()==3);
+    // Independent calls. The local client sees only the P3 (world owner 7) prompt.
+    hints.clear(); ++now; cbaMarkBackup(1,13); cbaMarkBackup(3,12);
+    ++now; cbaMarkBackup(1,13); cbaMarkBackup(3,12);
+    assert(hints.size()==1);
+    ++now; cbaConfirmBackup(1,13); assert(cbaHasBackup(1) && !cbaHasBackup(3));
+    now+=11; cbaConfirmBackup(3,12); assert(cbaHasBackup(3) && room==0);
+    before=nextId; cbaConfirmBackup(3,12); assert(nextId==before);
+    cbaReleaseBackup(1); cbaReleaseBackup(3);
+    assert(room==12 && units.size()==3);
+}
 
 int main() {
     units[10] = Unit{7, 279}; // Ordinary Scorpion on the same side.
@@ -110,5 +168,6 @@ int main() {
     assert(units.size()==1 && units.at(10).attack==11 && units.at(10).hpFloor==0);
     units.at(10).takeHit(100);
     assert(units.at(10).hp==0);
+    confirmedCalls();
     eliminated = true; cbaPrepareBackup(3); assert(!cbaHasBackup(3));
 }

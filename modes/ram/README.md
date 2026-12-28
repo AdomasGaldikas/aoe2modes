@@ -1,12 +1,16 @@
-# CBA Hero 4v4 RAM v0.14.5 private beta
+# CBA Hero 4v4 RAM v0.14.6 private beta
 
 [Team balance across 62 civilizations](../../docs/cba-team-balance.md) · Goths now have a 72 military limit, ten-second waves and native Huskarl HP. On either team, two, three or four players choosing the same civilization add 1, 3 or 6 seconds to their own Castle intervals. The white King reports the adjusted time.
 
 Spain can gather 60 Conquistadors, including Elites. The commander, heroes and support use only lobby space. The base interval is 11 seconds. Scorpion Backup calls six invincible Scorpions for 50 seconds. Their bolts can destroy a Castle in one hit.
 
+- **Scorpion Backup** — Move the Backup King to the mark. Wait for your private prompt, then return that King to the snow within 12 game seconds. Let the prompt expire to cancel. A blocked landing or fewer than six free slots saves the call for a fresh attempt.
+- **Builders** — Each new pair moves one tile to the two flags behind your Castles. Select your white King for the living builder count. Use Go to Idle Villager to cycle through available workers.
+- **Rear passages** — Use the shortcuts between allied bases, even after a teammate falls. All troops can cross friendly Castle rows, including Trebuchets. The six shortcuts check for enemy intruders once a second and remove them. Attack through the arena.
+
 The original commander gains 5 HP and 3 pierce attack every eight game seconds while alive. Later heroes keep their tier bonuses. Start a fresh match for this change.
 
-Choose the matching **local RAM v0.14.5 Data Mod** and v0.14.5 scenario
+Choose the matching **local RAM v0.14.6 Data Mod** and v0.14.6 scenario
 in a fresh skirmish. Leave Full Tech Tree unchecked. The older published
 multiplayer pair uses its own scenario and Data Mod. Keep them together.
 
@@ -319,8 +323,8 @@ the local RAM Data Mod under the selected profile.
 For subscribed games use [Wiorius's RAM listing 605347](https://www.ageofempires.com/mods/details/605347/).
 Restart DE to refresh subscribed mods and check its version before hosting.
 Select the Data Mod first, then its matching scenario. The scenario file
-alone does not carry the sound assets. For the v0.14.5 installer, select
-the local v0.14.5 Data Mod on every PC.
+alone does not carry the sound assets. For the v0.14.6 installer, select
+the local v0.14.6 Data Mod on every PC.
 
 The [older unlisted mod 551448](https://www.ageofempires.com/mods/details/551448/)
 and `publication.json` record the v0.13.0 release. A second-client download

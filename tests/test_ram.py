@@ -36,6 +36,12 @@ def ram(repo, tmp_path_factory):
     return spec, result.output, scenario
 
 
+def test_ram_friendly_passages_builders_and_backup(ram):
+    from cba_safety_checks import check_safety
+
+    check_safety(ram[2])
+
+
 def test_ram_staged_mixed_forces(ram):
     from cba_muster_runtime import check_muster
 

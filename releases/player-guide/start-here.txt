@@ -64,11 +64,19 @@ FIRST TEAM PUSH
    Move the Penguin to the first road position to keep heroes near the
    Castle troops. Leave free slots for new heroes. Snow pauses production.
 
-   In Speed, double-click either villager to select workers together.
-   Personal hero unlocks appear in chat. Select your white King to see
-   your next wave, army space and kills to the next age and hero. Deselect
-   for three seconds before checking again. The separate Backup King
-   calls six temporary Scorpions when you have six free slots.
+   New builder pairs wait beside the flags behind your Castles. Use Go to
+   Idle Villager to cycle through idle workers. In Speed, double-click either
+   villager to select workers together. Select your white King for builder
+   count, waves, space and milestones. Deselect for three seconds to refresh.
+
+   To call Scorpion Backup, move the separate island King to the mark.
+   Wait for the prompt and return that King to snow within 12 game seconds.
+   Let the prompt expire to cancel. A blocked landing or fewer than six
+   free slots saves your call. Start again when ready. The six invincible
+   Scorpions last 50 seconds. One hit can destroy a Castle.
+
+   Your team can cross all friendly bases and rear passages, even if an
+   ally falls. Enemy rear shortcuts remove intruders. Attack via the arena.
 
    Hero tiers shows every unlock. Choose an enemy and enter the free slots
    for heroes to compare what one minute of new arrivals can do.

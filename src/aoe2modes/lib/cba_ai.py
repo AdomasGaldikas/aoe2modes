@@ -77,6 +77,7 @@ Count Home Ready Phase Since Target Avoid AvoidUntil LastOrder LastFocus Launch 
 Builders BuildAt TrainingAt ResearchAt NextPlot Barracks Range Stable Workshop Foundation
 Invaders Mounted Shooters Siege SiegeCount Ping PingUntil HelpUntil PauseUntil Center
 Attacks Calls Projects Orders Trained Research Retired Route TargetSince GateDamage
+AlarmAt ShelterAt SiegeInside
 """.split()
 
 

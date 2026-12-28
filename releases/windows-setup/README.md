@@ -1,8 +1,12 @@
 # CBA beta for Windows
 
-[Download Friends Guide 8](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.5-speed-v0.3.5/CBA-RAM-0.14.5-and-RA-Speed-0.3.5-Friends-Guide-8.zip) · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.5-speed-v0.3.5)
+[Download Friends Guide 9](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.6-speed-v0.3.6/CBA-RAM-0.14.6-and-RA-Speed-0.3.6-Friends-Guide-9.zip) · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.6-speed-v0.3.6)
 
-Friends Guide 8 pairs RAM v0.14.5 with RA Speed v0.3.5. The ZIP contains the installer, instructions, offline HTML planner, a one-page Speed hero reference and SHA-256 checksums. It leaves the previous public pair and earlier friend bundles intact. No separate AI files are needed.
+Friends Guide 9 pairs RAM v0.14.6 with RA Speed v0.3.6. The ZIP contains the installer, instructions, offline HTML planner, a one-page Speed hero reference and SHA-256 checksums. It leaves the previous public pair and earlier friend bundles intact. No separate AI files are needed.
+
+- **Scorpion Backup** — Move the Backup King to the mark. Wait for your private prompt, then return that King to the snow within 12 game seconds. Let the prompt expire to cancel. A blocked landing or fewer than six free slots saves the call for a fresh attempt.
+- **Builders** — Each new pair moves one tile to the two flags behind your Castles. Select your white King for the living builder count. Use Go to Idle Villager to cycle through available workers.
+- **Rear passages** — Use the shortcuts between allied bases, even after a teammate falls. All troops can cross friendly Castle rows, including Trebuchets. The six shortcuts check for enemy intruders once a second and remove them. Attack through the arena.
 
 ## Picking a team
 
@@ -17,10 +21,10 @@ Different civilizations keep the fastest wave timing. Players sharing a civiliza
 
 | Mode | Data set | Scenario |
 |---|---|---|
-| RA Speed | Definitive Set | CBA Hero 4v4 RA Speed v0.3.5 |
-| RAM | Local RAM v0.14.5 | CBA Hero 4v4 RAM v0.14.5 |
+| RA Speed | Definitive Set | CBA Hero 4v4 RA Speed v0.3.6 |
+| RAM | Local RAM v0.14.6 | CBA Hero 4v4 RAM v0.14.6 |
 
-If several RAM entries look alike, hover over each Data Mod name to see the full version. Choose the local v0.14.5 entry and wait for the data to load. Check Full Tech Tree again after selecting the scenario because the game can turn it back on.
+If several RAM entries look alike, hover over each Data Mod name to see the full version. Choose the local v0.14.6 entry and wait for the data to load. Check Full Tech Tree again after selecting the scenario because the game can turn it back on.
 
 Start a fresh match to keep gaining 5 HP and 3 pierce attack every eight game seconds while your starting commander survives. Older saves keep their original rules. For a private lobby, use the same build across the team. Network play still needs a separate check.
 

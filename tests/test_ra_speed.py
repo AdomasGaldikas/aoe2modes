@@ -36,6 +36,12 @@ def candidates(repo, tmp_path_factory):
     return result
 
 
+def test_speed_friendly_passages_builders_and_backup(candidates):
+    from cba_safety_checks import check_safety
+
+    check_safety(candidates["ra_speed"])
+
+
 def test_speed_staged_mixed_forces(candidates):
     from cba_muster_runtime import check_muster
 
@@ -67,7 +73,22 @@ def _resolve_targets(rows):
 
 def test_speed_preserves_ra_map_units_players_and_every_gameplay_trigger(candidates, repo):
     base, speed = (snapshot(candidates[name]) for name in ("evolution_alpha", "ra_speed"))
-    for field in ("map_size", "active_players", "terrain", "options"):
+    from AoE2ScenarioParser.datasets.terrains import TerrainId
+
+    from aoe2modes.lib.cba_safety import BUILDER_MESSAGE, HAZARD_HELP, KING_HELP, ROUTE_HELP
+    from cba_safety_checks import cell
+
+    snow = {cell(c, x, y) for c in range(1, 9) for x in (0, 1) for y in range(38, 41)}
+    for x in range(144):
+        for y in range(144):
+            normal_tile = candidates["evolution_alpha"].map_manager.get_tile(x=x, y=y)
+            speed_tile = candidates["ra_speed"].map_manager.get_tile(x=x, y=y)
+            assert normal_tile.elevation == speed_tile.elevation
+            terrain, layer = normal_tile.terrain_id, normal_tile.layer
+            if (x, y) in snow:
+                terrain, layer = TerrainId.SNOW, -1
+            assert (terrain, layer) == (speed_tile.terrain_id, speed_tile.layer)
+    for field in ("map_size", "active_players", "terrain_tiles", "options"):
         assert base[field] == speed[field], field
     for color, (normal, variant) in enumerate(zip(base["players"], speed["players"], strict=True)):
         expected = dict(normal)
@@ -97,11 +118,15 @@ def test_speed_preserves_ra_map_units_players_and_every_gameplay_trigger(candida
                if any(k == "activate_trigger" and f["trigger_id"] in targets for k, f in t["effects"])}
     assert len(targets) == 171 and len(sources) == 472
     variants = {trigger["name"]: trigger for trigger in speed["triggers"]}
-    assert {t["name"] for t in base["triggers"]} - variants.keys() == targets | sources
+    retired = {t["name"] for t in base["triggers"] if t["name"].startswith("No trebs in p")}
+    assert len(retired) == 64
+    assert {t["name"] for t in base["triggers"]} - variants.keys() == targets | sources | retired
     assert set(variants) - {trigger["name"] for trigger in base["triggers"]} == {
         f"{prefix}Speed Rush HUD Team {team}"
         for team in (1, 2) for prefix in ("", "Show ", "Hide ")
-    } | {f"Assemble Scorpion Backup P{color}" for color in range(1, 9)} | {
+    } | {
+        f"{stage} Scorpion Backup P{color}" for color in range(1, 9) for stage in ("Assemble", "Confirm")
+    } | {
         f"Army report select S{color} W{owner}" for color in range(1, 9) for owner in range(1, 9)
     } | {
         f"CBA {label} W{owner}" for owner in range(1, 9)
@@ -120,13 +145,29 @@ def test_speed_preserves_ra_map_units_players_and_every_gameplay_trigger(candida
         effect, = prep["effects"]
         assert effect == ("script_call", {"string_id": -1, "message": f"cbaPrepareBackupP{color}"})
     for normal in base["triggers"]:
-        if normal["name"] in targets | sources:
+        if normal["name"] in targets | sources | retired:
             continue
         variant = variants[normal["name"]]
         if normal["name"] == "XS SCRIPT":
             assert normal["attrs"] == variant["attrs"]
             continue
         expected = json.loads(json.dumps(normal).replace(normal_name, speed_name))
+        if match := re.fullmatch(r"Allied Route Guard P([1-8]) W[1-8]", normal["name"]):
+            expected["conditions"].append(["script_call", {"xs_function": f"cbaRearOwnerP{match[1]}"}])
+            # Every tile, owner, order, state and unit filter is checked in cba_safety_checks.
+            expected["effects"] = json.loads(json.dumps(variant["effects"]))
+        if normal["name"] == "Allied Route Gate Labels":
+            expected["effects"][0][1]["message"] = ROUTE_HELP
+        if normal["name"] == "Enemy Route Hazard Labels":
+            expected["effects"][0][1]["message"] = HAZARD_HELP
+        if normal["name"].startswith("Builder Move S"):
+            expected["effects"][0][1]["message"] = BUILDER_MESSAGE
+        if normal["name"].startswith("Occupied Slot S"):
+            for factory, fields in expected["effects"]:
+                if factory == "change_object_name" and fields["message"] == "Skorpion King":
+                    fields["message"] = "Backup King"
+                if factory == "change_object_description" and "Scorpions" in fields["message"]:
+                    fields["message"] = KING_HELP + " The white King only reports your progress."
         if normal["name"] == "Research Walls":
             for factory, fields in expected["effects"]:
                 assert factory == "research_technology"

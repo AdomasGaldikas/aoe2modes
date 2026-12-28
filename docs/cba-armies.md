@@ -99,7 +99,7 @@ replacement. See the [gathering table](cba-gathering.csv).
 
 The [approach comparison](cba-approaches.md) covers travel and the opening volleys for every ranged and melee pairing. For 24 Teutonic Knights and 24 Karambits travelling 54 tiles, the slower group can leave 17 seconds earlier to arrive at about the same time.
 
-The [100-second gathering table](cba-gathering.csv) covers RAM v0.14.5 and Speed v0.3.5. Each row starts with four Castles, a living commander, zero or six other soldiers and ample free lobby space. The cells count new Castle soldiers. The hero intervals follow the [personal kill ladder](cba-specialists.md). Both timers start fresh. No troops die or get stuck in this test.
+The [100-second gathering table](cba-gathering.csv) covers RAM v0.14.6 and Speed v0.3.6. Each row starts with four Castles, a living commander, zero or six other soldiers and ample free lobby space. The cells count new Castle soldiers. The hero intervals follow the [personal kill ladder](cba-specialists.md). Both timers start fresh. No troops die or get stuck in this test.
 
 Castle births check the relevant limit before **each soldier**. Spain checks only living Conquistadors and Elites. The Penguin is excluded. Heroes still need free lobby slots and can raise the military count above the Castle threshold. A wave can stop halfway. If the first soldier cannot fit, the wave stays due and retries when there is room. Moving your Penguin onto snow pauses future heroes. Existing units still count.
 
