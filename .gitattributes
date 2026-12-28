@@ -1,2 +1,6 @@
 /modes/ram/assets/selection_audio/licenses/*.txt text eol=lf
 /output/pdf/*.pdf binary
+/modes/ram/assets/audio/LICENSES.txt text eol=lf
+/modes/ram/assets/audio/manifest.json text eol=lf
+/modes/ram/assets/audio/*.wav binary
+/modes/ram/assets/backup_effects/*.wav binary

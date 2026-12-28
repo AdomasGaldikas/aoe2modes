@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.14.6",
+  "version": "0.14.7",
   "status": "Team balance after the 62-civilization review. Native matches still need confirmation.",
   "civilization_count": 62,
   "changed_from_v0_10_0": 60,

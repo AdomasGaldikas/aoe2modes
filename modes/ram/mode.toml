@@ -1,7 +1,7 @@
 [mode]
 id = "ram"
 name = "CBA Hero 4v4: RAM"
-version = "0.14.6"
+version = "0.14.7"
 description = "4v4 arena battles with center control, reinforcements, hero progression and custom voice announcements, including private team signals."
 authors = []
 tags = ["cba", "hero", "arena", "4v4"]
@@ -114,7 +114,7 @@ approach_width = 5
 [backup_audio]
 enabled = true
 sound_prefix = "ram_scorpion_p"
-sound_suffix = "_v3"
+sound_suffix = "_v4"
 queue_gap_seconds = 1
 # Sound duration is wall time; native timers advance in faster game time.
 audio_game_time_scale = 2

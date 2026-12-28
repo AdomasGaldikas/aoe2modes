@@ -1,10 +1,10 @@
-# Offline CBA field guide for RAM v0.14.6 and Speed v0.3.6
+# Offline CBA field guide for RAM v0.14.7 and Speed v0.3.6
 
 The team planner includes 1, 3 or 6 extra seconds per wave for two, three or four active players sharing a civilization. Add all current teammates for accurate timing. Choose an enemy Castle army to see a mixed response to repeated picks from the [full-army review](../../docs/cba-full-armies.csv). All 62 examples passed eight timed and 18 full-strength tests with simulated Castle troops. The [comparison](../../docs/cba-team-balance.md) explains the limits of these examples.
 
-[Install both maps with File Explorer](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.6-speed-v0.3.6/CBA-RAM-0.14.6-Speed-0.3.6-No-EXE.zip) and follow [the copy instructions](../windows-setup/README.md#install-by-copying-two-folders). The game-only ZIP includes a text guide. Download the planner separately to use the interactive tables.
+[Install both maps with File Explorer](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.7-speed-v0.3.6/CBA-RAM-0.14.7-Speed-0.3.6-No-EXE.zip) and follow [the copy instructions](../windows-setup/README.md#install-by-copying-two-folders). The game-only ZIP includes a text guide. Download the planner separately to use the interactive tables.
 
-Players can open [the offline planner](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.6-speed-v0.3.6/CBA-Player-Guide.html) directly from the [extracted friends ZIP](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.6-speed-v0.3.6/CBA-RAM-0.14.6-and-RA-Speed-0.3.6-Friends-Guide-9.zip). It works without an account, a server or a connection to the game. The [one-page hero sheet](../../output/pdf/CBA-Speed-Rush-Hero-Tiers-v0.3.6.pdf) covers all 12 bands.
+Open [the offline planner](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.7-speed-v0.3.6/CBA-Player-Guide.html) in a browser. It works without an account, a server or a connection to the game. The [one-page hero sheet](../../output/pdf/CBA-Speed-Rush-Hero-Tiers-v0.3.6.pdf) covers all 12 bands.
 
 - **Scorpion Backup** — Move the Backup King to the mark. Wait for your private prompt, then return that King to the snow within 12 game seconds. Let the prompt expire to cancel. A blocked landing or fewer than six free slots saves the call for a fresh attempt.
 - **Builders** — Each new pair moves one tile to the two flags behind your Castles. Select your white King for the living builder count. Use Go to Idle Villager to cycle through available workers.

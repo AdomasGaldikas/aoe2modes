@@ -15,6 +15,7 @@ import tempfile
 import wave
 from pathlib import Path
 
+from backup_mix import render_backup
 from voice_lines import center_lines, signal_lines
 
 
@@ -71,6 +72,11 @@ def main():
             with wave.open(str(destination), "wb") as handle:
                 handle.setparams(params)
                 handle.writeframes(frames)
+            if metadata["kind"] == "backup":
+                mixed, item = render_backup(destination, metadata)
+                clips.pop(destination.name, None)
+                clips[mixed] = item
+                continue
             data = destination.read_bytes()
             with wave.open(str(destination), "rb") as handle:
                 duration = handle.getnframes() / handle.getframerate()

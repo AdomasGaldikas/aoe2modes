@@ -6,6 +6,8 @@ Built on top of [AoE2ScenarioParser](https://github.com/KSneijders/AoE2ScenarioP
 
 ## Play CBA with friends
 
+**[Listen to Scorpion Backup](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.7-speed-v0.3.6/RAM-Scorpion-Backup.mp3)** · In RAM v0.14.7 you hear a horn, the player number and a six-shot volley after deployment. The confirmation prompt stays private and silent. One [RAM subscription](https://www.ageofempires.com/mods/details/605347/) supplies the Data Mod, its matching scenario and the audio together. Check the version on the listing before using it with the latest GitHub build.
+
 [Team balance across 62 civilizations](docs/cba-team-balance.md) · Goths now have a 72 military limit, ten-second waves and native Huskarl HP. On either team, two, three or four players choosing the same civilization add 1, 3 or 6 seconds to their own Castle intervals. The white King reports the adjusted time.
 
 Spain can gather 60 Conquistadors, including Elites. The commander, heroes and support use only lobby space. The base interval is 11 seconds. Scorpion Backup calls six invincible Scorpions for 50 seconds. Their bolts can destroy a Castle in one hit.
@@ -14,11 +16,11 @@ Spain can gather 60 Conquistadors, including Elites. The commander, heroes and s
 - **Builders** — Each new pair moves one tile to the two flags behind your Castles. Select your white King for the living builder count. Use Go to Idle Villager to cycle through available workers.
 - **Rear passages** — Use the shortcuts between allied bases, even after a teammate falls. All troops can cross friendly Castle rows, including Trebuchets. The six shortcuts check for enemy intruders once a second and remove them. Attack through the arena.
 
-**[Download RAM v0.14.6 and RA Speed v0.3.6 for Windows without an installer](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.6-speed-v0.3.6/CBA-RAM-0.14.6-Speed-0.3.6-No-EXE.zip)** · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.6-speed-v0.3.6) · [Printable hero tiers](output/pdf/CBA-Speed-Rush-Hero-Tiers-v0.3.6.pdf)
+**[Download RAM v0.14.7 and RA Speed v0.3.6 for Windows without an installer](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.7-speed-v0.3.6/CBA-RAM-0.14.7-Speed-0.3.6-No-EXE.zip)** · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.7-speed-v0.3.6) · [Printable hero tiers](output/pdf/CBA-Speed-Rush-Hero-Tiers-v0.3.6.pdf)
 
-Close the game and extract the ZIP. Copy the two folders `mods` and `resources` into your numbered profile under `%USERPROFILE%\Games\Age of Empires 2 DE`. Leave your Windows security settings in place. [Full instructions and optional setup](releases/windows-setup/README.md) are available.
+Close the game and extract the ZIP. Copy the two folders `mods` and `resources` into your numbered profile under `%USERPROFILE%\Games\Age of Empires 2 DE`. Leave your Windows security settings in place. [Full installation instructions](releases/windows-setup/README.md) are available.
 
-Start a fresh Custom Scenario. Select **Definitive Set** for Speed or **local RAM v0.14.6** for RAM. Check that Full Tech Tree is off after choosing the scenario. Use the default AI for computer slots. Both maps include their own [computer player tactics](docs/cba-computer-players.md).
+Start a fresh Custom Scenario. Select **Definitive Set** for Speed or **local RAM v0.14.7** for RAM. Check that Full Tech Tree is off after choosing the scenario. Use the default AI for computer slots. Both maps include their own [computer player tactics](docs/cba-computer-players.md).
 
 The starting leader gains +5 HP and +3 pierce attack every eight game seconds for as long as they survive. This update still needs live testing. See the [installation guide](releases/windows-setup/README.md) before hosting.
 
@@ -49,7 +51,7 @@ The project includes blank, code-defined and decompiled scenarios.
 | [`cba_naval`](modes/cba_naval/) | code-defined | **Naval Admirals v0.5.1** — isolated harbors, automatic fleets, flagship progression, and kill-earned construction. |
 | [`cba_royale`](modes/cba_royale/) | code-defined | **Last Caravan v0.1.1 prototype** — 4v4 moving command wagons, randomized shrinking firestorm, teammate rescues, supply objectives and limited construction. [Playable download](releases/cba-royale/v0.1.1/); live DE acceptance and human balance pending. |
 | [`big_ytri`](modes/big_ytri/) | decompiled | Big_Ytri's Royal 4v4, decompiled to Python: 2993 triggers, 3314 conditions, 7814 effects, 1123 units, 20736 terrain tiles. `verify` compares 100,857 fields against the original. |
-| [`ram`](modes/ram/) | code-defined + Data Mod | **RAM v0.14.6 private beta**. Use the local v0.14.6 Data Mod and scenario together. Hold the hill with allies, bank reserve soldiers and use Outpost calls to coordinate with [computer teammates](docs/cba-computer-players.md). |
+| [`ram`](modes/ram/) | code-defined + Data Mod | **RAM v0.14.7**. Use the local v0.14.7 Data Mod and scenario together. Hold the hill with allies, bank reserve soldiers and use Outpost calls to coordinate with [computer teammates](docs/cba-computer-players.md). |
 | [`evolution_alpha`](modes/evolution_alpha/) | code-defined | **CBA Hero 4v4: RA v1.9** — normal RA: automatic Castle armies, eleven Hero tiers, protected team routes, free development, independent Sheep/Penguin controls, Scorpion Backup, center rewards, vote-kicks, cleanup/victory and a compact lowercase combat HUD. [Current work and release gates](docs/ra-audit-plan.md). |
 | [`ra_speed`](modes/ra_speed/) | code-defined | **RA Speed v0.3.6 private beta**. Follow eleven unlocks in chat and select your white King for a private army report. Double-click either villager to select your villagers together. After 15 game minutes a teammate loss gives survivors 2× movement and 1.8× attack rate for five minutes. Each team has its own active countdown. |
 | [`chieftains_4v4`](modes/chieftains_4v4/) | decompiled | Big_Ytri's published Chieftains 2026 4v4 (workshop `469500`) — Royal 4v4 plus the Chieftains/Greece/Three Kingdoms DLC blocks and a team vote-kick. 3184 triggers, 1171 units; `verify` compares 117,824 fields. |

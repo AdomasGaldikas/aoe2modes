@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import shutil
@@ -262,7 +263,7 @@ def test_ram_archive_contains_exact_dataset_scenario_and_playable_audio(ram, tmp
             f"resources/_common/scenario/{spec.output_name}",
             "resources/_common/drs/sounds/ram_startup_v1.wav",
             "RAM_AUDIO_LICENSES.txt", "RAM_AUDIO_MANIFEST.json",
-            *(f"resources/_common/drs/sounds/ram_scorpion_p{c}_v3.wav" for c in range(1, 9)),
+            *(f"resources/_common/drs/sounds/ram_scorpion_p{c}_v4.wav" for c in range(1, 9)),
             *(f"resources/_common/drs/sounds/{name}" for name, item in json.loads(
                 (spec.directory / "assets/audio/manifest.json").read_text(),
             )["clips"].items() if item.get("kind", "").startswith("center_")
@@ -443,12 +444,12 @@ def test_ram_backup_voice_activation_and_bundled_clips(ram):
         assert idle.variable == 188 and idle.quantity == 0
         sounds = [e for e in playback.effects if e.effect_type == EffectId.PLAY_SOUND]
         assert sorted(e.source_player for e in sounds) == list(range(1, 9))
-        assert all(e.global_sound and e.sound_name == f"ram_scorpion_p{color}_v3" for e in sounds)
+        assert all(e.global_sound and e.sound_name == f"ram_scorpion_p{color}_v4" for e in sounds)
         chats = [e for e in playback.effects if e.effect_type == EffectId.SEND_CHAT]
         assert sorted(e.source_player for e in chats) == list(range(1, 9))
         acknowledge = playback.effects[-1]
         assert acknowledge.variable == 207 + color - 1 and acknowledge.quantity == 3
-        path = spec.directory / "assets" / "audio" / f"ram_scorpion_p{color}_v3.wav"
+        path = spec.directory / "assets" / "audio" / f"ram_scorpion_p{color}_v4.wav"
         data = path.read_bytes()
         assert data[:4] == b"RIFF" and data[12:16] == b"fmt " and data[36:40] == b"data"
         hashes.add(hashlib.sha256(path.read_bytes()).hexdigest())
@@ -456,6 +457,35 @@ def test_ram_backup_voice_activation_and_bundled_clips(ram):
             assert (audio.getnchannels(), audio.getsampwidth(), audio.getframerate()) == (1, 2, 48000)
             assert 1 < audio.getnframes() / audio.getframerate() < 10
     assert len(hashes) == 8
+
+
+def test_backup_mixes_keep_the_correct_voice_and_only_confirmed_calls(ram):
+    spec, _, scenario = ram
+    __import__("aoe2modes._modes.ram.backup_mix")
+    mixer = sys.modules["aoe2modes._modes.ram.backup_mix"]
+    folder = spec.directory / "assets/audio"
+    clips = json.loads((folder / "manifest.json").read_text())["clips"]
+    graph = scenario.trigger_manager.triggers
+    for color in range(1, 9):
+        name = f"ram_scorpion_p{color}_v4.wav"
+        master = folder / f"ram_scorpion_p{color}_v3.wav"
+        data, provenance = mixer.mix_backup(master.read_bytes())
+        assert data == (folder / name).read_bytes()
+        assert clips[name]["mix"] == provenance and master.name not in clips
+        assert clips[name]["color"] == color
+        pcm = mixer.read_samples(data)
+        first, last = provenance["voice_start_sample"], provenance["volley_start_sample"]
+        assert 3.2 < len(pcm) / 48000 < 3.7
+        assert max(map(abs, pcm)) <= 26000
+        assert max(map(abs, pcm[:first])) > 8000 and max(map(abs, pcm[last:])) > 8000
+        assert not any(pcm[-480:])
+        cooldown, = [t for t in graph if t.name == f"RAM Scorpion voice cooldown — P{color}"]
+        assert cooldown.conditions[0].timer == math.ceil(len(pcm) / 48000 * 2) + 1
+        # Arming, an expired prompt or failed assembly cannot broadcast the call.
+        writers = {t.name for t in graph for e in t.effects
+                   if e.effect_type == EffectId.CHANGE_VARIABLE and e.variable == 206 + color
+                   and e.quantity == 1 and e.operation == Operation.SET}
+        assert writers == {f"King Island S{color} W{w}" for w in range(1, 9)}
 
 
 def test_ram_native_backup_queue_broadcasts_without_xs(ram):
@@ -497,11 +527,11 @@ def test_ram_native_backup_queue_broadcasts_without_xs(ram):
     last = -100
     for color in range(1, 9):
         played = [(time, audience) for time, audience, name in sounds
-                  if name == f"ram_scorpion_p{color}_v3"]
+                  if name == f"ram_scorpion_p{color}_v4"]
         assert sorted(audience for _, audience in played) == list(range(1, 9))
         assert len({time for time, _ in played}) == 1
         moment = played[0][0]
-        assert moment - last >= 6
+        assert moment - last >= 8
         last = moment
     assert variables[188] == 0
     assert all(variables[207 + c] == 3 for c in range(8))

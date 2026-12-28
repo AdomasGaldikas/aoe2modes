@@ -23,3 +23,9 @@ scale, modest clarity EQ,
 normalized to -18 LUFS/-2 dB true peak, mono 48 kHz signed 16-bit PCM WAV, canonical fmt/data-only RIFF container.
 Exact model/config hashes, synthesis settings, text and output hashes are in
 manifest.json. See modes/ram/generate_backup_audio.py for regeneration.
+
+Scorpion Backup v4 adds original war horn and siege impact recordings created
+with OpenAI Sound for RAM. The horn dips under the player number. Six layered
+impacts follow the call. The existing Piper announcer identifies each player.
+Run modes/ram/backup_mix.py to reproduce the eight mixes from the dry v3
+announcements and the two processed effects. Only the final mixes ship in RAM.

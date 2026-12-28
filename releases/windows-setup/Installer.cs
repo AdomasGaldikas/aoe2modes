@@ -11,14 +11,14 @@ namespace CbaSetup
 {
     internal static class Installer
     {
-        internal const string RamScenario = "CBA Hero 4v4 RAM v0.14.6.aoe2scenario";
+        internal const string RamScenario = "CBA Hero 4v4 RAM v0.14.7.aoe2scenario";
         internal const string SpeedScenario = "CBA Hero 4v4 RA Speed v0.3.6.aoe2scenario";
-        internal const string RamZipHash = "0fdf46173bf523b4147ce0380dfa19775b7d791f038ba6a0f1acb0c3437c2b1a";
+        internal const string RamZipHash = "10f8ba0a9556c157b7deb31f379edb415dba993efde2eaf961a9e36fc7cbbcc2";
         internal const string SpeedHash = "54d5918093457dce2e6611f276352d07a6474a0ac1940a8f9e9d111efcbddb1e";
-        private const string RamModDir = @"mods\local\RAM-v0.14.6";
-        // DE rewrites local RAM 0.14.6 info.json with Author "Unpublished" and CacheStatus 0.
+        private const string RamModDir = @"mods\local\RAM-v0.14.7";
+        // DE rewrites local RAM 0.14.7 info.json with Author "Unpublished" and CacheStatus 0.
         // Accept only that exact second version and leave it in place on upgrades.
-        private const string CachedRamInfoHash = "658995b577198c9d8d02502795dbd5993ce2a2aac874110d539e46e357e94695";
+        private const string CachedRamInfoHash = "13d372739aaa1b01e03c0f540e846ded1e4928228063363b77003ef8fef7c9ad";
 
         private static string ExtendedPath(string path)
         {
@@ -95,7 +95,7 @@ namespace CbaSetup
             {
                 if (ram)
                 {
-                    report("Checking and unpacking RAM v0.14.6...");
+                    report("Checking and unpacking RAM v0.14.7...");
                     using (var stream = OpenPayload("ram.zip", RamZipHash))
                     using (var archive = new ZipArchive(stream, ZipArchiveMode.Read))
                     {

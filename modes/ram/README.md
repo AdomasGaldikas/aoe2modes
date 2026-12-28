@@ -1,4 +1,17 @@
-# CBA Hero 4v4 RAM v0.14.6 private beta
+# CBA Hero 4v4 RAM v0.14.7
+
+[Play the new Backup call](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.7-speed-v0.3.6/RAM-Scorpion-Backup.mp3) · [Download for Windows](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.7-speed-v0.3.6/CBA-RAM-0.14.7-Speed-0.3.6-No-EXE.zip)
+
+One RAM package contains the scenario, Data Mod and audio. Select the matching
+pair in a fresh lobby. No extra sound pack is needed. The [current listing](https://www.ageofempires.com/mods/details/605347/)
+and the [unlisted archive](https://www.ageofempires.com/mods/details/551448/) are independent
+subscriptions. Check the version on the current listing before playing.
+
+When a call succeeds, a horn opens the announcement, the existing announcer names
+the player and a six-shot volley closes it. The audible volley is a signal and
+does not fire projectiles. The confirmation prompt, a timeout and a failed
+landing do not trigger the announcement. The shared voice queue keeps calls
+apart. The longest recording lasts 3.54 seconds.
 
 [Team balance across 62 civilizations](../../docs/cba-team-balance.md) · Goths now have a 72 military limit, ten-second waves and native Huskarl HP. On either team, two, three or four players choosing the same civilization add 1, 3 or 6 seconds to their own Castle intervals. The white King reports the adjusted time.
 
@@ -10,9 +23,8 @@ Spain can gather 60 Conquistadors, including Elites. The commander, heroes and s
 
 The original commander gains 5 HP and 3 pierce attack every eight game seconds while alive. Later heroes keep their tier bonuses. Start a fresh match for this change.
 
-Choose the matching **local RAM v0.14.6 Data Mod** and v0.14.6 scenario
-in a fresh skirmish. Leave Full Tech Tree unchecked. The older published
-multiplayer pair uses its own scenario and Data Mod. Keep them together.
+Choose the matching **local RAM v0.14.7 Data Mod** and v0.14.7 scenario
+in a fresh skirmish. Leave Full Tech Tree unchecked. Use the same version on every PC.
 
 Choose the default AI for [computer teammates](../../docs/cba-computer-players.md).
 Select a signal Outpost to call for help, focus a particular enemy or ask
@@ -323,14 +335,14 @@ the local RAM Data Mod under the selected profile.
 For subscribed games use [Wiorius's RAM listing 605347](https://www.ageofempires.com/mods/details/605347/).
 Restart DE to refresh subscribed mods and check its version before hosting.
 Select the Data Mod first, then its matching scenario. The scenario file
-alone does not carry the sound assets. For the v0.14.6 installer, select
-the local v0.14.6 Data Mod on every PC.
+alone does not carry the sound assets. For the v0.14.7 File Explorer ZIP, select
+the local v0.14.7 Data Mod on every PC.
 
 The [older unlisted mod 551448](https://www.ageofempires.com/mods/details/551448/)
 and `publication.json` record the v0.13.0 release. A second-client download
 and fresh multiplayer audio test still need verification.
 
-`RAM-Sounds-v0.6.0.zip` contains the same scenario and speech as a normal resource
+`RAM-Sounds-v0.6.0.zip` is historical. It contains the same scenario and speech as a normal resource
 mod, with no `.dat`. Players can unpack it into a folder under `mods/local`,
 enable **RAM Scenario and Sounds v0.6.0** in Mods, restart DE, then host the RAM
 Custom Scenario with **Definitive Set**. Each computer needs this installed once.

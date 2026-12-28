@@ -1,6 +1,6 @@
 # Team balance in RAM v0.14.5 and RA Speed v0.3.5
 
-The same balance rules apply to RAM v0.14.6 and RA Speed v0.3.6. Friends Guide 9 recommends the lineups checked at full strength as well as during buildup.
+The same balance rules apply to RAM v0.14.7 and RA Speed v0.3.6. Friends Guide 9 recommends the lineups checked at full strength as well as during buildup.
 
 ## Picking together
 

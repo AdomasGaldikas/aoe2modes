@@ -6,6 +6,21 @@ Goal: audit the maintained RA source and serialized scenario, fix confirmed logi
 and map-design defects, validate the changes, and push a reproducible candidate.
 Automated checks cannot certify DE pathfinding or multiplayer scheduling.
 
+## 2026-12-28 RAM v0.14.7 Scorpion Backup audio
+
+The eight v4 WAV files combine the original Piper player announcements with
+a ducked horn and a staggered volley recorded for RAM using OpenAI Sound.
+The generator reads the v3 dry masters. Run `python modes/ram/backup_mix.py`
+to reproduce the deployed clips and their manifest without a speech model.
+Only the completed v4 calls and byte-identical WEM aliases enter the mod.
+All 64 successful owner mappings use the existing voice queue. Cooldowns
+are based on each recording's duration. The Data Mod dataset matches v0.14.6.
+
+The written map passed a strict audit with 1,061 objects and 5,490 triggers.
+Original and decoded files were reviewed offline. A fresh match is still needed
+to confirm in-game volume and playback on a second PC. Check two simultaneous
+calls after a successful landing and ensure that a cancelled request stays quiet.
+
 ## 2026-12-28 Rear routes, builders and Scorpion Backup in RAM v0.14.6 and Speed v0.3.6
 
 Removed 64 legacy Trebuchet kills around Castle rows. The guard now checks

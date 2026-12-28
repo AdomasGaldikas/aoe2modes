@@ -14,69 +14,125 @@
   },
   "ffmpeg_filters": "rubberband=pitch=1.15,highpass=f=100,equalizer=f=2800:t=q:w=0.7:g=2,loudnorm=I=-18:TP=-2:LRA=7,afade=t=in:st=0:d=0.015,apad=pad_dur=0.15,aresample=48000",
   "clips": {
-    "ram_scorpion_p1_v3.wav": {
+    "ram_scorpion_p1_v4.wav": {
       "kind": "backup",
       "color": 1,
       "text": "Player one called Scorpion backup!",
-      "seconds": 2.0540416666666665,
-      "sha256": "8679456400e35c67f846cf6f38ab3a7cee907ec8ea54d87a17090bf5126bdf29",
-      "pcm_sha256": "3e5dbb1bba7665af89d396bcecb66523c3e1007a02a7f0e2dba65c404e9326b2"
+      "seconds": 3.3640416666666666,
+      "sha256": "0bc3cbdd2a0ac315b7cbef30366e8e0913928a89a227120cfe81032e61c53469",
+      "pcm_sha256": "ec559d9e6f1f9411b25cd1c93dbf21aa3896c047bf6f17f94a9739425ee33e45",
+      "mix": {
+        "voice_sha256": "8679456400e35c67f846cf6f38ab3a7cee907ec8ea54d87a17090bf5126bdf29",
+        "horn_sha256": "6a36c48732c83ac56b978f046dfe4654ea93296cc1b2146b94b5cb4bf9e9a194",
+        "volley_sha256": "88a222fa26205cbed77ab85a7a15b079ac8cac2908d9f63c1737797e14ce2c94",
+        "voice_start_sample": 24000,
+        "volley_start_sample": 116354
+      }
     },
-    "ram_scorpion_p2_v3.wav": {
+    "ram_scorpion_p2_v4.wav": {
       "kind": "backup",
       "color": 2,
       "text": "Player two called Scorpion backup!",
-      "seconds": 2.0308125,
-      "sha256": "18aa6c414e2d34f3370b0406cf0bc78d49b26d9d2227267353584f24fca50c4b",
-      "pcm_sha256": "cf4319459fd8400f22941e37e0a0a9d39707f1dc154860bf4277c51bc0fb0b61"
+      "seconds": 3.3408125,
+      "sha256": "dabea0da36ce08ebdb8cdd8bdbf87e2cfb1ff4043dfbc6f25cec4889d7d2d667",
+      "pcm_sha256": "f354398d8b83c02a0d46e896ae9830c41259421f10bb94749bea8d37d3e2af9c",
+      "mix": {
+        "voice_sha256": "18aa6c414e2d34f3370b0406cf0bc78d49b26d9d2227267353584f24fca50c4b",
+        "horn_sha256": "6a36c48732c83ac56b978f046dfe4654ea93296cc1b2146b94b5cb4bf9e9a194",
+        "volley_sha256": "88a222fa26205cbed77ab85a7a15b079ac8cac2908d9f63c1737797e14ce2c94",
+        "voice_start_sample": 24000,
+        "volley_start_sample": 115239
+      }
     },
-    "ram_scorpion_p3_v3.wav": {
+    "ram_scorpion_p3_v4.wav": {
       "kind": "backup",
       "color": 3,
       "text": "Player three called Scorpion backup!",
-      "seconds": 2.0772708333333334,
-      "sha256": "3533116b3ed897c71da93d6c6649aa8c0be01b1d6bc715ecb723276c09979ae7",
-      "pcm_sha256": "91307b6355e0565879f516fe1550d90296c9ecc51f4660911be667564464f048"
+      "seconds": 3.3872708333333335,
+      "sha256": "e914d539ecefdcbfa8e3eded1d1ba275eab084ff452cd5990828e16fd9656532",
+      "pcm_sha256": "8665cdff2c50358a7f14ff1aa0a5db1c62ed59af17864f04b423d2b68672a1aa",
+      "mix": {
+        "voice_sha256": "3533116b3ed897c71da93d6c6649aa8c0be01b1d6bc715ecb723276c09979ae7",
+        "horn_sha256": "6a36c48732c83ac56b978f046dfe4654ea93296cc1b2146b94b5cb4bf9e9a194",
+        "volley_sha256": "88a222fa26205cbed77ab85a7a15b079ac8cac2908d9f63c1737797e14ce2c94",
+        "voice_start_sample": 24000,
+        "volley_start_sample": 117469
+      }
     },
-    "ram_scorpion_p4_v3.wav": {
+    "ram_scorpion_p4_v4.wav": {
       "kind": "backup",
       "color": 4,
       "text": "Player four called Scorpion backup!",
-      "seconds": 2.146916666666667,
-      "sha256": "921ca3a76d7b01e4bfc9a46410a7df4ce765d68d41bb5d7683c39d966e02868b",
-      "pcm_sha256": "b266262ba7ccd4ef644f31932653f834d0bce05cdf58d4d4bd354209e56e61dd"
+      "seconds": 3.456916666666667,
+      "sha256": "7b488bc60d5648b6b8344395c111589ef87bd93b47c388de185291ca81cfa9e6",
+      "pcm_sha256": "e32c864e293977022bd2dc64f59bedfdb08cf52b072e3d409570c0f42c0eb323",
+      "mix": {
+        "voice_sha256": "921ca3a76d7b01e4bfc9a46410a7df4ce765d68d41bb5d7683c39d966e02868b",
+        "horn_sha256": "6a36c48732c83ac56b978f046dfe4654ea93296cc1b2146b94b5cb4bf9e9a194",
+        "volley_sha256": "88a222fa26205cbed77ab85a7a15b079ac8cac2908d9f63c1737797e14ce2c94",
+        "voice_start_sample": 24000,
+        "volley_start_sample": 120812
+      }
     },
-    "ram_scorpion_p5_v3.wav": {
+    "ram_scorpion_p5_v4.wav": {
       "kind": "backup",
       "color": 5,
       "text": "Player five called Scorpion backup!",
-      "seconds": 2.170145833333333,
-      "sha256": "738b23bcbc67592a73c34a311b78f7cc5369842393ae620e5a70ffa778b558e9",
-      "pcm_sha256": "87812cbeacf3cb67a81e0fef22bbd0cb3fd42b2924aa9b9b51e3df561cad234a"
+      "seconds": 3.4801458333333333,
+      "sha256": "13403590fc65057f860ad3f493d0c952cf9301952c39ff874fc1b392e8e31f7d",
+      "pcm_sha256": "513e31e92c22c682300083cf7a784683a48c972d52b2cb470ffaf343c6abd343",
+      "mix": {
+        "voice_sha256": "738b23bcbc67592a73c34a311b78f7cc5369842393ae620e5a70ffa778b558e9",
+        "horn_sha256": "6a36c48732c83ac56b978f046dfe4654ea93296cc1b2146b94b5cb4bf9e9a194",
+        "volley_sha256": "88a222fa26205cbed77ab85a7a15b079ac8cac2908d9f63c1737797e14ce2c94",
+        "voice_start_sample": 24000,
+        "volley_start_sample": 121927
+      }
     },
-    "ram_scorpion_p6_v3.wav": {
+    "ram_scorpion_p6_v4.wav": {
       "kind": "backup",
       "color": 6,
       "text": "Player six called Scorpion backup!",
-      "seconds": 2.0540416666666665,
-      "sha256": "45e51fba738f948f9e9782a563af5ba8d59ef61cc1f575c2398c208a02afdfe4",
-      "pcm_sha256": "8fa660cdc1164b80333819cbfa1376f208c43a0ac9d0c08eb970511291e6b3cc"
+      "seconds": 3.3640416666666666,
+      "sha256": "ffb569b684b61c8e8673124811471141dc355dfcdc1a08658ccfee89f8c16fbf",
+      "pcm_sha256": "2fab9fa2ce609f896e5a1be9ba7656c55331cf01cbf90a26478e206a8c2c9887",
+      "mix": {
+        "voice_sha256": "45e51fba738f948f9e9782a563af5ba8d59ef61cc1f575c2398c208a02afdfe4",
+        "horn_sha256": "6a36c48732c83ac56b978f046dfe4654ea93296cc1b2146b94b5cb4bf9e9a194",
+        "volley_sha256": "88a222fa26205cbed77ab85a7a15b079ac8cac2908d9f63c1737797e14ce2c94",
+        "voice_start_sample": 24000,
+        "volley_start_sample": 116354
+      }
     },
-    "ram_scorpion_p7_v3.wav": {
+    "ram_scorpion_p7_v4.wav": {
       "kind": "backup",
       "color": 7,
       "text": "Player seven, called Scorpion backup!",
-      "seconds": 2.2281875,
-      "sha256": "fadc3aac0b5133282d24792f19d117efa24283037eced750e25d2775b11985b0",
-      "pcm_sha256": "5aa21e69a677e98b52b0316752dcc6e28f17bcdac4acc5d8e60f08a786e4cc00"
+      "seconds": 3.5381875,
+      "sha256": "99d9c6914a65e34e41f1459f9aaba39ee35c63a25ba166943c15e8cf4217a338",
+      "pcm_sha256": "5ebc5e1a5892f524c98cbd8ac7d737cc1855f4302964700e40bbfa0ef108da1a",
+      "mix": {
+        "voice_sha256": "fadc3aac0b5133282d24792f19d117efa24283037eced750e25d2775b11985b0",
+        "horn_sha256": "6a36c48732c83ac56b978f046dfe4654ea93296cc1b2146b94b5cb4bf9e9a194",
+        "volley_sha256": "88a222fa26205cbed77ab85a7a15b079ac8cac2908d9f63c1737797e14ce2c94",
+        "voice_start_sample": 24000,
+        "volley_start_sample": 124713
+      }
     },
-    "ram_scorpion_p8_v3.wav": {
+    "ram_scorpion_p8_v4.wav": {
       "kind": "backup",
       "color": 8,
       "text": "Player eight called Scorpion backup!",
-      "seconds": 2.1237083333333335,
-      "sha256": "e442ed72bc07635712e0360023cb95fb9a9608559c78b16680c90aeac4fdcbee",
-      "pcm_sha256": "484b0aec6623c29fffe39fb0480ed1d1c57e5a2d3fb704fae7d65c7c63f1a57a"
+      "seconds": 3.433708333333333,
+      "sha256": "598b0db043f582bfb9965ac869c9a35616f3674149786bbb16a404fdbf04695c",
+      "pcm_sha256": "c03aceba3c14ce2ccc509c37bf6ca60e887f9b1cfc37b7086d62bbd93a1c0b10",
+      "mix": {
+        "voice_sha256": "e442ed72bc07635712e0360023cb95fb9a9608559c78b16680c90aeac4fdcbee",
+        "horn_sha256": "6a36c48732c83ac56b978f046dfe4654ea93296cc1b2146b94b5cb4bf9e9a194",
+        "volley_sha256": "88a222fa26205cbed77ab85a7a15b079ac8cac2908d9f63c1737797e14ce2c94",
+        "voice_start_sample": 24000,
+        "volley_start_sample": 119698
+      }
     },
     "ram_center_kills_01_v2.wav": {
       "kind": "center_kills",

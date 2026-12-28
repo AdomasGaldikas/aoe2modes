@@ -37,7 +37,7 @@ namespace CbaSetup
 
             var explanation = Caption("Close AoE II: DE before installing the private beta. Older builds stay installed.");
             layout.Controls.Add(explanation, 0, 0);
-            ram.Text = "CBA Hero 4v4 RAM v0.14.6 (local Data Mod)";
+            ram.Text = "CBA Hero 4v4 RAM v0.14.7 (local Data Mod)";
             speed.Text = "CBA Hero 4v4 RA Speed v0.3.6";
             var modes = new FlowLayoutPanel {
                 AutoSize = true, Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown,
@@ -205,7 +205,7 @@ namespace CbaSetup
                 output.AppendText(Environment.NewLine + "Installation complete. Start or restart AoE II: DE.");
                 if (installRam)
                 {
-                    output.AppendText(Environment.NewLine + "For a private skirmish, choose the RAM v0.14.6 local Data Mod and the CBA Hero 4v4 RAM v0.14.6 scenario. Start a fresh match. Pick different civilizations for the fastest Castle waves.");
+                    output.AppendText(Environment.NewLine + "For a private skirmish, choose the RAM v0.14.7 local Data Mod and the CBA Hero 4v4 RAM v0.14.7 scenario. Start a fresh match. Pick different civilizations for the fastest Castle waves.");
                 }
                 if (installSpeed)
                     output.AppendText(Environment.NewLine + "For RA Speed, choose the Definitive Set and the CBA Hero 4v4 RA Speed v0.3.6 custom scenario. Select your white King to check the team wave timer.");

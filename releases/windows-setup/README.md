@@ -1,22 +1,20 @@
 # CBA beta for Windows
 
-**[Download both modes without an installer](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.6-speed-v0.3.6/CBA-RAM-0.14.6-Speed-0.3.6-No-EXE.zip)** · [ZIP checksum](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.6-speed-v0.3.6/CBA-RAM-0.14.6-Speed-0.3.6-No-EXE.zip.sha256)
+**[Download both modes without an installer](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.7-speed-v0.3.6/CBA-RAM-0.14.7-Speed-0.3.6-No-EXE.zip)** · [ZIP checksum](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.7-speed-v0.3.6/CBA-RAM-0.14.7-Speed-0.3.6-No-EXE.zip.sha256)
 
 ## Install by copying two folders
 
-This ZIP contains RAM v0.14.6 and RA Speed v0.3.6. It needs only File Explorer. If Windows blocks the unsigned setup, use this download and leave the protection settings in place.
+This ZIP contains RAM v0.14.7 and RA Speed v0.3.6. It needs only File Explorer. If Windows blocks the unsigned setup, use this download and leave the protection settings in place.
 
 1. On a new PC, open AoE II DE once to create the profile. Close the game. Right-click the ZIP and choose **Extract All**.
 2. Copy the two folders **mods** and **resources** from the extracted folder.
 3. Paste `%USERPROFILE%\Games\Age of Empires 2 DE` into the File Explorer address bar. Open the numbered folder for your game account and paste both folders there. Merge folders and skip any conflicting files while you check for existing copies.
-4. Check that `mods\local\RAM-v0.14.6\info.json` and both maps under `resources\_common\scenario` are directly inside that numbered profile. All original Steam game files stay in place.
+4. Check that `mods\local\RAM-v0.14.7\info.json` and both maps under `resources\_common\scenario` are directly inside that numbered profile. All original Steam game files stay in place.
 5. Use the [data sets and scenarios below](#playing). The [optional offline planner](../player-guide/README.md) is a separate download.
 
-## Optional Windows setup
+## Scorpion Backup audio
 
-[Download Friends Guide 9](https://github.com/AdomasGaldikas/aoe2modes/releases/download/ram-v0.14.6-speed-v0.3.6/CBA-RAM-0.14.6-and-RA-Speed-0.3.6-Friends-Guide-9.zip) · [Release notes and checksums](https://github.com/AdomasGaldikas/aoe2modes/releases/tag/ram-v0.14.6-speed-v0.3.6)
-
-Friends Guide 9 pairs RAM v0.14.6 with RA Speed v0.3.6. The ZIP contains the installer, instructions, offline HTML planner, a one-page Speed hero reference and SHA-256 checksums. It leaves the previous public pair and earlier friend bundles intact. No separate AI files are needed.
+This release uses File Explorer. RAM includes all eight player announcements and their horn and volley effects. The older Friends Guide 9 installer uses RAM v0.14.6. Keep the new scenario and Data Mod together.
 
 - **Scorpion Backup** — Move the Backup King to the mark. Wait for your private prompt, then return that King to the snow within 12 game seconds. Let the prompt expire to cancel. A blocked landing or fewer than six free slots saves the call for a fresh attempt.
 - **Builders** — Each new pair moves one tile to the two flags behind your Castles. Select your white King for the living builder count. Use Go to Idle Villager to cycle through available workers.
@@ -28,16 +26,16 @@ Different civilizations keep the fastest wave timing. Players sharing a civiliza
 
 ## Playing
 
-1. If you picked Friends Guide 9 with the unsigned installer, extract it and close AoE II DE before selecting your numbered profile in Setup. Skip this step if you already copied the two folders.
+1. Copy the folders as described above and start the game.
 2. Start a fresh Custom Scenario in Skirmish. Pick the data set and the exact scenario version below. Keep Full Tech Tree unchecked. Choose the default AI for computer players.
 3. Leave the Sheep on HOLD and recruit several waves before attacking. The white King reports the next wave, army space and progress toward ages and heroes. In RAM the signal Outposts also give orders to [computer teammates](../../docs/cba-computer-players.md).
 
 | Mode | Data set | Scenario |
 |---|---|---|
 | RA Speed | Definitive Set | CBA Hero 4v4 RA Speed v0.3.6 |
-| RAM | Local RAM v0.14.6 | CBA Hero 4v4 RAM v0.14.6 |
+| RAM | Local RAM v0.14.7 | CBA Hero 4v4 RAM v0.14.7 |
 
-If several RAM entries look alike, hover over each Data Mod name to see the full version. Choose the local v0.14.6 entry and wait for the data to load. Check Full Tech Tree again after selecting the scenario because the game can turn it back on.
+If several RAM entries look alike, hover over each Data Mod name to see the full version. Choose the local v0.14.7 entry and wait for the data to load. Check Full Tech Tree again after selecting the scenario because the game can turn it back on.
 
 Start a fresh match to keep gaining 5 HP and 3 pierce attack every eight game seconds while your starting commander survives. Older saves keep their original rules. For a private lobby, use the same build across the team. Network play still needs a separate check.
 

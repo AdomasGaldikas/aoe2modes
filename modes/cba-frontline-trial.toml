@@ -5,7 +5,7 @@ version = "0.3.6"
 
 [ram]
 control = "0.14.0"
-version = "0.14.6"
+version = "0.14.7"
 
 [[adjustments]]
 civilization = 4

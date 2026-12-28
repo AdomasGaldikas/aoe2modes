@@ -1,6 +1,6 @@
 # RAM and Speed Rush: units outside the Castle waves
 
-The private beta of RAM v0.14.6 and Speed v0.3.6 shares the following ladder. Both modes announce each unlock privately with the next kill target. A large jump shows just the highest tier reached. Gather a few waves at home to reinforce an allied push. Kill thresholds belong to the individual player. Each timer is in game seconds and each hero birth needs a free population slot. The Penguin's OFF setting pauses production.
+The private beta of RAM v0.14.7 and Speed v0.3.6 shares the following ladder. Both modes announce each unlock privately with the next kill target. A large jump shows just the highest tier reached. Gather a few waves at home to reinforce an allied push. Kill thresholds belong to the individual player. Each timer is in game seconds and each hero birth needs a free population slot. The Penguin's OFF setting pauses production.
 
 The five hero types have the same base stats across all 62 civilization tables in the stock DAT. The numbers below include the tier bonus for a new arrival before other upgrades or modifiers. Melee and pierce indicate which armour resists the hit. Charles and Harald deal melee damage from several tiles away.
 
@@ -58,7 +58,7 @@ Keep the current 2,000 threshold and timer for the team playtest. The short comp
 
 ## Starting commanders and rewards
 
-RAM v0.14.6 carries forward the [commander changes](ram-commander-balance.md) from private v0.13.2. The published v0.13.0 Data Mod still has several differences between commanders, including an armour-bypass flag on the Armenian commander. The hero ladder is the same.
+RAM v0.14.7 carries forward the [commander changes](ram-commander-balance.md) from private v0.13.2. The published v0.13.0 Data Mod still has several differences between commanders, including an armour-bypass flag on the Armenian commander. The hero ladder is the same.
 
 - **RAM commanders.** The 62 definitions in the [commander catalog](../modes/ram/assets/leaders/catalog.json) are civilization-specific appearances of object 2750. Each has the same starting 300 HP, 25 pierce attack, 5 range, 2/2 armour, 2-second reload, and 1.4 movement speed. The catalog contains 40 bow, 18 crossbow and four firearm assignments. The common counter profile and single projectile are deliberate. Keep an archer, gunner or mounted visual from granting an extra army-level bonus just by choosing a civilization.
 - **Speed commander.** Each color starts with one Genghis Khan 731. In both modes, each surviving starting commander gains +5 HP and +3 pierce attack every eight game seconds. Growth continues past eight minutes. Newborn Khan armies receive only their current tier's bonuses.
@@ -120,7 +120,7 @@ The support table counts trainable definitions. It excludes the two Flemish Mili
 Install the project's `ram-data` extra. Supply the stock DAT beside its `CivTechTrees` folder and the two written scenarios. The script checks the DAT hash, army IDs, per-color restrictions and military classes, then compares each combat definition to all 62 Castle armies and the Castle building.
 
 ```sh
-python modes/ram/support_review.py "<DE>/resources/_common/dat/empires2_x2_p1.dat" "dist/CBA Hero 4v4 RAM v0.14.6.aoe2scenario" "dist/CBA Hero 4v4 RA Speed v0.3.6.aoe2scenario" docs/cba-support-roster.csv
+python modes/ram/support_review.py "<DE>/resources/_common/dat/empires2_x2_p1.dat" "dist/CBA Hero 4v4 RAM v0.14.7.aoe2scenario" "dist/CBA Hero 4v4 RA Speed v0.3.6.aoe2scenario" docs/cba-support-roster.csv
 python releases/player-guide/hero_balance.py "<DE>/resources/_common/dat/empires2_x2_p1.dat"
 ```
 

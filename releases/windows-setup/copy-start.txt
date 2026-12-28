@@ -53,6 +53,8 @@ of villagers at the two flags behind your Castles.
 To use Scorpion Backup, move the separate island King to the mark. Wait
 for the prompt, then return that King to snow within 12 game seconds.
 Let the prompt expire to cancel. Leave six free population slots.
+In RAM, a horn, the player number and a volley confirm deployment.
+The ZIP includes the Data Mod and sounds. No separate sound mod is needed.
 
 Friendly rear passages connect your team. Enemy shortcuts remove intruders.
 Attack through the arena.
